@@ -1,4 +1,6 @@
 import { createBrowserRouter, Link, Navigate, RouterProvider, useParams } from 'react-router-dom';
+import { useApiClient } from './api';
+import { useAsync } from './hooks/useAsync';
 import { useSystemNodes } from './hooks/useApiData';
 import { NodeWorkspaceNav } from './features/nodes/NodeWorkspaceNav';
 import { AppShell } from './AppShell';
@@ -21,6 +23,14 @@ function NodeTool({view}: {view:'core' | 'system'}) {
   const {nodeId} = useParams();
   const list = useSystemNodes();
   const node = list.data?.find(n => n.id === nodeId);
+  const client = useApiClient();
+  const access = useAsync(client, async c => {
+    const policy = nodeId ? await c.getPasswordPolicy(nodeId) : null;
+    return {ok:true as const, value:{id:nodeId,client:c,policy}};
+  }, [client,nodeId]);
+  const current = access.data?.client === client && access.data.id === nodeId ? access.data.policy : null;
+  if (node && !current) return <p role="status">{access.error?.message ?? '正在读取接入资格…'}</p>;
+  if (node && (!current?.ok || !current.value.workspace)) return <section className="panel"><h1>{node.alias}</h1><p>{current?.ok === false ? current.error.message : '此节点待完成接入。'}</p><Link to={'/nodes?node='+encodeURIComponent(node.id)}>打开连接与接入</Link></section>;
   return <>
     {node ? <NodeWorkspaceNav node={node} nodes={list.data ?? []} view={view} /> : <div className="panel"><Link to="/nodes">返回节点清单</Link><p>{list.error?.message ?? (list.loading ? '正在读取节点…' : '节点不存在')}</p></div>}
     {node && (view === 'system' ? <SystemPage nodeId={node.id} /> : <XrayPage key={node.id} />)}

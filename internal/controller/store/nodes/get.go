@@ -23,7 +23,7 @@ const (
 const selectNodeGetSQL = `
 SELECT id, alias, host, ssh_port, credential_id, created_at, updated_at
 FROM nodes
-WHERE id = ?`
+WHERE id = ? AND id NOT IN (SELECT node_id FROM removed_node_registrations)`
 
 // Get reads one Node by its exact ID from the caller-owned, already-migrated
 // database. It is read-only and does not use the repository transaction seam.

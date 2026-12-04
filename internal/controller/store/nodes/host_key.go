@@ -27,7 +27,7 @@ const (
 	selectHostKeyNodeSQL = `
 SELECT host, ssh_port
 FROM nodes
-WHERE id = ?`
+WHERE id = ? AND id NOT IN (SELECT node_id FROM removed_node_registrations)`
 	selectHostKeySQL = `
 SELECT algorithm, public_key, fingerprint, first_seen_at, updated_at, endpoint, confirmed, trust_version
 FROM node_ssh_host_keys
@@ -239,7 +239,7 @@ func (r *Repository) ReadSSHTrust(ctx context.Context, id string) (node.SSHTrust
 	var version sql.NullInt64
 	var confirmed sql.NullBool
 	err := r.db.QueryRowContext(ctx, `SELECT n.host, n.ssh_port, n.credential_id, t.endpoint, t.algorithm, t.public_key, t.trust_version, t.confirmed
- FROM nodes n LEFT JOIN node_ssh_host_keys t ON t.node_id = n.id WHERE n.id = ?`, id).Scan(&host, &port, &snapshot.CredentialID, &endpoint, &algorithm, &key, &version, &confirmed)
+ FROM nodes n LEFT JOIN node_ssh_host_keys t ON t.node_id = n.id WHERE n.id = ? AND n.id NOT IN (SELECT node_id FROM removed_node_registrations)`, id).Scan(&host, &port, &snapshot.CredentialID, &endpoint, &algorithm, &key, &version, &confirmed)
 	if errors.Is(err, sql.ErrNoRows) {
 		return snapshot, notFoundHostKeyError(node.HostKeyRecord{NodeID: id}, err)
 	}

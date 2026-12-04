@@ -282,7 +282,7 @@ func (c *nodeGetDriverConn) QueryContext(ctx context.Context, query string, args
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	if got := strings.Join(strings.Fields(query), " "); got != "SELECT id, alias, host, ssh_port, credential_id, created_at, updated_at FROM nodes WHERE id = ?" {
+	if got := strings.Join(strings.Fields(query), " "); got != "SELECT id, alias, host, ssh_port, credential_id, created_at, updated_at FROM nodes WHERE id = ? AND id NOT IN (SELECT node_id FROM removed_node_registrations)" {
 		return nil, fmt.Errorf("unexpected node get query %q", got)
 	}
 	if len(args) != 1 || args[0].Value != "node-get-query" {

@@ -25,7 +25,7 @@ const (
 	selectNodeCreatedAtSQL = `
 SELECT created_at, host, ssh_port
 FROM nodes
-WHERE id = ?`
+WHERE id = ? AND id NOT IN (SELECT node_id FROM removed_node_registrations)`
 
 	updateNodeSQL = `
 UPDATE nodes

@@ -13,7 +13,7 @@ import { NodeTrafficPanel } from '../features/traffic/NodeTrafficPanel';
 import { NodeResetPanel } from '../features/traffic/NodeResetPanel';
 import { useAsync } from '../hooks/useAsync';
 import { useApiClient } from '../api';
-import type { CreatedNode, NodeSummary } from '../api';
+import type { CreatedNode, NodeSummary, PasswordPolicyState } from '../api';
 
 export function NodesPage() {
   const [refreshKey, setRefreshKey] = useState(0);
@@ -46,6 +46,14 @@ export function NodesPage() {
   useEffect(() => {
     if (data?.client === client && data.generation === generation && data.refreshKey === refreshKey) setSource(old => ({ ...old, nodes: data.nodes }));
   }, [client, data, generation, refreshKey]);
+  const accessQuery = useAsync(client, async c => {
+    const entries = await Promise.all(nodes.map(async node => [node.id, await c.getPasswordPolicy(node.id)] as const));
+    const states = new Map<string, PasswordPolicyState>();
+    for (const [id, result] of entries) if (result.ok) states.set(id,result.value);
+    return {ok:true as const, value:{client:c, nodes, refreshKey, states}};
+  }, [client, source.nodes, refreshKey]);
+  const access = accessQuery.data?.client === client && accessQuery.data.nodes === nodes && accessQuery.data.refreshKey === refreshKey
+    ? accessQuery.data.states : new Map<string,PasswordPolicyState>();
   const nodesReady = !loading && !error && data?.client === client && data.generation === generation && data.refreshKey === refreshKey && !(uncheckedList?.client === client && uncheckedList.generation === generation && uncheckedList.refreshKey === refreshKey);
   const updated = (saved: CreatedNode) => {
     setSource(old => ({ ...old, nodes: old.nodes.map(node => node.id === saved.ID ? { id: saved.ID, alias: saved.Alias, host: saved.Host, sshPort: saved.SSHPort, credentialId: saved.CredentialID, createdAt: saved.CreatedAt, updatedAt: saved.UpdatedAt } : node) }));
@@ -62,7 +70,7 @@ export function NodesPage() {
   useEffect(() => {
     setSelected(requestedQuotaId ?? '');
   }, [requestedQuotaId]);
-  const quotaVisible = nodes.some(node => node.id === selected);
+  const quotaVisible = !!access.get(selected)?.workspace;
   useEffect(() => {
     if (quotaVisible && typeof document !== 'undefined') document.getElementById('node-quota')?.focus();
   }, [selected, quotaVisible]);
@@ -136,12 +144,13 @@ export function NodesPage() {
 
   return (
     <div className="page">
-      {workspaceId ? workspace ? <NodeWorkspaceNav node={workspace} nodes={nodes} view={view} /> :
+      {workspaceId ? workspace ? <NodeWorkspaceNav node={workspace} nodes={nodes} view={view} managed={!!access.get(workspace.id)?.workspace} /> :
         <section className="panel"><Link to={'/nodes?' + fleetParams(params)}>← 返回节点清单</Link><p role="status">{error?.message ?? (nodesReady ? '当前节点列表中没有此目标。' : '正在读取节点…')}</p></section>
         : null}
-      {workspace && view === 'results' && <NodeDeploymentResults key={workspace.id} nodeId={workspace.id} />}
+      {workspace && view !== 'connection' && !access.get(workspace.id)?.workspace && <section className="panel"><p>请从连接页面核对该节点的接入状态。</p><Link to={'/nodes?node='+encodeURIComponent(workspace.id)}>打开连接与接入</Link></section>}
+      {workspace && access.get(workspace.id)?.workspace && view === 'results' && <NodeDeploymentResults key={workspace.id} nodeId={workspace.id} />}
       <NodeOnboarding
-        nodes={nodes} nodesReady={nodesReady} refreshKey={refreshKey} deletingNodes={deletingNodes}
+        access={access} nodes={nodes} nodesReady={nodesReady} refreshKey={refreshKey} deletingNodes={deletingNodes}
         editingNodes={nodeRequests.filter(w => w.client === client && w.kind === 'edit').map(w => w.id)}
         managementNodes={nodeRequests.filter(w => w.client === client && w.kind === 'management').map(w => w.id)}
         onNodePendingChange={pendingNode}
@@ -153,7 +162,7 @@ export function NodesPage() {
         onCredentialsChanged={() => setCredentialRefreshKey(v => v + 1)}
         onUpdated={updated} onCreated={() => setRefreshKey(old => old + 1)}
         renderList={actions => <>
-          <div hidden={!!workspaceId}><NodeList {...actions} nodes={nodes} nodesReady={nodesReady} confirmedNodes={nodesReady ? data.nodes : []}
+          <div hidden={!!workspaceId}><NodeList access={access} {...actions} nodes={nodes} nodesReady={nodesReady} confirmedNodes={nodesReady ? data.nodes : []}
             refreshKey={refreshKey} quotaRevisions={quotaRevisions} loading={loading} error={error}
             management={management} managementLoading={!managementResult && !managementError} managementError={managementError}
             deletingNodes={deletingNodes} busyNodes={busyNodes}
@@ -161,13 +170,13 @@ export function NodesPage() {
             onQuota={id => { if (nodesReady && !deletingNodes.includes(id)) setSelected(id); }}
             onDelete={node => { if (nodesReady && !deletingNodes.includes(node.id) && !busyNodes.includes(node.id)) setNodeDeletion({ client, generation, node }); }}
             onDetails={openDetail} /></div>
-          <details hidden={!!workspaceId} className="panel"><summary>从已有节点克隆</summary>
+          {!workspaceId && <>
             <NodeClone key={source.generation} refreshKey={refreshKey} nodesReady={nodesReady} deletingNodes={deletingNodes}
               onNodePendingChange={(id, pending) => pendingNode(id, pending, 'clone')} credentialRefreshKey={credentialRefreshKey}
               deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')}
               nodes={nodes} onCreated={() => setRefreshKey(old => old + 1)} />
-          </details>
-          {deleted?.client === client && deleted.generation === generation ? <p role="status">节点已删除：{deleted.id}。列表读取结果如下。</p> : null}
+          </>}
+          {deleted?.client === client && deleted.generation === generation ? <p role="status">节点登记已移除。同地址重新接入可沿用原信任，选择新凭据后可在凭据管理中移除无引用的旧凭据。</p> : null}
           {uncheckedList?.client === client && uncheckedList.generation === generation && uncheckedList.refreshKey === refreshKey ? <p role="status">节点删除结果需核清；请显式刷新节点列表后再操作。</p> : null}
           {currentDeletion && nodes.some(n => n.id === currentDeletion.node.id) ? <div className="panel" id="node-delete" tabIndex={-1}>
             <NodeDelete key={JSON.stringify([generation, currentDeletion.node.id])} node={currentDeletion.node} refreshKey={refreshKey} blocked={!nodesReady || busyNodes.includes(currentDeletion.node.id) || nodeRequests.some(w => w.client === client && w.id === currentDeletion.node.id && w.kind === 'delete')} onPendingChange={(id, pending) => pendingNode(id, pending, 'delete')} onDeleted={nodeDeleted} onUnchecked={deletionUnchecked} onReread={() => setRefreshKey(old => old + 1)} onCancel={() => setNodeDeletion(null)} />
@@ -175,11 +184,11 @@ export function NodesPage() {
           {requestedDetailId && nodesReady && !linkedDetailNode ? (
             <p role="status">节点 {requestedDetailId} 不可选：当前已保存的节点列表中没有此 ID。</p>
           ) : null}
-          {linkedDetailNode ? <NodeDetails node={linkedDetailNode} selectable={nodesReady} onClose={() => { const next = new URLSearchParams(params); next.delete('detail'); setParams(next, { replace:true }); }} /> : null}
+          {linkedDetailNode && access.get(linkedDetailNode.id)?.workspace ? <NodeDetails node={linkedDetailNode} selectable={nodesReady} onClose={() => { const next = new URLSearchParams(params); next.delete('detail'); setParams(next, { replace:true }); }} /> : null}
         </>} />
-      {selected && nodes.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} onSaved={quotaSaved} /> : null}
-      {selected && nodes.some((n) => n.id === selected) ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
-      <div hidden={!selected}><NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} /></div>
+      {quotaVisible ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} onSaved={quotaSaved} /> : null}
+      {quotaVisible ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
+      {quotaVisible && <div><NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} /></div>}
     </div>
   );
 }

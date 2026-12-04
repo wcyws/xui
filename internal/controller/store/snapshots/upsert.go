@@ -13,7 +13,7 @@ const (
 	selectNodeExistsSQL = `
 SELECT 1
 FROM nodes
-WHERE id = ?`
+WHERE id = ? AND id NOT IN (SELECT node_id FROM removed_node_registrations)`
 	selectSnapshotForUpsertSQL = `
 SELECT state, observed_at
 FROM node_snapshots

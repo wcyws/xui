@@ -38,3 +38,14 @@ PM 与 Worker 各自的独立真实首次认证失败均在十二类引用中留
 ## 共享克隆回归测试
 
 主管指令 sup6779-6814-shared-tests 授权本 Worker 调整 web/tests/NodesPage.component.test.mjs 的克隆场景和 web/tests/CredentialDelete.component.test.mjs 的对应操作。按 #2378 实际组件先打开克隆弹窗，给出符合实际接口形状的已保存源，保留待处理动作互斥、目标/来源切换及失效时的原断言意图。没有新增产品签名。PM 在与 548567b0 完全一致的 web 树执行 node web/tests/NodeDelete.component.test.mjs，基线先报 client.getPasswordPolicy is not a function；允许在该测试的直接 fixture 补真实安全形状的 getPasswordPolicy。原输出在 PM 运行目录 node-delete-baseline.log。若有其他失败先核其原行为与实际接口。
+
+## 本任实证与同任务接续
+
+W16-2377 的 capi 原 thread 01a24158-df85-7361-aab6-6aaf593b5d10，直属 PM16-2374，无下级。原创建 request/result 在 /work/xui/.local/pm16-2374/，实证独占子目录 w16/。原 detached 从 56ae8352 依次集成 cb2a8d93、ebc8d7dc、5d2de4c3，仅合同变化。产品首段暂存为本合同所在 detached commit，未验收。用户操作为从清单更正失败、移除并按原身份回访，以及识别已授权离线及已有组件；PM 仍持现场和产品集成权。
+
+* 基线从 548567b0 产品的内嵌浏览器提交错误认证，sshd 仅监听 loopback；w16/baseline.cjs、accepted.json、baseline-facts.json、delete.json 和 read-facts.py 留下节点、原任务及十二类引用。首接失败实际写入 tasks 和 node_ssh_host_keys 各一条，删除返回 409。PM 已独立复核。开发宿主 SSH 配置及用户实例未改。
+* 候选生产构建用 web 锁定依赖、tsc/vite、内嵌 dist 和 Go 1.25.0。w16/fetch-root.py、debian-image.txt、isolated-sshd.sh、proof.cjs 是实际工具。以新 owner 目录取得 Debian bookworm-slim 层并验证摘要，运行 isolated-sshd.sh DIR FREE_PORT（DIR 中需有 debian.tar.gz），sshd 强制所有会话在私有 chroot 内执行 /bin/sh -s，里面有实际 xray 文件。新中心设 XUI_CONTROLLER_DB_PATH、XUI_CONTROLLER_SECRET_KEY_FILE、XUI_CONTROLLER_HTTP_BIND_ADDRESS=127.0.0.1、XUI_CONTROLLER_HTTP_PORT 到独立值，运行构建的 xpanel-controller。对空库执行 PROOF_ROOT=DIR OUTPUT=已创建的结果目录 URL=http://127.0.0.1:中心端口 SSH_PORT=隔离端口 node /work/xui/.local/pm16-2374/w16/proof.cjs。PLAYWRIGHT、CHROME 可指向等效工具。私钥、中心 DB/key 均留受限目录。复跑须用新私有测试目录；脚本不负责启停中心与回收。
+* w16/verify/first.json、restored.json 和 corrected.json 对应同一逻辑节点，首次错误密码、显式移除后再接入、显式换正确私钥重试。原 Task 按 ID 完整重读相等，恢复原 ID、生成新 Task。在真实 OpenSSH 成功认证后，生产脚本实查隔离根内的 /usr/local/bin/xray，未改服务。真实中心额度保存、远端同步失败、删除拒绝的具体引用见 quota.json、in-use.json。desktop.png、mobile.png（390px）、component.png 是本次页面，克隆部分尚是 PM15 接入前版本。w16/packages2.log 的七个 Go 包全过，web/build 通过。原来两个 sshd、三个中心均已停止，私有根的准确路径在 w16/jail.path，保留以便继续核对后清理。
+* 直接复用固定 1Panel 节点名/地址清单与 TableOperationActions 的 visible/inline/more，落在 NodeList 和共享 TableOperationActions，主操作按资格进入连接或管理，低频动作收于更多。DrawerPro 标题/正文/页脚落在原 NodeFormModal/.node-form-modal__body、__actions；移除使用同组件独立确认，保原 props。官方 demo 的 PM 本地截图与五个固定源码在 PM 目录 ref/。原用户图只在既定来源查看。
+* 本任触发身份、历史数据与共享模板的复核。现有实证已能从原件重放；接下来要将 PM15 的不同提交、三个跨页旧回归、历史授权离线实证以及若干待修产品细节一起重建，继续沿当前混合工作上下文比原任务交接更易混淆实际取版、组件与证明边界。交由唯一同岗继任。指令 6814/fixture-baseline 已收，测试调整尚未完成；未占现场，无下级、分支、PR 或在途写入。
+* 下一接续点先按 5d2de4c3 与 PM 核 #2378 组件实际可消费版本（已见 432b3155、未合入），在独立组合构建中亲验新 dialog、保存源草稿 DTO 与互斥/迟返/输入保留。为同时保留已选节点与克隆状态可保持组件挂载、只隐藏原排版容器。三个共享测试需按实改 fixture/定位，不削弱断言，涉及现有允许范围外的断言调整给 PM 定位依据。待修节点移除弹窗保留 pending 时取消本地确认、错误请求 ID；授权读取失败时给出中文可重试状态且同 client 刷新保留未提交额度输入；已有组件回执避免重复、未知检查失败勿误作发现组件；核默认版本资产、清单筛选。逐项核原任务：身份资格来源还要用真正历史授权节点做离线浏览器/详情和工具回访，核保留的信任行和旧凭据的实际释放、新目标及已有草稿同 ID 接入；实际来源和生产链优先。PM 的 .7 现场另行调度。上述余项全部在原任务内，未报 delivered。

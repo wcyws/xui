@@ -6,8 +6,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import type { NodeSummary } from '../../api';
 import { fleetParams, nodeWorkspaceUrl } from './nodeWorkspace';
 
-export function NodeWorkspaceNav({ node, nodes, view }: {
-  node: NodeSummary; nodes: NodeSummary[]; view: 'connection' | 'core' | 'results' | 'system' | 'detail';
+export function NodeWorkspaceNav({ node, nodes, view, managed = true }: {
+  managed?: boolean; node: NodeSummary; nodes: NodeSummary[]; view: 'connection' | 'core' | 'results' | 'system' | 'detail';
 }) {
   const [picking, setPicking] = useState(false);
   const [params] = useSearchParams();
@@ -22,7 +22,7 @@ export function NodeWorkspaceNav({ node, nodes, view }: {
     {picking && <NodePicker current={node.id} nodes={nodes} back={back} view={view === 'system' ? 'system' : 'connection'} onClose={() => setPicking(false)} />}
     <nav aria-label={node.alias + '的节点操作'}>
       {([['connection','连接'], ['detail','运行确认'], ['core','内核配置与快速部署'], ['results','部署结果'], ['system','节点运维']] as const)
-        .map(([key, label]) => <Link key={key} to={nodeWorkspaceUrl(node.id, key, back)} aria-current={view === key ? 'page' : undefined}>{label}</Link>)}
+        .filter(([key]) => managed || key === 'connection').map(([key, label]) => <Link key={key} to={nodeWorkspaceUrl(node.id, key, back)} aria-current={view === key ? 'page' : undefined}>{label}</Link>)}
     </nav>
   </header>;
 }

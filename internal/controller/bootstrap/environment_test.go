@@ -628,7 +628,7 @@ CREATE TABLE node_ssh_host_keys (
     fingerprint TEXT NOT NULL,
     first_seen_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
-);` + nodeschema.AddNodeSSHTrustSQL); err != nil {
+);` + nodeschema.AddNodeSSHTrustSQL + ";" + nodeschema.RemoveRegistrationSQL); err != nil {
 		t.Fatalf("create integration schema error = %v", err)
 	}
 	host, port := integrationServerEndpoint(t, server)

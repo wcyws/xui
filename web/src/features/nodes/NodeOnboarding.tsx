@@ -2,7 +2,7 @@ import { stateLabel, taskFieldLabels } from '../../components/taskLabels';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useApiClient, isEditAuthChecks, sshTrustChallenge } from '../../api';
-import type { ApiError, EditAuthCheck, RecoveryTarget, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
+import type { ApiError, EditAuthCheck, RecoveryTarget, CredentialView, CreatedNode, PasswordPolicyState, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
 import type { CoreVersions, OfficialCoreVersions, VersionedCore } from '../../api/types';
 import { ErrorBlock } from '../../components';
 import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
@@ -13,7 +13,8 @@ import { ManagedOnboarding, ManagedReceipt, SavedPasswordPolicy } from './Manage
 import { NodeFormModal } from './NodeFormModal';
 import { SSHTrustConfirmation } from './SSHTrustConfirmation';
 
-export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true, deletingNodes = [], editingNodes = [], managementNodes = [], onNodePendingChange, refreshKey = 0, credentialRefreshKey = 0, deletingCredentials = [], deletingCredentialRequests = [], savingCredentials = [], onDeleteTargetChange, onDeletePendingChange, onSavePendingChange, onCredentialsChanged, renderList }: {
+export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady = true, deletingNodes = [], editingNodes = [], managementNodes = [], onNodePendingChange, refreshKey = 0, credentialRefreshKey = 0, deletingCredentials = [], deletingCredentialRequests = [], savingCredentials = [], onDeleteTargetChange, onDeletePendingChange, onSavePendingChange, onCredentialsChanged, renderList }: {
+  access?: ReadonlyMap<string, PasswordPolicyState>;
   nodesReady?: boolean; deletingNodes?: string[]; editingNodes?: string[]; managementNodes?: string[];
   onNodePendingChange?: (id: string, pending: boolean, kind: string) => void;
   credentialRefreshKey?: number; deletingCredentials?: string[]; deletingCredentialRequests?: string[]; savingCredentials?: string[];
@@ -37,6 +38,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
   const connectionView = !!selected && !params.has('detail') && params.get('tab') !== 'results';
   const [formMode, setFormMode] = useState<'onboard' | 'add' | 'credentials' | null>(null);
   const [onboardingTask, setOnboardingTask] = useState<TaskRecord | null>(null);
+  const [retry, setRetry] = useState<{node:NodeSummary; after?: string} | null>(null);
   const managementPanel = useRef<HTMLElement>(null);
   const addedNode = useRef('');
   const [editing, setEditing] = useState(false);
@@ -60,7 +62,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
       previousClient.current = client;
       setParams(current => { const next = new URLSearchParams(current); next.delete('node'); next.delete('tab'); return next; }, {replace:true});
     }
-    setOnboardingTask(null); setFormMode(null); setManagementBusy(false); setInstalling(false);
+    setOnboardingTask(null); setRetry(null); setFormMode(null); setManagementBusy(false); setInstalling(false);
     addedNode.current = '';
   }, [client]);
   const [acceptedTask, setAcceptedTask] = useState<TaskRecord | null>(null);
@@ -198,7 +200,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
   const deleteBusy = !selectedCredential || deletingCredentials.includes(credential) || savingCredentials.includes(credential) || pendingCredentials.includes(credential) || !!editingCredential || busy || (node?.credentialId === credential && (managementBusy || installing));
   return <>
     <div hidden={formMode === 'onboard'}>{renderList({
-      onOnboard: () => openForm('onboard'),
+      onOnboard: () => { setRetry(null); openForm('onboard'); },
       onCredentials: () => openForm('credentials'),
       onManage: (id) => {
         if (!nodesReady || busy || installing || deletingNodes.includes(id)) return;
@@ -207,7 +209,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
       },
       managementBlocked: busy || installing,
     })}</div>
-    {formMode === 'onboard' && <ManagedOnboarding credentials={credentials.filter(c => c.type === 'private_key' && !deletingCredentials.includes(c.id) && !savingCredentials.includes(c.id))}
+    {formMode === 'onboard' && <ManagedOnboarding retry={retry} credentials={credentials.filter(c => c.type === 'private_key' && !deletingCredentials.includes(c.id) && !savingCredentials.includes(c.id))}
       onRegister={() => openForm('add')} onCancel={cancelForm} onAccepted={task => {
       if (!active.current || currentSource.current !== client || sourceGeneration.current !== sourceToken || !task.node_id) return;
       setOnboardingTask(task);
@@ -216,7 +218,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
       onCreated();
       readCredentials();
     }} />}
-    {onboardingTask && connectionView && onboardingTask.node_id === selected && <ManagedReceipt key={onboardingTask.id} accepted={onboardingTask} />}
+    {formMode !== 'onboard' && onboardingTask && connectionView && onboardingTask.node_id === selected && <ManagedReceipt key={onboardingTask.id} accepted={onboardingTask} />}
     <NodeFormModal open={formMode === 'add' || formMode === 'credentials'} title={formMode === 'credentials' ? '管理 SSH 凭据' : '添加节点'}
       submitting={formPending} onCancel={cancelForm} save={formMode !== 'credentials' ? (
         <button type="button" className="button-primary" disabled={busy || credentialBlocked || !alias || !host || !port}
@@ -254,26 +256,32 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
         {editingCredential ? <CredentialEdit credential={editingCredential} onCancel={() => setEditingCredential(null)} onSaved={credentialSaved} onAuthChanged={authChanged} onPendingChange={credentialPending} /> : null}
         <fieldset disabled={busy} hidden={formMode === 'credentials'}>
           <legend>节点连接信息</legend>
-          <label>节点名称 <input aria-label="节点名称" value={alias} onChange={(e) => setAlias(e.target.value)} /></label>
+          <label>节点名称 <input aria-label="节点名称" placeholder="上海节点" value={alias} onChange={(e) => setAlias(e.target.value)} /></label>
           <div className="node-form-modal__endpoint">
-            <label>SSH 地址 <input aria-label="SSH 地址" value={host} onChange={(e) => setHost(e.target.value)} /></label>
+            <label>SSH 地址 <input aria-label="SSH 地址" placeholder="192.0.2.10" value={host} onChange={(e) => setHost(e.target.value)} /></label>
             <label>SSH 端口 <input aria-label="SSH 端口" type="number" min="1" max="65535" value={port} onChange={(e) => setPort(e.target.value)} /></label>
           </div>
         </fieldset>
       </div>
     </NodeFormModal>
     <section className="node-onboarding panel" aria-label="节点接入" tabIndex={-1} ref={managementPanel}
-      hidden={!connectionView || !node}>
+      hidden={formMode === 'onboard' || !connectionView || !node}>
       <h2>连接管理</h2>
       {!formMode && message ? <p role="status">{message}</p> : null}
       <details><summary>切换管理节点</summary><label>选择管理节点 <select aria-label="选择管理节点" disabled={!nodesReady || busy || installing} value={selected} onChange={(e) => selectNode(e.target.value)}>
         <option value="">请选择节点</option>
-        {nodes.map((n) => <option key={n.id} value={n.id} disabled={deletingNodes.includes(n.id)}>{n.alias} · {n.host}:{n.sshPort} · {n.id}</option>)}
+        {nodes.map((n) => <option key={n.id} value={n.id} disabled={deletingNodes.includes(n.id)}>{n.alias} · {n.host}:{n.sshPort}</option>)}
       </select></label></details>
-      {node && <details><summary>额度与配置</summary><nav className="node-next" aria-label="所选节点的后续配置">
+      {node && access?.get(node.id)?.workspace && <details><summary>额度与配置</summary><nav className="node-next" aria-label="所选节点的后续配置">
         <a href={`/nodes?quota=${encodeURIComponent(node.id)}#node-quota`}>设置此节点的额度与计量方式</a>
         <Link to={`/nodes/${encodeURIComponent(node.id)}/xray`}>编辑此节点的内核配置</Link>
       </nav></details>}
+      {node && access?.get(node.id)?.workspace === false && (() => {
+        const task = access.get(node.id)?.original;
+        if (task && (task.status !== 'failed' || !['password_login','key_login'].includes(task.phase))) return null;
+        return <button type="button" className="button-primary" disabled={!nodesReady || busy || installing || editing}
+          onClick={() => { setRetry({node, after:task?.id}); openForm('onboard'); }}>{task ? '更正认证并重试接入' : '接入此节点'}</button>;
+      })()}
       {node ? <button disabled={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || busy || installing || managementBusy || pendingCredentials.includes(node.credentialId) || editing || !!editingCredential} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id) && !editingNodes.includes(node.id) && !managementNodes.includes(node.id)) setEditing(true); }}>编辑此节点</button> : null}
       {node && editing ? <NodeEdit key={node.id} refreshKey={refreshKey} blocked={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'edit')} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deletingCredentials} savingCredentials={savingCredentials} onSavePendingChange={onSavePendingChange} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`节点已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
       {node && connectionView ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} credentialVersion={credentials.find(c => c.id === node.credentialId)?.updated_at} refreshKey={refreshKey} authRevision={authRevision} editing={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'management')} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current && currentSource.current === client && sourceGeneration.current === sourceToken) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
@@ -293,7 +301,7 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
   const request = useRef(0);
   useEffect(() => {
     request.current++; setBusy(false); onBusyChange(false); setTest(null); setChallenge(null); setError(null); setMessage('');
-    setRelease(''); setCore(''); setVersion(''); setAPI('');
+    setRelease(null); setCore('xray'); setVersion(null); setAPI('127.0.0.1:10085');
     return () => { request.current++; };
   }, [client, authRevision]);
   useEffect(() => { request.current++; setBusy(false); onBusyChange(false); }, [refreshKey]);
@@ -324,7 +332,7 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     : core === 'xray' ? { '26.7.28': { node_release: '', available: true } } : {}).map(([version, entry]) => ({ version, ...entry }));
   const nodeReleases = new Map(bootstrapVersions.filter(item => item.node_release).map(item => [item.node_release, item.available]));
   const preferred = catalogRead?.ok ? catalogRead.value.versions.findLast(item =>
-    !item.prerelease && bootstrapVersions.some(pair => pair.version === item.version && pair.available)) : undefined;
+    !item.prerelease && bootstrapVersions.some(pair => pair.version === item.version && pair.available && pair.node_release)) : undefined;
   const recommendedPair = bootstrapVersions.find(pair => pair.version === preferred?.version);
   const release = releaseChoice ?? recommendedPair?.node_release ?? '';
   const version = versionChoice ?? recommendedPair?.version ?? '';
@@ -403,7 +411,7 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
   };
   return <section aria-label="已保存节点管理">
     <h3>管理目标：{node.alias}</h3>
-    <p>{node.id} · {node.host}:{node.sshPort} · 凭据 {node.credentialId}</p>
+    <p>{node.host}:{node.sshPort}</p><details><summary>诊断信息</summary>节点 ID：{node.id} · 凭据 ID：{node.credentialId}</details>
     {busy ? <p role="status">请求处理中…</p> : null}
     {error ? <><ErrorBlock error={error} title="管理动作失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
@@ -424,7 +432,7 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     <details><summary>手动初始化管理环境</summary>
     <fieldset disabled={busy || editing}>
       <legend>初始化管理环境</legend>
-      <p>请选择与内核版本匹配的节点组件。初始化只安装管理组件，业务配置需另行保存与下发。系统会拒绝覆盖无法识别的已有安装。</p>
+      <p>节点组件提供中心使用的管理服务与命令行工具；代理内核负责运行代理。默认组合来自项目支持清单与可用的节点安装资产。系统会拒绝覆盖无法识别的已有安装。</p>
       <label>节点组件版本 <select aria-label="节点组件版本" value={release} onChange={(e) => {
         setRelease(e.target.value);
         if (selectedVersion?.node_release && selectedVersion.node_release !== e.target.value) setVersion('');
@@ -455,6 +463,7 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
           {item.version}{item.node_release ? `（需 ${item.node_release}${item.available ? '' : '，组件暂不可用'}）` : ''}
         </option>)}
       </select></label>
+      {catalogRead?.ok && !recommendedPair && <p role="status">未取得可用的推荐组合。可切换内核或核对发布资产后重新打开。</p>}
       {catalogRead && !catalogRead.ok ? <p role="status">无法核对新版初始化组件。</p> : null}
       <label>内核 API 地址 <input aria-label="内核 API 地址" value={api} onChange={(e) => { setAPI(e.target.value); onEdit(); }} /></label>
       <button disabled={!canBootstrap} onClick={bootstrap}>开始初始化</button>

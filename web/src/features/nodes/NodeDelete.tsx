@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApiClient } from '../../api';
 import type { ApiError, NodeSummary } from '../../api';
+import { NodeFormModal } from './NodeFormModal';
 import { ErrorBlock } from '../../components';
 
 export function NodeDelete({ node, blocked, refreshKey = 0, onDeleted, onUnchecked, onCancel, onReread, onPendingChange }: {
@@ -31,16 +32,13 @@ export function NodeDelete({ node, blocked, refreshKey = 0, onDeleted, onUncheck
     if (!result.ok) setError(result.error);
     else if (result.value.id !== node.id) setError({ phase: 'fetch', cause: 'invalid_response', message: '节点删除目标不匹配' });
   }
-  return <section aria-label="确认删除节点">
-    <h3>确认删除此节点</h3>
-    <dl><dt>ID</dt><dd>{node.id}</dd><dt>名称</dt><dd>{node.alias}</dd><dt>SSH 地址</dt><dd>{node.host}</dd><dt>SSH 端口</dt><dd>{node.sshPort}</dd></dl>
-    <p>仅删除未投入使用的中心节点记录。已有配置、成员、信任、快照、策略、流量历史或任务的节点会拒绝删除。</p>
-    {error ? <><ErrorBlock error={error} title={unknown ? '节点删除结果未知' : '节点删除失败'} /><p>错误码： {error.code ?? '—'}</p><p>请求 ID： {error.requestId ?? '—'}</p></> : null}
-    {unknown ? <p>可能已删除。请显式重读节点列表核清结果，本确认不会重试。</p> : null}
-    {pending ? <p role="status">正在删除节点…</p> : null}
-    <button disabled={blocked || pending || unknown} onClick={remove}>确认删除此节点</button>
-    <button onClick={() => { request.current++; onCancel(); }}>取消节点删除</button>
-    {unknown ? <button onClick={onReread}>重读节点列表核清结果</button> : null}
-    {pending ? <p>取消只关闭本地确认，服务端删除仍待结果。</p> : null}
-  </section>;
+  return <NodeFormModal open headingId="remove-node-title" title={`移除 ${node.alias} · ${node.host}:${node.sshPort}`}
+    submitting={pending} onCancel={() => { request.current++; onCancel(); }}
+    save={<button className="danger" disabled={blocked || pending || unknown} onClick={remove}>确认移除</button>}>
+    <p>从清单移除此登记。首次认证失败的接入历史和主机信任会保留。已有业务引用时，中心会说明原因。</p>
+    <details><summary>诊断信息</summary>节点 ID：{node.id}</details>
+    {error && <ErrorBlock error={error} title={unknown ? '移除结果未知' : '无法移除节点'} />}
+    {unknown && <button onClick={onReread}>重读节点列表核清结果</button>}
+    {pending && <p role="status">正在移除登记…</p>}
+  </NodeFormModal>;
 }
