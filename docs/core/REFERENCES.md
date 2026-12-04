@@ -38,6 +38,8 @@ reference_projects/<owner>__<repository>/
 
 中心以 **1Panel 的中文多机管理**为主模板。一级“节点”打开所有被管机器，按名、地址或状态找机器，点名称进入同一节点的工作区；节点名和地址在配置、部署和任务回访中持续可见。从任务回原节点，从节点回原筛选清单。高频操作直接可达，详情、说明和日志按需打开。实现使用 XUI 现有前端技术栈，直接采用公开的布局、分区与选择交互；适配或移植的源码保留其许可和署名。后端在负责该数据或动作的领域原生扩充，沿用实际 Node、Task 与已冻结配置。[用户原话](../archive/2026-12-02_USER_UI_REDESIGN.md#用户补充中文参考与原生接口)
 
+1Panel 的节点抽屉按名称或地址定位对象；行操作组件只露出常用动作，其余在「更多」菜单。SSH 公钥页先列清单，新建或编辑才打开带对象名的表单，删除独立确认。XUI 公共中心采用这种列表、抽屉标题/正文/底部操作及确认的层次，保留中心自己的授权判断与凭据安全视图。核对版本为 2026-12-04 的 `283ce138`。[节点选择](https://github.com/1Panel-dev/1Panel/blob/283ce138757092ef1a7688589010d1a45e8dba84/frontend/src/layout/components/Sidebar/components/node-drawer/index.vue) · [行内及更多动作](https://github.com/1Panel-dev/1Panel/blob/283ce138757092ef1a7688589010d1a45e8dba84/frontend/src/components/table/TableOperationActions.vue) · [抽屉](https://github.com/1Panel-dev/1Panel/blob/283ce138757092ef1a7688589010d1a45e8dba84/frontend/src/components/drawer-pro/index.vue) · [凭据清单与编辑入口](https://github.com/1Panel-dev/1Panel/tree/283ce138757092ef1a7688589010d1a45e8dba84/frontend/src/views/host/ssh/ssh/certification)
+
 | 项目 · 2026-12-02 GitHub 星数 | 所查证据与采用范围 |
 |---|---|
 | 1Panel · 37,571 | 官方中文演示从“主节点”快捷菜单进入“多机概览”，可见节点管理、真实名称、地址和状态。演示只有一台，部分写操作受限。公开选择器实现名称/地址/组搜索、含状态的行、选中后关闭并触发目标变更。XUI 按节点 ID 导航，使用自己的管理状态与已有分组维度。两位用户分别指出多机菜单分散、概览在切换后使用频繁，因此把节点清单提到一级。[官方演示](https://demo.1panel.cn/) · [选择器源码](https://github.com/1Panel-dev/1Panel/blob/a2d00b6a8b69fa5089fe22192101e6eb5339a696/frontend/src/layout/components/Sidebar/components/node-drawer/index.vue) · [菜单分散](https://github.com/1Panel-dev/1Panel/issues/11294) · [频繁回到概览](https://github.com/1Panel-dev/1Panel/issues/11735) |
