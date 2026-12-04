@@ -34,3 +34,7 @@ PM 与 Worker 各自的独立真实首次认证失败均在十二类引用中留
 ## 克隆入口与新目标接入
 
 #2374 唯一写 NodesPage.tsx，在未选择 workspaceId 的清单直接挂载现有 NodeClone 并沿用原 props。#2375 的组件提供自己的打开按钮和独立办理弹窗，原外层仅作排版的 details/summary 由本次调用方调整。由已选源进入时沿用该源。新目标 /nodes?node=<cloneID> 用同一登记、原凭据、主机身份和实际管理资格走连接修正、信任、SSH 或明确接入。已保存的草稿和原身份均须保全，应用仍由管理员显式下发。接口变动同步两 PM。
+
+## 共享克隆回归测试
+
+主管指令 sup6779-6814-shared-tests 授权本 Worker 调整 web/tests/NodesPage.component.test.mjs 的克隆场景和 web/tests/CredentialDelete.component.test.mjs 的对应操作。按 #2378 实际组件先打开克隆弹窗，给出符合实际接口形状的已保存源，保留待处理动作互斥、目标/来源切换及失效时的原断言意图。没有新增产品签名。PM 在与 548567b0 完全一致的 web 树执行 node web/tests/NodeDelete.component.test.mjs，基线先报 client.getPasswordPolicy is not a function；允许在该测试的直接 fixture 补真实安全形状的 getPasswordPolicy。原输出在 PM 运行目录 node-delete-baseline.log。若有其他失败先核其原行为与实际接口。
