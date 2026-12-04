@@ -1,5 +1,9 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## 当前任务
+
+[#2375](https://github.com/wcyws/xui/issues/2375) 负责管理员从选定源克隆配置、编辑新目标并明确下发，以及创建用户等实际表单的可编辑默认值和示例。首段 [克隆到新目标](workers/clone-apply-2378.md) 使用节点清单、原草稿和部署确认，按同一目标核真实运行修订。PM15 集成并独立验收，PM16 维护节点接入、凭据及共享页面样式。下一段在本目标核其余表单；本段的结束条件、提前反思点见任务合同与 #2375。
+
 ## 当前能力
 
 [#2232 HY2 mkcp-legacy UDP FinalMask](workers/hy2-mkcp-legacy-native.md)已经接入原同次Clients native JSON/ZIP，保完整原数组/值、来源、历史身份和当前资格。真实SQLite/HTTP及PM自有封存的一次VM23完整Save/重开/两14字段Compile/唯一Push六阶段applied/官方Core原Blob与ZIP第二文件双向/AES负控恢复/Y-历史X链已独验，PM最终产品审查合格；原失败/封存、固定及对比Reference按版保留。PM负责最终产品review、原PR合并与唯一W验收，SUP核完整PM交付并接受PM，实际产品/Role生命周期见[原Issue](https://github.com/wcyws/xui/issues/2232)和消息箱；VM23已由SUP接回，writer=null。完整合同、原件及证据取原Task。[计划与领域边界](PLAN.md)
