@@ -30,3 +30,7 @@ Worker 以独立中心、自有数据库与实际 SSH 登录环境从浏览器�
 PM 与 Worker 各自的独立真实首次认证失败均在十二类引用中留下各一条 Task 和 SSH 主机键。主机键引用 Node 且硬删除会级联。主管批准在原 Node 存储增加最小持久移除状态，旧数据默认沿原语义。活动清单、深链接、绑定、快照写入按所选 Node 是否仍为活动登记判断；从新接入操作显式恢复同一端点时保全可核的原身份和主机信任。原 Task 仍能按原 ID 查阅。已有真实业务引用应说明具体原因。移除不能造成无用凭据被不可见引用永久锁住，须给出可实际操作的下一步，同时保全仍需的原配对凭据、信任和历史。参见 [主管批准的范围](https://github.com/wcyws/xui/issues/2374)（role-mailbox 指令 sup6779-6797-node-state）。
 
 扩充 Worker 写路径仅为 migrations/controller/nodes/{migrations.go,migrations_test.go}、internal/controller/store/clients/{binding.go,binding_test.go}、internal/controller/store/snapshots/{upsert.go,repository_test.go}。其他实际必须的调用/迁移组合入口由 PM 报准确路径。
+
+## 克隆入口与新目标接入
+
+#2374 唯一写 NodesPage.tsx，在未选择 workspaceId 的清单直接挂载现有 NodeClone 并沿用原 props。#2375 的组件提供自己的打开按钮和独立办理弹窗，原外层仅作排版的 details/summary 由本次调用方调整。由已选源进入时沿用该源。新目标 /nodes?node=<cloneID> 用同一登记、原凭据、主机身份和实际管理资格走连接修正、信任、SSH 或明确接入。已保存的草稿和原身份均须保全，应用仍由管理员显式下发。接口变动同步两 PM。
