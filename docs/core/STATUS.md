@@ -32,7 +32,9 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 ## 当前协调与工作方式
 
-**整套中文 UI 试用。** 内网候选由产品提交 `ad5aa9ed` 构建。打开「节点」可从独立空库接入机器，按名称、地址和管理状态找到目标。桌面和手机已实测首次密码或私钥接入、已有节点收紧后独立 SSH 复连、原任务回同机和原筛选。Xray 与 sing-box 已实测从所选机器修改默认配置、核对实际 Core JSON、显式应用并回读运行修订。[打开内网候选](http://10.1.2.4:18341/nodes) · [公共中心与双屏实图](https://github.com/wcyws/xui/pull/2348) · [Xray](https://github.com/wcyws/xui/pull/2350) · [sing-box](https://github.com/wcyws/xui/pull/2353)
+**公开 alpha.3 已收到实际试用反馈，当前正在返修。** 首次 SSH 失败后的移除、已授权节点暂离线、已有组件的处置和凭据操作归 [节点接入与管理](https://github.com/wcyws/xui/issues/2374)。源节点克隆、新目标显式下发和实际表单默认值归 [克隆与表单](https://github.com/wcyws/xui/issues/2375)。两个结果在同一中文主模板上集成。整版的桌面/手机真实复核、绿联单 YAML 和新 alpha 交付由 [#2373](https://github.com/wcyws/xui/issues/2373) 跟进，完成后再请管理员测试。[用户原话](../archive/2026-12-04_USER_ALPHA3_FEEDBACK.md)
+
+**上一版试用范围。** 内网候选由产品提交 `ad5aa9ed` 构建。打开「节点」可从独立空库接入机器，按名称、地址和管理状态找到目标。桌面和手机已实测首次密码或私钥接入、已有节点收紧后独立 SSH 复连、原任务回同机和原筛选。Xray 与 sing-box 已实测从所选机器修改默认配置、核对实际 Core JSON、显式应用并回读运行修订。[打开内网候选](http://10.1.2.4:18341/nodes) · [公共中心与双屏实图](https://github.com/wcyws/xui/pull/2348) · [Xray](https://github.com/wcyws/xui/pull/2350) · [sing-box](https://github.com/wcyws/xui/pull/2353)
 
 主线已能从公共「用户」按名称、ID 或邮箱找到一个身份，选择指定节点，保存后重新打开绑定并下载所选来源的订阅。两组独立身份与节点在桌面和 390px 手机均已验收，解码文件中的 UUID、入站和对外地址与各自的预期相符。[绑定和下载实证](https://github.com/wcyws/xui/pull/2355)
 
