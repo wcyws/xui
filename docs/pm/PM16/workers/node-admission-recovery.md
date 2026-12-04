@@ -24,3 +24,9 @@ Worker 以独立中心、自有数据库与实际 SSH 登录环境从浏览器�
 本任至上述首段可运行材料和实现交给 PM 或实证需调整范围，保留原任务返修；身份/信任、数据历史、跨域或现场边界变化时先报 PM，按 DELIVERY 防漂移交回或有据续任。创建/通信以 CODEX_ROLE_WORKFLOW，使用统一 role-mailbox。独立 worktree detached 于含本合同的提交，不建分支/PR。Astra 6.2 medium 用于跨层修正与情景验证；准确创建结果见原任务。
 
 正式 Worker [W16-2377](https://github.com/wcyws/xui/issues/2377)，上级 PM16-2374。assigned /work/xui/.worktrees/w16-node-admission-2377。运行证据 /work/xui/.local/pm16-2374/。
+
+## 真实失败登记及持久身份
+
+PM 与 Worker 各自的独立真实首次认证失败均在十二类引用中留下各一条 Task 和 SSH 主机键。主机键引用 Node 且硬删除会级联。主管批准在原 Node 存储增加最小持久移除状态，旧数据默认沿原语义。活动清单、深链接、绑定、快照写入按所选 Node 是否仍为活动登记判断；从新接入操作显式恢复同一端点时保全可核的原身份和主机信任。原 Task 仍能按原 ID 查阅。已有真实业务引用应说明具体原因。移除不能造成无用凭据被不可见引用永久锁住，须给出可实际操作的下一步，同时保全仍需的原配对凭据、信任和历史。参见 [主管批准的范围](https://github.com/wcyws/xui/issues/2374)（role-mailbox 指令 sup6779-6797-node-state）。
+
+扩充 Worker 写路径仅为 migrations/controller/nodes/{migrations.go,migrations_test.go}、internal/controller/store/clients/{binding.go,binding_test.go}、internal/controller/store/snapshots/{upsert.go,repository_test.go}。其他实际必须的调用/迁移组合入口由 PM 报准确路径。
