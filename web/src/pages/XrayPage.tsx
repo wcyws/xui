@@ -366,7 +366,7 @@ function DraftEditor({ nodeId, targetLabel, onBusy, coreBusy, onCorePending, onC
         <CrossNodeOutboundCopyEditor client={client} view={view} disabled={editorDisabled} />
         </details>
         <div className="advanced-panel" hidden={activeTab !== 'protocol'}>
-        <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
+        <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} apiAddress={localCore?.api_address} disabled={editorDisabled}
           onSubmit={(text) => editGroup('inbounds', text)} />
         <CFXHTTPPresetEditor key={`cfxhttp-${formsEditKey}`} client={client} nodeId={nodeId} inboundsText={texts.inbounds}
           outboundsText={texts.outbounds} disabled={!!pending || relayBusy || warpBusy || coreBusy} onPending={presetPending}
