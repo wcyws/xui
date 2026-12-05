@@ -169,14 +169,6 @@ function parseDashboardSummary(body: unknown): DashboardSummary | null {
   };
 }
 
-function parseUnavailableEnvelope(body: unknown): boolean {
-  if (!isObject(body) || body.ok !== false || !isNonEmptyString(body.request_id)) {
-    return false;
-  }
-  if (!isObject(body.error)) return false;
-  return body.error.code === 'UNAVAILABLE' && isNonEmptyString(body.error.message);
-}
-
 function isCommandPreset(value: unknown): value is CommandPreset {
   return isObject(value) && Object.keys(value).length === 5 && isNonEmptyString(value.id) &&
     typeof value.name === 'string' && typeof value.command === 'string' &&
@@ -1140,9 +1132,8 @@ class RestApiClient implements ApiClient {
     }
 
     if (response.status === 503) {
-      return parseUnavailableEnvelope(body)
-        ? dashboardUnavailable('unreachable')
-        : dashboardUnavailable('invalid_response');
+      const error = parseBackendError(body);
+      if (error?.code === 'UNAVAILABLE') return { ok: false, error };
     }
 
     return dashboardUnavailable('invalid_response');

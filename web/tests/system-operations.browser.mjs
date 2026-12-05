@@ -109,7 +109,9 @@ async function prove(browser, runtime) {
     const sse = await wire.text();
     await writeFile(file(`${tag}.sse`), sse);
     await save(`${tag}-task.json`, current);
-    const link = page.getByRole('link', { name: new RegExp(`^${linkPrefix} ${task.id}$`) });
+    const link = page.getByRole('link', {
+      name: linkPrefix === '查看原命令任务' ? /^查看原命令任务$/ : new RegExp(`^${linkPrefix} ${task.id}$`),
+    });
     const href = await link.getAttribute('href');
     assert.equal(href, `/tasks?task_id=${task.id}`);
     await link.click();
@@ -200,9 +202,12 @@ async function prove(browser, runtime) {
   await button(desk, '核对命令与影响').click();
   const commandDialog = desk.getByRole('dialog', { name: '确认执行命令' });
   const commandReview = await commandDialog.innerText();
-  for (const part of [desktopNode.alias, desktopNode.id, `127.0.0.1:${desktopNode.port}`, command, '命令可能中断服务或连接']) {
+  for (const part of [desktopNode.alias, `127.0.0.1:${desktopNode.port}`, command, '命令可能中断服务或连接']) {
     assert.ok(commandReview.includes(part), part);
   }
+  assert.ok(!commandReview.includes(desktopNode.id));
+  await commandDialog.getByText('查看完整节点 ID', { exact: true }).click();
+  assert.ok((await commandDialog.innerText()).includes(desktopNode.id));
   await desk.screenshot({ path: file('desktop-confirm.png'), fullPage: true });
   const originalCommand = await accept(desk, `/api/v1/nodes/${desktopNode.id}/commands`, button(desk, '确认执行命令'), 'desktop');
   assert.equal(originalCommand.node_id, desktopNode.id);
