@@ -193,8 +193,7 @@ compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大
   不为 Dashboard 另建一套 recent-tasks 专用 endpoint。
 - 通用 API 消费既有 C06-F09/C01-F34 列表链和 C28-F04 的最近任务截取能力；PM16 `C29-F17 TasksPage()`
   通过独立 `/tasks` 页面固定请求 `GET /api/v1/tasks?limit=20`，不把通用 Task 历史混入 Deployments。
-- 主列表按 wire 原值展示 `kind`、`node_id`（`null` 显示 `—`）、`status`、`phase`、`progress` 原始整数、
-  `updated_at`、`created_at` 和 `id`。通用详情完整展示九字段及原始 `payload` JSON。
+- 桌面和手机的任务清单首屏显示中文任务类型、目标、状态和「查看详情」，并保留进度与更新时间。用任务的 `node_id` 匹配当前节点清单后显示名称和 SSH 地址。节点清单读取失败、当前无匹配节点和任务未关联节点时分别说明。按原任务 ID 打开详情，可核对节点及任务标识、阶段、时间、原始 `payload` 和持久日志，关闭后回到原任务行。[两宽实测与历史任务回访](../pm/PM16/workers/task-list-target.md#pm-独立验收与复走)
 - 下发配置（`node.push`）详情另以简中显示该任务持久节点应答的来源、实际运行修订与同节点同运行修订的节点额度执行判断。各项按回执分别显示已知结果或缺证，保留失败阶段、原日志及独立的节点运行确认入口。[任务合同 #2332](../pm/PM16/workers/push-task-receipt.md)
 - 不从 Task wire 合成 `target`/`global`、百分比、phases、logs 或 `canceled`。Task列表没有分页器；未来列表分页
   必须先由后端新增 `items` 加 `cursor`/`has_more` 合同，前端不得从固定 20 条结果伪造分页。
