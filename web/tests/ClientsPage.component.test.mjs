@@ -150,6 +150,7 @@ try {
   assert.match(markup(), /暂无已保存的客户端/);
   assert.doesNotMatch(markup(), /已保存的身份/);
   assert.deepEqual(identityReads, [], 'first list must not select a target');
+  await click('创建用户');
   for (const [label, key] of [['客户端 ID', 'id'], ['显示名称', 'name'], ['显示邮箱', 'email'], ['VLESS UUID', 'vless_uuid'],
     ['HY2 认证', 'hy2_auth'], ['Xray 统计标识', 'xray_user_stat_identity']]) await edit(label, input[key]);
   failCreate = true;
@@ -229,6 +230,8 @@ try {
   assert.doesNotMatch(markup(), /this change has 尚未下发|old-applied/);
   assert.equal(bindings.size, 2);
   // Create a second explicit identity, then choose each stable ID through Get.
+  await click('创建用户');
+  await edit('显示邮箱', 'sample@test');
   await edit('客户端 ID', 'zulu');
   await edit('显示名称', 'Zulu');
   await submit('创建身份');
@@ -256,7 +259,7 @@ try {
   assert.equal(control('客户端额度 B（字节）').props.value, '999');
   assert.equal(control('启用客户端额度 B').props.value, 'false');
   assert.equal(control('客户端额度 B 到期时间').props.value, '2026-12-31T00:00:00.123456789Z');
-  assert.equal(control('显示名称').props.value, 'Zulu');
+  assert.equal(renderer.root.findAllByProps({ 'aria-label': '创建身份' }).length, 0);
   failTraffic = false;
   const beforeRefresh = listReads;
   await click('刷新客户端列表');
@@ -266,7 +269,7 @@ try {
   assert.equal(control('客户端额度 B（字节）').props.value, '999');
   assert.equal(control('启用客户端额度 B').props.value, 'false');
   assert.equal(control('客户端额度 B 到期时间').props.value, '2026-12-31T00:00:00.123456789Z');
-  assert.equal(control('显示名称').props.value, 'Zulu');
+  assert.equal(renderer.root.findAllByProps({ 'aria-label': '创建身份' }).length, 0);
   failList = true;
   await click('刷新客户端列表');
   assert.match(markup(), /UNAVAILABLE|req-failure/);
@@ -274,7 +277,7 @@ try {
   assert.equal(control('完整客户端 ID').props.value, input.id);
   assert.equal(control('客户端额度 B（字节）').props.value, '999');
   assert.equal(control('绑定启用状态').props.value, 'false');
-  assert.equal(control('显示名称').props.value, 'Zulu');
+  assert.equal(renderer.root.findAllByProps({ 'aria-label': '创建身份' }).length, 0);
   failList = false;
   await click('刷新客户端列表');
 
@@ -300,7 +303,7 @@ try {
   assert.equal(control('客户端额度 B（字节）').props.value, '999');
   assert.equal(control('启用客户端额度 B').props.value, 'false');
   assert.equal(control('客户端额度 B 到期时间').props.value, '2026-12-31T00:00:00.123456789Z');
-  assert.equal(control('显示名称').props.value, 'Zulu', 'creation form remains independent');
+  assert.equal(renderer.root.findAllByProps({ 'aria-label': '创建身份' }).length, 0, 'creation form remains independent');
   assert.deepEqual([...bindings], bindingsBeforeIdentity);
   assert.match(markup(), /此次保存尚未下发/);
   assert.deepEqual(listRows()[0].findAllByType('td').slice(0, 3).map((n) => n.children.join('')), [input.id, 'Updated identity', 'updated@test']);
@@ -347,6 +350,8 @@ try {
   await act(async () => { finishPolicy(); });
   assert.equal(control('客户端额度 B（字节）').props.value, '222');
   // An old creation success is still a central write, but cannot change target.
+  await click('创建用户');
+  await edit('显示邮箱', 'sample@test');
   await edit('客户端 ID', 'late-create');
   deferCreate = true;
   await act(async () => { void renderer.root.findByProps({ 'aria-label': '创建身份' }).props.onSubmit({ preventDefault() {} }); });
@@ -363,6 +368,7 @@ try {
   await mount();
   assert.match(markup(), /正在读取已保存的客户端/);
   for (const [id, saved] of previousIdentities) identities.set(id, saved);
+  await click('创建用户');
   for (const [label, value] of [['客户端 ID', 'new-during-list'], ['显示名称', '新'], ['显示邮箱', 'new@test'],
     ['VLESS UUID', 'new-uuid'], ['HY2 认证', 'new-auth'], ['Xray 统计标识', 'new-stat']]) await edit(label, value);
   await submit('创建身份');
