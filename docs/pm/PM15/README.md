@@ -6,6 +6,8 @@
 
 [创建用户 #2381](workers/client-form-2381.md) 从“用户 → 创建用户”开始。PM15 负责验证打开时的可编辑默认、邮箱示例、人工修改、提交与重新打开，分别核对用户身份、协议凭据、统计标识和已保存结果。随后按 #2375 列出的页面检查其余实际表单，沿已选对象和后端默认取值。普通表单不依赖测试机；原克隆 Worker 的单写和终验保留在 #2378。
 
+创建用户已由 [#2382](https://github.com/wcyws/xui/pull/2382) 合入。当前 [模板与入站表单 #2383](workers/template-forms-2383.md) 从已保存来源、切换目标到中心保存重开；本任止于该结果独验合入及余项归属核定。证书配置、系统快捷命令和用户 B 数量仍由 #2375 处理，PM16 负责节点接入、SSH 凭据及共享样式。
+
 ## 当前能力
 
 [#2232 HY2 mkcp-legacy UDP FinalMask](workers/hy2-mkcp-legacy-native.md)已经接入原同次Clients native JSON/ZIP，保完整原数组/值、来源、历史身份和当前资格。真实SQLite/HTTP及PM自有封存的一次VM23完整Save/重开/两14字段Compile/唯一Push六阶段applied/官方Core原Blob与ZIP第二文件双向/AES负控恢复/Y-历史X链已独验，PM最终产品审查合格；原失败/封存、固定及对比Reference按版保留。PM负责最终产品review、原PR合并与唯一W验收，SUP核完整PM交付并接受PM，实际产品/Role生命周期见[原Issue](https://github.com/wcyws/xui/issues/2232)和消息箱；VM23已由SUP接回，writer=null。完整合同、原件及证据取原Task。[计划与领域边界](PLAN.md)
