@@ -10,8 +10,8 @@ ENV CGO_ENABLED=0 GOOS=linux GOARCH=amd64
 RUN bash web/build-production.sh
 RUN apt-get update && apt-get install -y --no-install-recommends curl jq unzip && bash tools/release/controller/build-artifacts.sh /client --client-only
 
-# Docker Official alpine:latest resolved to 3.24.4 for this release.
-FROM alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+# Docker Official alpine:latest resolved to 3.25.0 for this release.
+FROM alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 RUN apk add --no-cache flock openssl tzdata
 COPY --from=build /src/web/xpanel-controller /usr/local/bin/xpanel-controller
 COPY tools/release/controller/compose-start.sh /usr/local/bin/xui-start

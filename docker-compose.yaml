@@ -9,10 +9,10 @@ name: xui
 
 services:
   xui:
-    image: xui:0.2.0-alpha.3
+    image: xui:0.2.0-alpha.4
     pull_policy: never
     build:
-      context: https://github.com/wcyws/xui/releases/download/0.2.0-alpha.3/xui-linux-amd64.tar.gz
+      context: https://github.com/wcyws/xui/releases/download/0.2.0-alpha.4/xui-linux-amd64.tar.gz
     platform: linux/amd64
     container_name: xui
     hostname: xui

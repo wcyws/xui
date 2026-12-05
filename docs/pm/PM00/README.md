@@ -1,6 +1,12 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
-## 当前任务 · 全站中文中心单文件安装与发行 #2357
+## 当前任务 · 绿联单文件升级及同版用户流程 #2389
+
+公开预发行 `0.2.0-alpha.4` 提供一份默认 YAML 与 Docker 自动获取的同版预编译包。固定产品 `8039f404` 在桌面和手机各自完成失败登记处理、凭据/用户表单、从同一源克隆到独立目标、草稿保存与显式下发，核实运行修订与监听，并复核 11 个一级页。绿联公源空目录冷装、真实 alpha.3 整目录同钥升级、独立 Docker 公源原样默认冷装均已验证，各有另一台设备的浏览器记录。[下载与用户指南](CONTROLLER_DEPLOYMENT.md#020-alpha4-首装或从-alpha3-升级) · [同版两宽](https://github.com/wcyws/xui/issues/2389#issuecomment-7430416786) · [克隆与运行确认](https://github.com/wcyws/xui/issues/2389#issuecomment-7430664203) · [公源三条实装](https://github.com/wcyws/xui/issues/2389#issuecomment-7430849010)
+
+[W00-2391 的安装输入](workers/alpha4-compose-2391.md)已验收归档。最终成品编译、现场验证和公开字节由 PM00 独立核对。
+
+## 已交付 · 全站中文中心单文件安装与发行 #2357
 
 公开版本 0.2.0-alpha.3 已在绿联官方 Docker 空项目导入单份中文 YAML 实装。另一台 LAN 设备直访节点页；沿用原 `./data` 重建后，在新浏览器重开原任务，并以保存的连接资料在同一台真实节点执行了第二条命令。此前的内部候选为 `ec78d87e`，旧 alpha.2 仍可下载。[下载 YAML](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.3/docker-compose.yaml) · [安装与改址](CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [最终同版实证](https://github.com/wcyws/xui/issues/2357#issuecomment-7367240156)
 
