@@ -2,7 +2,7 @@
 
 ## 当前任务 · 绿联单文件升级及同版用户流程 #2389
 
-绿联独立项目已从公开 alpha.3 建库，保留整个 `./data` 和原密钥升级至内部候选 `99453ba8`。该候选有 1440 和 390 两宽七项、11 个一级页的现场记录，其中总览的汇总不可用提示和普通命令的目标显示已交 PM16 修正。修正后的固定产品源 `8039f404` 已编成候选，在同一绿联项目沿用整目录和密钥后，两宽均可识别汇总不可用并在命令确认时核准目标。两宽还分别完成了失败登记的更正重试与移除、凭据与用户表单的保存回访，核过 11 个一级页和代表弹窗。桌面和手机各自从同一保存源克隆到独立新目标，在中心修改并重开草稿，显式下发后核对了运行修订与实际监听。公开发行、绿联公源冷装及升级、独立 Docker 默认安装与另一设备浏览器回访、现场归还由本任务接续。[两套新目标的接入、下发及运行确认](https://github.com/wcyws/xui/issues/2389#issuecomment-7430664203) · [两宽实办及历史对象的实测范围](https://github.com/wcyws/xui/issues/2389#issuecomment-7430416786) · [本版同库实测与两成员摘要](https://github.com/wcyws/xui/issues/2389#issuecomment-7430330724) · [发行跟踪](https://github.com/wcyws/xui/issues/2389) · [界面修正](https://github.com/wcyws/xui/issues/2394) · [管理员首装或升级](CONTROLLER_DEPLOYMENT.md#020-alpha4-首装或从-alpha3-升级)
+公开预发行 `0.2.0-alpha.4` 提供一份默认 YAML 与 Docker 自动获取的同版预编译包。固定产品 `8039f404` 在桌面和手机各自完成失败登记处理、凭据/用户表单、从同一源克隆到独立目标、草稿保存与显式下发，核实运行修订与监听，并复核 11 个一级页。绿联公源空目录冷装、真实 alpha.3 整目录同钥升级、独立 Docker 公源原样默认冷装均已验证，各有另一台设备的浏览器记录。[下载与用户指南](CONTROLLER_DEPLOYMENT.md#020-alpha4-首装或从-alpha3-升级) · [同版两宽](https://github.com/wcyws/xui/issues/2389#issuecomment-7430416786) · [克隆与运行确认](https://github.com/wcyws/xui/issues/2389#issuecomment-7430664203) · [公源三条实装](https://github.com/wcyws/xui/issues/2389#issuecomment-7430849010)
 
 [W00-2391 的安装输入](workers/alpha4-compose-2391.md)已验收归档。最终成品编译、现场验证和公开字节由 PM00 独立核对。
 

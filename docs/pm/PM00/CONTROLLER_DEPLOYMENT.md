@@ -2,7 +2,7 @@
 
 ## 绿联 NAS 单文件安装
 
-使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。0.2.0-alpha.4 公开后，首装和升级都只需下载同一份 YAML。[下载 0.2.0-alpha.4 的 docker-compose.yaml](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.4/docker-compose.yaml)
+使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。首装和从 alpha.3 升级都只需下载同一份公开 YAML。[下载 0.2.0-alpha.4 的 docker-compose.yaml](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.4/docker-compose.yaml)
 
 1. 在 NAS 的 Docker 中选择「项目 → 创建」，项目名称填 `xui`，存放路径选择一个空目录。
 2. 选择「导入」，打开刚下载的 `docker-compose.yaml`。默认连接已有的外部 macvlan `vnet`，使用 IP `10.1.2.12`、MAC `02:22:02:22:02:12` 和容器 DNS `10.1.2.3`。确认该地址和 MAC 空闲，且 IP 在 DHCP 自动分配范围外。
@@ -23,7 +23,7 @@
 
 ### 0.2.0-alpha.4 首装或从 alpha.3 升级
 
-本节供 alpha.4 公开后使用。打开仓库的 Releases，选择版本号为 `0.2.0-alpha.4` 的预发行，在 Assets 中只下载 `docker-compose.yaml`。NAS 的 Docker 会从 YAML 内的同版地址下载 `xui-linux-amd64.tar.gz` 并装配本机镜像。部署前请准备一台能访问管理网的电脑或手机，用于打开中心。[发行列表](https://github.com/wcyws/xui/releases)
+打开 0.2.0-alpha.4 发行页，在 Assets 中只下载 `docker-compose.yaml`。NAS 的 Docker 会从 YAML 内的同版地址下载 `xui-linux-amd64.tar.gz` 并装配本机镜像。部署前请准备一台能访问管理网的电脑或手机，用于打开中心。[0.2.0-alpha.4 发行页](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.4)
 
 **首次安装。** 在绿联 Docker 的「项目 → 创建项目」中选择空目录并导入 YAML。使用默认配置前，确认现有网络 `vnet`、DNS 和上表的网段符合本机设置，默认 IP/MAC 可用，项目和容器名 `xui` 可用。若在已有中心旁边试装，请给新项目使用独立目录、项目名、服务名、容器名、hostname、镜像标记和空闲 IP/MAC。保留 YAML 中的同版运行包地址。点击「立即部署」，等项目卡片显示运行中，从另一台设备打开 `http://10.1.2.12/nodes`（改址时使用实际 IP）。新中心应显示空的节点清单，并在项目的 `data/` 中生成自己的库和密钥。
 
@@ -33,6 +33,10 @@
 2. 在绿联 Docker 停止原项目。把原 YAML、项目使用的 `.env`（如有）和**整个 `data/` 目录**一起备份到另一目录。核对备份中有原来的 `controller.db` 和 `controller-key.b64`；保管好密钥。
 3. 在原项目目录换入下载的 alpha.4 YAML。将原有的项目名、容器名、外部网络、IP/MAC、DNS 和 `./data:/data` 挂载对应到原设置，保留新版镜像标记和同版运行包地址。使用原项目重新构建并启动。使用命令行时，可在原项目目录运行 `docker compose -f docker-compose.yaml up -d --build --force-recreate`。
 4. 从另一台设备新开浏览器，访问原中心地址的 `/nodes`。核对原节点、凭据和历史任务；已有配置草稿时，进入原节点重开草稿。若看到空清单，先停止项目并检查实际挂载的宿主目录。若日志提示「已有数据，缺少原密钥」，从同一停机备份恢复该库配对的 `controller-key.b64` 后再启动。
+
+绿联官方 Docker 已在空目录从公开包构建、启动并显示运行中。在已有中心旁边实测时使用独立名称和地址。升级实测从真正的 alpha.3 配置、数据库和配钥启动，原目录换版后，2 个节点、2 项凭据、4 条历史任务和已保存的源草稿均与升级前一致。两次均由另一台局域网设备的浏览器打开。
+
+在普通 Docker 上，本版另用 Docker 29.6.2、Compose 5.1.3 和 Buildx v0.33.0，按公开 YAML 原样部署。若构建提示缺少 Buildx 或远程上下文返回 tar 头错误，先检查 `docker buildx version`，再核安装环境能否解析并访问 GitHub 的发布地址与下载重定向域名。隔离测试修正这两项环境条件后成功，另一台设备的浏览器通过仅通往测试网络的临时通道打开默认中心。三处程序与浏览器 JS、CSS 的摘要均对应同一公开包。[公开成员摘要与三条实装记录](https://github.com/wcyws/xui/issues/2389#issuecomment-7430849010)
 
 ### 安装后试用节点、凭据和克隆
 
