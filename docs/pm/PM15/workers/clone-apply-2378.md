@@ -41,4 +41,8 @@ node .local/proof/browser.mjs .local/proof/fresh 390
 node .local/proof/apply.mjs .local/proof/fresh 390
 ```
 
-**本次应用与现场接续。** run2 手机目标 `c8d33cb5a08e0c821f8c39c93d2cae44` 受理的原 node.push 为 `0e18b61bb3a02411ec494c55640790fb`，请求修订 `07c460adec2197a6af6e8cbad962fa3d`，终态 failed/upload，传输 0 字节。该测试 sshd 没有节点组件，目标 draft 的 last_applied_revision 仍为空。现场成功接入、实际应用与运行修订须由 PM 在分配的测试机独立取证。核冷快照、原 SSH 恢复通道及兼容空机条件；在新中心创建有额度的独立源，沿上述步骤在克隆目标的原 ID 上安装匹配的 Node release/Xray 版本；成功后核管理与密码策略，保存新目标配置、查看完整预览、显式提交，比较原 Task、自身运行确认和源配置；还场后重验原 SSH。
+**本次应用与现场接续。** run2 手机目标 `c8d33cb5a08e0c821f8c39c93d2cae44` 受理的原 node.push 为 `0e18b61bb3a02411ec494c55640790fb`，请求修订 `07c460adec2197a6af6e8cbad962fa3d`，终态 failed/upload，传输 0 字节。该测试 sshd 没有节点组件，目标 draft 的 last_applied_revision 仍为空。
+
+**PM 独立终验。** 本次自建中心用 1440px 和 390px 的嵌入式生产页面复核可编辑默认、真实保存及缺额度目标入口。现场沿同一克隆 ID 操作。首次安装因 DNS 无法解析官方发布域名，在下载阶段失败。恢复解析后从浏览器选择 Xray 26.11.9 和节点组件 v0.1.7-pm07.3，安装成功。管理私钥及恢复路径验证通过，密码登录已关闭。
+
+在目标工作区将业务入站端口从 31942 改为 31947，保存、重开后核实新值，在 390px 审核完整 JSON 并明确应用。任务、浏览器展示、中心最后应用修订与节点运行库均读到同一修订，Xray 正在监听新端口。源导出前后完全一致，仍为 31942。独立目标的 Node、Agent 和 Xray 文件摘要符合公开发行物，实际过程及剩余共享入口工作见 [产品 PR #2380](https://github.com/wcyws/xui/pull/2380)。
