@@ -22,6 +22,7 @@ const (
 const selectNodeListSQL = `
 SELECT id, alias, host, ssh_port, credential_id, created_at, updated_at
 FROM nodes
+WHERE id NOT IN (SELECT node_id FROM removed_node_registrations)
 ORDER BY id ASC`
 
 // List reads every persisted Node in deterministic ID order from the

@@ -91,6 +91,8 @@ export interface RecoveryTarget {
   trust_version: string;
 }
 export interface OnboardNodeInput {
+  node_id?: string;
+  after_task_id?: string;
   ip: string;
   alias?: string;
   ssh_port: number;
@@ -100,6 +102,7 @@ export interface OnboardNodeInput {
 }
 
 export interface PasswordPolicyState {
+  workspace?: boolean;
   dd_installation?: { attempt_task_id: string; root_task_id: string; previous_task_id?: string; node_id: string; task_id: string; plan_id: string };
   managed?: TaskRecord;
   download?: { target?: RecoveryTarget; reason?: string; latest?: TaskRecord };

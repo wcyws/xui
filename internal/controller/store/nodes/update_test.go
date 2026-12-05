@@ -527,7 +527,7 @@ func openNodeUpdateDriverDB(t *testing.T, state *nodeUpdateDriverState) *sql.DB 
 
 func assertNodeUpdateDriverQuery(t *testing.T, state *nodeUpdateDriverState, nodeID string) {
 	t.Helper()
-	if got := strings.Join(strings.Fields(state.query), " "); got != "SELECT created_at, host, ssh_port FROM nodes WHERE id = ?" {
+	if got := strings.Join(strings.Fields(state.query), " "); got != "SELECT created_at, host, ssh_port FROM nodes WHERE id = ? AND id NOT IN (SELECT node_id FROM removed_node_registrations)" {
 		t.Fatalf("query = %q, want one parameterized created_at lookup", got)
 	}
 	if len(state.queryArgs) != 1 || state.queryArgs[0].Value != nodeID {

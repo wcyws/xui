@@ -39,6 +39,7 @@ func (s *Service) ConfigureDDRecovery(read func(context.Context, string) (*DDRec
 
 // PasswordPolicyState is a local read. Only the explicit POST admits SSH work.
 type PasswordPolicyState struct {
+	Workspace   bool                   `json:"workspace"`
 	DD          *DDInstallation        `json:"dd_installation,omitempty"`
 	Managed     *contracttask.Task     `json:"managed,omitempty"`
 	Download    *DownloadRecoveryState `json:"download,omitempty"`
@@ -119,6 +120,10 @@ func (s *Service) PasswordPolicy(ctx context.Context, nodeID string) (PasswordPo
 	if err != nil {
 		return state, err
 	}
+	state.Workspace, err = s.onboardingAdmission.ManagedWorkspace(ctx, nodeID)
+	if err != nil {
+		return state, err
+	}
 	var source *contracttask.Task
 	if len(originals) > 0 {
 		state.Original = &originals[0]
@@ -153,6 +158,7 @@ func (s *Service) PasswordPolicy(ctx context.Context, nodeID string) (PasswordPo
 			dd = candidate
 			source = &dd.Task
 			state.DD = &dd.Installation
+			state.Workspace = true
 		}
 	}
 	if source == nil {

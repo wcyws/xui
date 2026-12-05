@@ -44,16 +44,50 @@ func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr, input boo
 		if err != nil {
 			return err
 		}
+		if input.NodeID != "" && existing != input.NodeID {
+			return derrors.New(derrors.CodeConflict, "选定节点的地址已变化，请重新打开连接资料。")
+		}
 		if existing != "" {
-			var id string
-			err := tx.QueryRowContext(ctx, "SELECT id FROM tasks WHERE node_id = ? AND kind = ? ORDER BY created_at DESC LIMIT 1", existing, bootstrap.OnboardingKind).Scan(&id)
-			if errors.Is(err, sql.ErrNoRows) {
-				return derrors.New(derrors.CodeConflict, "该目标已有节点 "+existing+"，请从节点列表管理该节点并核对 SSH 主机信任。")
+			var removed bool
+			if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM removed_node_registrations WHERE node_id=?)", existing).Scan(&removed); err != nil {
+				return err
 			}
+			var id, status, phase string
+			var payload []byte
+			err := tx.QueryRowContext(ctx, "SELECT id,status,phase,payload FROM tasks WHERE node_id=? AND kind=? ORDER BY created_at DESC,id DESC LIMIT 1", existing, bootstrap.OnboardingKind).Scan(&id, &status, &phase, &payload)
+			if err != nil && !errors.Is(err, sql.ErrNoRows) {
+				return err
+			}
+			if !removed && input.NodeID == "" {
+				if id == "" {
+					return derrors.New(derrors.CodeConflict, "此地址已登记，请从清单打开该节点的连接资料。")
+				}
+				return &bootstrap.ExistingOnboarding{TaskID: id}
+			}
+			if input.NodeID != "" && (removed || id != input.AfterTask) {
+				return derrors.New(derrors.CodeConflict, "登记或接入任务已变化，请重新读取原节点。")
+			}
+			if id != "" {
+				var prior bootstrap.OnboardingResult
+				if err := json.Unmarshal(payload, &prior); err != nil {
+					return err
+				}
+				if status != "failed" || (phase != "password_login" && phase != "key_login") || prior.InitialLogin != "failed" || prior.Management != "pending" || prior.Trust != nil {
+					return derrors.New(derrors.CodeConflict, "请从原节点核对接入结果与主机信任。")
+				}
+			}
+			managed, err := managementEvidence(ctx, tx, existing)
 			if err != nil {
 				return err
 			}
-			return &bootstrap.ExistingOnboarding{TaskID: id}
+			if managed {
+				return derrors.New(derrors.CodeConflict, "此节点已有管理记录，请回到节点工作区。")
+			}
+			if removed {
+				if _, err := tx.ExecContext(ctx, "DELETE FROM removed_node_registrations WHERE node_id=?", existing); err != nil {
+					return err
+				}
+			}
 		}
 
 		bound := onboardingTx{tx}
@@ -62,8 +96,19 @@ func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr, input boo
 			return err
 		}
 		publicKey = ssh.MarshalAuthorizedKey(parsed)
-		node, err = nodes.NewNodeCreator(storenodes.NewRepository(a.db, bound)).CreateNode(ctx,
-			nodes.CreateNodeInput{Alias: input.Alias, Host: ip.String(), Port: input.Port, Credential: credentialID})
+		repo := storenodes.NewRepository(a.db, bound)
+		if existing == "" {
+			node, err = nodes.NewNodeCreator(repo).CreateNode(ctx,
+				nodes.CreateNodeInput{Alias: input.Alias, Host: ip.String(), Port: input.Port, Credential: credentialID})
+		} else {
+			node, err = repo.GetTx(ctx, tx, existing)
+			if err != nil {
+				return err
+			}
+			node.CredentialID = credentialID
+			node.Alias = input.Alias
+			node, err = repo.Update(ctx, node)
+		}
 		if err != nil {
 			return err
 		}
@@ -133,6 +178,25 @@ func (a onboardingAdmission) managementKey(ctx context.Context, tx *sql.Tx, inpu
 		Name: "节点 " + input.Alias, Type: credentials.CredentialKindPrivateKey, Username: "root", Secret: encoded,
 	})
 	return credential.ID, signer.PublicKey(), err
+}
+
+// Read only durable reports produced by this node's management chain.
+func managementEvidence(ctx context.Context, reader interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}, id string) (bool, error) {
+	var managed bool
+	err := reader.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM node_observations WHERE node_id=?1)
+      OR EXISTS(SELECT 1 FROM node_snapshots WHERE node_id=?1 AND state IN ('ready','not_ready'))
+      OR EXISTS(SELECT 1 FROM tasks WHERE node_id=?1 AND
+        ((kind='node.bootstrap' AND status='success' AND json_extract(payload,'$.outcome')='managed'
+           AND json_extract(payload,'$.receipt.node_id')=?1 AND json_extract(payload,'$.receipt.outcome')='managed')
+        OR (kind IN ('node.onboard','node.onboard.download-recovery') AND json_extract(payload,'$.management')='managed'
+           AND json_extract(payload,'$.bootstrap.receipt.node_id')=?1 AND json_extract(payload,'$.bootstrap.receipt.outcome')='managed')))`, id).Scan(&managed)
+	return managed, err
+}
+
+func (a onboardingAdmission) ManagedWorkspace(ctx context.Context, id string) (bool, error) {
+	return managementEvidence(ctx, a.db, id)
 }
 
 func (a onboardingAdmission) CheckRecoveryTarget(ctx context.Context, node nodes.Node) error {

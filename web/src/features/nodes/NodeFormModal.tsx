@@ -33,8 +33,10 @@ export function NodeFormModal({ open, title, submitting, children, save, onCance
     event.preventDefault();
     close();
   }}>
-    <div className="node-form-modal__body">
+    <header className="node-form-modal__header">
       <h2 id={headingId} ref={heading} tabIndex={-1}>{title}</h2>
+    </header>
+    <div className="node-form-modal__body">
       {children}
     </div>
     <footer className="node-form-modal__actions">

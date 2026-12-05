@@ -19,6 +19,7 @@ import (
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	nodeschema "github.com/wcyws/xui/migrations/controller/nodes"
 	"golang.org/x/crypto/ssh"
 	_ "modernc.org/sqlite"
 )
@@ -724,7 +725,7 @@ CREATE TABLE node_ssh_host_keys (
     confirmed INTEGER NOT NULL DEFAULT 0,
     trust_version INTEGER NOT NULL DEFAULT 1,
     updated_at TEXT NOT NULL
-);`); err != nil {
+);` + nodeschema.RemoveRegistrationSQL); err != nil {
 		t.Fatalf("create manager test schema error = %v", err)
 	}
 	return db

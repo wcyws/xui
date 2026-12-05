@@ -17,8 +17,8 @@ import (
 
 func TestDefinitionsCreateNodesMigration(t *testing.T) {
 	definitions := nodemigrations.Definitions()
-	if len(definitions) != 3 {
-		t.Fatalf("Definitions() length = %d, want 3", len(definitions))
+	if len(definitions) != 4 {
+		t.Fatalf("Definitions() length = %d, want 4", len(definitions))
 	}
 	if definitions[0].Version != 2002 || definitions[0].Name != "create_nodes" || definitions[0].Up == nil {
 		t.Fatalf("Definitions()[0] = %#v, want version 2002/create_nodes/up", definitions[0])
@@ -34,7 +34,7 @@ func TestDefinitionsCreateNodesMigration(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 4 || report.Applied[1].Version != 2002 || report.Applied[1].Name != "create_nodes" || report.Applied[2].Version != 2005 || report.Applied[2].Name != "create_node_ssh_host_keys" {
+	if len(report.Applied) != 5 || report.Applied[1].Version != 2002 || report.Applied[1].Name != "create_nodes" || report.Applied[2].Version != 2005 || report.Applied[2].Name != "create_node_ssh_host_keys" {
 		t.Fatalf("migration report = %#v, want credentials, nodes, then host keys", report)
 	}
 
