@@ -11,3 +11,7 @@
 允许产品路径：web/src/features/nodes 的凭据、接入、节点编辑、清单及工作区直接组件（排除 NodeClone 及其测试），web/src/pages/NodesPage.tsx、web/src/{App,AppShell}.tsx、web/src/styles.css、web/src/components 内本目标必要共用 UI、web/src/api 对应原成员与测试。服务端限 internal/controller/{store/credentials,credentials,httpapi/credentials} 及确需的原 #2374 直接 DTO/调用点；准确新增路径或超出授权的测试先交 PM。原有业务删除须按用户规则。开发材料放 /work/xui/.local/pm16-2374/credentials-next/worker，只提交本结果；领域文档、集成、终验由 PM 办理。现场仅自造 SQLite、密钥、虚拟测试身份与 loopback，禁止接触已还 .7、.6、配对、旧库/原件、试用或 NAS。不得读 PM 私有密钥或复用受保全 DB。无获准债。
 
 本任到可运行交付。给源提交、可复跑命令、输入/必要前提、真实回执、两宽截图与版本边界。请由网页新建、选择、编辑、重开、受引用删除、改绑及无引用删除，核安全响应及数据保全；给全页清单和必要操作脚本。首个真实 UI→HTTP→SQLite 关键环节给 PM checkpoint。若范围或证据缺失、路径冲突、用户行为冲突或上下文承压，在原任务报告；不另派助手、不另开分支。PM 用独立自造库和虚拟身份亲跑、核 diff 及正常成品再集成。
+
+## 一级系统维护的目标选择
+
+主管 6877 裁决增加 web/src/pages/SystemPage.tsx、web/tests/SystemPage.component.test.mjs，由 PM16 单写。PM 独验仅登记节点的真实 workspace=false，而从一级「系统维护」选择同机仍显示十二项运维。单机运维与原深链用同一管理资格，未接入显示人读名称/地址、前往修正入口；已获权暂离线保留。中心备份恢复、自存命令不依赖该资格，保留正常办理。PM15 的 CommandPresetsPanel 专用表单维持原归属。两宽核首次失败与已获权节点，不需要发起重启或 DD。无匹配版本提供准确可执行的发布/刷新入口，项目支持和当次安装资产核验各按来源。PM 自造基线 11 页的 22 次路由读回、500/200 与未获权机器的运维界面均已保存。
