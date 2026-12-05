@@ -33,7 +33,7 @@ export function NodeDelete({ node, blocked, refreshKey = 0, onDeleted, onUncheck
     else if (result.value.id !== node.id) setError({ phase: 'fetch', cause: 'invalid_response', message: '节点删除目标不匹配' });
   }
   return <NodeFormModal open headingId="remove-node-title" title={`移除 ${node.alias} · ${node.host}:${node.sshPort}`}
-    submitting={pending} onCancel={() => { request.current++; onCancel(); }}
+    submitting={false} onCancel={() => { request.current++; onCancel(); }}
     save={<button className="danger" disabled={blocked || pending || unknown} onClick={remove}>确认移除</button>}>
     <p>从清单移除此登记。首次认证失败的接入历史和主机信任会保留。已有业务引用时，中心会说明原因。</p>
     <details><summary>诊断信息</summary>节点 ID：{node.id}</details>

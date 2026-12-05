@@ -100,6 +100,9 @@ export function ManagedReceipt({ accepted, onTerminal }: { accepted: TaskRecord;
   const data = task.payload && typeof task.payload === 'object' ? task.payload as Record<string, unknown> : {};
   const nested = data.bootstrap && typeof data.bootstrap === 'object' ? data.bootstrap as Record<string, unknown> : {};
   const remote = nested.receipt && typeof nested.receipt === 'object' ? nested.receipt as Record<string, unknown> : {};
+  // Exit 41 carried only the original generic detail on older centers.
+  const componentDetected = task.phase === 'environment_check' && data.initial_login === 'verified' &&
+    typeof data.detail === 'string' && (data.detail.startsWith('空机检查发现已有组件：') || data.detail === '目标已有管理组件，请从原管理入口核对。');
   const assetsVerified = Array.isArray(remote.completed_actions) && remote.completed_actions.includes('verified-assets');
   const trust = data.trust_conflict && typeof data.trust_conflict === 'object' ? data.trust_conflict as Record<string, unknown> : {};
   const prior = trust.trusted && typeof trust.trusted === 'object' ? trust.trusted as Record<string, unknown> : {};
@@ -113,7 +116,7 @@ export function ManagedReceipt({ accepted, onTerminal }: { accepted: TaskRecord;
     <dl>{Object.entries({ initial_login: '首次认证', key: '管理密钥', management: '管理环境', password: 'SSH 密码登录', recovery: '恢复检查' }).map(([field, label]) =>
       <div key={field}><dt>{label}</dt><dd>{outcomes[String(data[field])] ?? '待核对'}</dd></div>)}</dl>
     {typeof prior.version === 'string' && <p>原 SSH 信任版本 {prior.version} · 原指纹 {String(prior.fingerprint)} · 本次观察 {String(observed.endpoint)} {String(observed.fingerprint)}</p>}
-    {task.phase === 'environment_check' && data.initial_login === 'verified' && data.management === 'failed' && <p>SSH 已通过，空机检查受阻。请在原中心打开该节点；更换中心时，可到<Link to="/system">系统维护 → 中心备份与恢复</Link>，用原中心备份及配对密钥恢复后回访。</p>}
+    {componentDetected && <p>SSH 已通过，原服务已保留。若知道原中心，请在其节点清单按地址打开此节点；若需恢复原中心，可到<Link to="/system">系统维护 → 中心备份与恢复</Link>，用原中心备份及配对密钥恢复后回访。来源未知时，请先向原管理员核对该地址与安装记录。</p>}
     {typeof data.detail === 'string' && <p>{data.detail}</p>}
     {task.kind === 'node.onboard.download-recovery' && assetsVerified && <p>节点已下载固定版本资产并完成摘要校验。</p>}
     {typeof nested.error_code === 'string' && <p>安装阶段 {String(nested.failure_phase)} · {nested.error_code}</p>}
@@ -121,8 +124,8 @@ export function ManagedReceipt({ accepted, onTerminal }: { accepted: TaskRecord;
   </section>;
 }
 
-export function SavedPasswordPolicy({ node, blocked, refreshKey, targetRevision, onTarget, verified }: {
-  node: NodeSummary; blocked: boolean; refreshKey: number; targetRevision: string; onTarget: (t?: RecoveryTarget) => void; verified?: RecoveryTarget;
+export function SavedPasswordPolicy({ node, blocked, refreshKey, targetRevision, onTarget, verified, displayedTask }: {
+  node: NodeSummary; blocked: boolean; refreshKey: number; targetRevision: string; onTarget: (t?: RecoveryTarget) => void; verified?: RecoveryTarget; displayedTask?: string;
 }) {
   const client = useApiClient();
   const location = useLocation();
@@ -191,7 +194,7 @@ export function SavedPasswordPolicy({ node, blocked, refreshKey, targetRevision,
   if (error && !state) return <ErrorBlock title="读取原接入结果失败" error={error} />;
   if (!state || !source) return null;
   return <section aria-label="原节点接入与密码登录">
-    {state.original?.phase === 'environment_check' && state.original.status === 'failed' && <ManagedReceipt accepted={state.original} />}
+    {state.original?.phase === 'environment_check' && state.original.status === 'failed' && state.original.id !== displayedTask && <ManagedReceipt accepted={state.original} />}
     {state.original && <p>原接入任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.original.id)}`}>{state.original.id}</Link> · {stateLabel(state.original.status === 'success' ? 'succeeded' : state.original.status)}</p>}
     {state.managed && <p>{state.dd_installation ? 'DD 恢复任务' : '管理安装任务'} <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.managed.id)}`}>{state.managed.id}</Link></p>}
     {state.dd_installation && <details><summary>核对 DD 安装来源</summary>

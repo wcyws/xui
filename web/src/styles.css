@@ -791,6 +791,7 @@ pre { max-width: 100%; overflow: auto; }
 .node-directory th:nth-child(2) { width: 16%; }
 .node-directory th:nth-child(3) { width: 38%; }
 .node-directory th:nth-child(4) { width: 23%; }
+.node-list__management strong { display: block; margin-bottom: 0.25rem; }
 .node-list__management time { display: block; }
 .node-traffic {
   margin: 0;

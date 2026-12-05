@@ -22,7 +22,7 @@ function ManagementStatus({ management, loading, failed }: {
   const label = state ? stateLabel(state) : loading ? '正在读取' : failed ? '未取得' : '未知';
   return <>
     <span className="node-list__status">
-      <span aria-hidden="true" className="node-list__dot" data-state={state} />{label}
+      <span aria-hidden="true" className="node-list__dot" data-state={state} />管理观测 · {label}
     </span>
     <span className="node-list__secondary">
       {management?.observed_at
@@ -136,6 +136,8 @@ export function NodeList({
     setParams(next, { replace:true });
   }
   const group = (id: string) => {
+    const policy = access.get(id);
+    if (policy?.workspace === false && policy.original?.status === 'failed') return 'attention';
     const state = management.get(id)?.state;
     if (state === 'ready') return 'ready';
     if (!state || state === 'unknown' || (state === 'unavailable' && !management.get(id)?.observed_at)) return 'unknown';

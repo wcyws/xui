@@ -49,11 +49,17 @@ export function NodesPage() {
   const accessQuery = useAsync(client, async c => {
     const entries = await Promise.all(nodes.map(async node => [node.id, await c.getPasswordPolicy(node.id)] as const));
     const states = new Map<string, PasswordPolicyState>();
-    for (const [id, result] of entries) if (result.ok) states.set(id,result.value);
-    return {ok:true as const, value:{client:c, nodes, refreshKey, states}};
+    const failures = new Set<string>();
+    for (const [id, result] of entries) {
+      if (result.ok) states.set(id, result.value);
+      else failures.add(id);
+    }
+    return {ok:true as const, value:{client:c, nodes, refreshKey, states, failures}};
   }, [client, source.nodes, refreshKey]);
   const access = accessQuery.data?.client === client && accessQuery.data.nodes === nodes && accessQuery.data.refreshKey === refreshKey
     ? accessQuery.data.states : new Map<string,PasswordPolicyState>();
+  const policyRead = accessQuery.data?.client === client && accessQuery.data.nodes === nodes && accessQuery.data.refreshKey === refreshKey ? accessQuery.data : null;
+  const retryAccess = () => setRefreshKey(old => old + 1);
   const nodesReady = !loading && !error && data?.client === client && data.generation === generation && data.refreshKey === refreshKey && !(uncheckedList?.client === client && uncheckedList.generation === generation && uncheckedList.refreshKey === refreshKey);
   const updated = (saved: CreatedNode) => {
     setSource(old => ({ ...old, nodes: old.nodes.map(node => node.id === saved.ID ? { id: saved.ID, alias: saved.Alias, host: saved.Host, sshPort: saved.SSHPort, credentialId: saved.CredentialID, createdAt: saved.CreatedAt, updatedAt: saved.UpdatedAt } : node) }));
@@ -70,7 +76,12 @@ export function NodesPage() {
   useEffect(() => {
     setSelected(requestedQuotaId ?? '');
   }, [requestedQuotaId]);
-  const quotaVisible = !!access.get(selected)?.workspace;
+  const [quotaTarget, setQuotaTarget] = useState<{ client: typeof client; id: string } | null>(null);
+  const selectedPolicy = access.get(selected);
+  useEffect(() => {
+    if (selectedPolicy) setQuotaTarget(selectedPolicy.workspace ? { client, id: selected } : null);
+  }, [client, selected, selectedPolicy]);
+  const quotaVisible = !!selected && quotaTarget?.client === client && quotaTarget.id === selected && selectedPolicy?.workspace !== false;
   useEffect(() => {
     if (quotaVisible && typeof document !== 'undefined') document.getElementById('node-quota')?.focus();
   }, [selected, quotaVisible]);
@@ -119,6 +130,7 @@ export function NodesPage() {
     if (currentDeletion && typeof document !== 'undefined') document.getElementById('node-delete')?.focus();
   }, [currentDeletion]);
   const deletingNodes = [...nodeRequests.filter(w => w.client === client && w.kind === 'delete').map(w => w.id), ...(currentDeletion ? [currentDeletion.node.id] : [])];
+  const quotaBlocked = !nodesReady || !selectedPolicy?.workspace || deletingNodes.includes(selected);
   const busyNodes = nodeRequests.filter(w => w.client === client && w.kind !== 'delete').map(w => w.id);
   const nodeDeleted = (id: string) => {
     if (!active.current || currentSource.current.client !== client) return;
@@ -147,7 +159,8 @@ export function NodesPage() {
       {workspaceId ? workspace ? <NodeWorkspaceNav node={workspace} nodes={nodes} view={view} managed={!!access.get(workspace.id)?.workspace} /> :
         <section className="panel"><Link to={'/nodes?' + fleetParams(params)}>← 返回节点清单</Link><p role="status">{error?.message ?? (nodesReady ? '当前节点列表中没有此目标。' : '正在读取节点…')}</p></section>
         : null}
-      {workspace && view !== 'connection' && !access.get(workspace.id)?.workspace && <section className="panel"><p>请从连接页面核对该节点的接入状态。</p><Link to={'/nodes?node='+encodeURIComponent(workspace.id)}>打开连接与接入</Link></section>}
+      {(accessQuery.error || (workspaceId ? policyRead?.failures.has(workspaceId) : policyRead?.failures.size)) ? <p role="alert">节点接入资格读取失败。<button onClick={retryAccess}>重新读取接入资格</button></p> : null}
+      {workspace && view !== 'connection' && access.get(workspace.id)?.workspace === false && <section className="panel"><p>请从连接页面核对该节点的接入状态。</p><Link to={'/nodes?node='+encodeURIComponent(workspace.id)}>打开连接与接入</Link></section>}
       {workspace && access.get(workspace.id)?.workspace && view === 'results' && <NodeDeploymentResults key={workspace.id} nodeId={workspace.id} />}
       <NodeOnboarding
         access={access} nodes={nodes} nodesReady={nodesReady} refreshKey={refreshKey} deletingNodes={deletingNodes}
@@ -170,12 +183,12 @@ export function NodesPage() {
             onQuota={id => { if (nodesReady && !deletingNodes.includes(id)) setSelected(id); }}
             onDelete={node => { if (nodesReady && !deletingNodes.includes(node.id) && !busyNodes.includes(node.id)) setNodeDeletion({ client, generation, node }); }}
             onDetails={openDetail} /></div>
-          {!workspaceId && <>
+          <div hidden={!!workspaceId}>
             <NodeClone key={source.generation} refreshKey={refreshKey} nodesReady={nodesReady} deletingNodes={deletingNodes}
               onNodePendingChange={(id, pending) => pendingNode(id, pending, 'clone')} credentialRefreshKey={credentialRefreshKey}
               deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')}
               nodes={nodes} onCreated={() => setRefreshKey(old => old + 1)} />
-          </>}
+          </div>
           {deleted?.client === client && deleted.generation === generation ? <p role="status">节点登记已移除。同地址重新接入可沿用原信任，选择新凭据后可在凭据管理中移除无引用的旧凭据。</p> : null}
           {uncheckedList?.client === client && uncheckedList.generation === generation && uncheckedList.refreshKey === refreshKey ? <p role="status">节点删除结果需核清；请显式刷新节点列表后再操作。</p> : null}
           {currentDeletion && nodes.some(n => n.id === currentDeletion.node.id) ? <div className="panel" id="node-delete" tabIndex={-1}>
@@ -186,9 +199,9 @@ export function NodesPage() {
           ) : null}
           {linkedDetailNode && access.get(linkedDetailNode.id)?.workspace ? <NodeDetails node={linkedDetailNode} selectable={nodesReady} onClose={() => { const next = new URLSearchParams(params); next.delete('detail'); setParams(next, { replace:true }); }} /> : null}
         </>} />
-      {quotaVisible ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} onSaved={quotaSaved} /> : null}
-      {quotaVisible ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
-      {quotaVisible && <div><NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} /></div>}
+      {quotaVisible ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={quotaBlocked} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} onSaved={quotaSaved} /> : null}
+      {quotaVisible ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={quotaBlocked} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
+      {quotaVisible && <div><NodeResetPanel nodeId={selected} blocked={quotaBlocked} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} /></div>}
     </div>
   );
 }
