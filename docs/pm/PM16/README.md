@@ -2,7 +2,7 @@
 
 ## 节点接入和公共模板 #2374
 
-节点清单以名称和地址显示目标。首次 SSH 失败可从「需关注」修正或移除，真实额度等引用会在确认框说明原因；已获管理资格的节点暂离线仍可打开原工作区。已通过 SSH 但发现组件时，首屏显示本次实际判据和回访原中心的路径。桌面与 390px、旧库升级和双中心实机证据见 [首段合同及 PM 独验](workers/node-admission-recovery.md#pm-独立验收与接续) · [产品 PR](https://github.com/wcyws/xui/pull/2379)。凭据的创建、选择、安全读取、修改、删除及公共模板推广由 [PM16 #2374](https://github.com/wcyws/xui/issues/2374) 接续。 后段 Worker [#2385](https://github.com/wcyws/xui/issues/2385) 的[操作与验收合同](workers/ssh-credential-management.md)基于首段集成 746b1011，PM 负责在两种宽度亲验生产入口。
+节点清单以名称和地址显示目标。首次 SSH 失败可从「需关注」修正或移除，真实额度等引用会在确认框说明原因；已获管理资格的节点暂离线仍可打开原工作区。已通过 SSH 但发现组件时，首屏显示本次实际判据和回访原中心的路径。桌面与 390px、旧库升级和双中心实机证据见 [首段合同及 PM 独验](workers/node-admission-recovery.md#pm-独立验收与接续) · [产品 PR](https://github.com/wcyws/xui/pull/2379)。凭据的创建、选择、安全读取、修改、删除及公共模板推广由 [PM16 #2374](https://github.com/wcyws/xui/issues/2374) 接续。 后段 Worker [#2385](https://github.com/wcyws/xui/issues/2385) 的[操作与验收合同](workers/ssh-credential-management.md)基于首段集成 746b1011，PM 负责在两种宽度亲验生产入口。 已取得 #2388 的 e0640e2b，实际集成于 abacf93c；中心自存命令使用共用弹窗，组合版回归见同一合同。
 
 ## 公共工作区和节点接入 #2342
 

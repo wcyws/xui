@@ -19,3 +19,7 @@
 ## 凭据操作的既有组件测试
 
 沿 #2374 的 6814/6830 授权，web/tests/NodesPage.component.test.mjs 与 web/tests/CredentialDelete.component.test.mjs 可调整受本次影响的操作定位、具名弹窗和真实输入，覆盖新建、编辑和确认分别办理。保留精确目标、pending 互斥、取消后迟返、请求次数及未知结果不重发的原断言。主管对 6886 的裁决将 web/tests/CredentialEdit.component.test.mjs 纳入本任务单写范围。按独立编辑弹窗和当前目标适配并运行该测试，验证取消不写且清空敏感输入、PATCH 仅包含手改的准确字段、旧目标迟返不污染当前对象、结果未知时不自动重发。
+
+## 与 #2388 组合验证
+
+已读 #2375 的实际交付 e0640e2b，PM 原分支集成提交 abacf93c。系统页同时保留有资格节点的运维、首次失败的修正入口和无须选节点的中心自存命令。后者的专用表单沿用 #2388，组合成品两宽复验。PM 在 abacf93c 运行 web/tests/PolicyEntryPage.component.test.mjs，113 行在旧的「设置节点额度 · one」按钮处停止；原失败留 PM 受限证据。主管允许 Worker 仅在这份直接测试适配当前具名节点、真实资格、行操作及已变化的直接入口，保留原 A/B 的目标、输入、请求与结果断言。B 的两宽生产证据另见 PM15 的 ordinary-forms-2387 合同。发行由主管协调，本轮用独立中心。
