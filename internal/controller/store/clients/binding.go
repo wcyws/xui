@@ -28,7 +28,7 @@ const (
 	selectBindingNodeSQL = `
 SELECT 1
 FROM nodes
-WHERE id = ?`
+WHERE id = ? AND id NOT IN (SELECT node_id FROM removed_node_registrations)`
 	selectBindingClientSQL = `
 SELECT 1
 FROM clients

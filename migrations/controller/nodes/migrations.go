@@ -66,6 +66,9 @@ ALTER TABLE node_ssh_host_keys ADD COLUMN endpoint TEXT;
 ALTER TABLE node_ssh_host_keys ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 0 CHECK (confirmed IN (0,1));
 ALTER TABLE node_ssh_host_keys ADD COLUMN trust_version INTEGER NOT NULL DEFAULT 1 CHECK (trust_version > 0)`
 
+const RemoveRegistrationSQL = `CREATE TABLE removed_node_registrations (
+                node_id TEXT PRIMARY KEY REFERENCES nodes(id) ON DELETE CASCADE)`
+
 // Definitions returns a fresh list of the Nodes domain migrations. The caller
 // passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -87,5 +90,9 @@ func Definitions() []storecore.Migration {
 			},
 		},
 		{Version: NodeSSHTrustMigrationVersion, Name: NodeSSHTrustMigrationName, Up: func(tx *sql.Tx) error { _, err := tx.Exec(AddNodeSSHTrustSQL); return err }},
+		{Version: 3016, Name: "remove_failed_node_registration", Up: func(tx *sql.Tx) error {
+			_, err := tx.Exec(RemoveRegistrationSQL)
+			return err
+		}},
 	}
 }

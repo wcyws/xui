@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## 节点接入和公共模板 #2374
+
+节点清单以名称和地址显示目标。首次 SSH 失败可从「需关注」修正或移除，真实额度等引用会在确认框说明原因；已获管理资格的节点暂离线仍可打开原工作区。已通过 SSH 但发现组件时，首屏显示本次实际判据和回访原中心的路径。桌面与 390px、旧库升级和双中心实机证据见 [首段合同及 PM 独验](workers/node-admission-recovery.md#pm-独立验收与接续) · [产品 PR](https://github.com/wcyws/xui/pull/2379)。凭据的创建、选择、安全读取、修改、删除及公共模板推广由 [PM16 #2374](https://github.com/wcyws/xui/issues/2374) 接续。
+
 ## 公共工作区和节点接入 #2342
 
 首页和一级「节点」使用中文多机清单。管理员以密码或匹配私钥首次接入，从原任务的名称、地址回到同一节点。PM16 已独验桌面、390px 手机、原节点密钥收紧与还场。公共余页仍由 #2342 接续。[工作合同与来源](workers/admin-node-onboarding.md) · [管理任务](https://github.com/wcyws/xui/issues/2342)

@@ -88,7 +88,7 @@ func (c *nodeListDriverConn) QueryContext(ctx context.Context, query string, arg
 	if len(args) != 0 {
 		return nil, fmt.Errorf("node list query received %d parameters", len(args))
 	}
-	if got := strings.Join(strings.Fields(query), " "); got != "SELECT id, alias, host, ssh_port, credential_id, created_at, updated_at FROM nodes ORDER BY id ASC" {
+	if got := strings.Join(strings.Fields(query), " "); got != "SELECT id, alias, host, ssh_port, credential_id, created_at, updated_at FROM nodes WHERE id NOT IN (SELECT node_id FROM removed_node_registrations) ORDER BY id ASC" {
 		return nil, fmt.Errorf("unexpected node list query %q", got)
 	}
 	switch c.mode {

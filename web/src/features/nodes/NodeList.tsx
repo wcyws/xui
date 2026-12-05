@@ -6,6 +6,7 @@ import { useApiClient, type ApiError, type NodeQuotaPolicy, type NodeSummary, ty
 import type { NodeHealthCard } from '../../api/types';
 import { nodeWorkspaceUrl } from './nodeWorkspace';
 import { useAsync } from '../../hooks/useAsync';
+import { TableOperationActions } from '../../components/TableOperationActions';
 import { EmptyState, ErrorBlock, Spinner } from '../../components';
 import { stateLabel } from '../../components/taskLabels';
 import { isHistoricalObservation, SingBoxInstanceTraffic } from './SingBoxInstanceTraffic';
@@ -21,7 +22,7 @@ function ManagementStatus({ management, loading, failed }: {
   const label = state ? stateLabel(state) : loading ? '正在读取' : failed ? '未取得' : '未知';
   return <>
     <span className="node-list__status">
-      <span aria-hidden="true" className="node-list__dot" data-state={state} />{label}
+      <span aria-hidden="true" className="node-list__dot" data-state={state} />管理观测 · {label}
     </span>
     <span className="node-list__secondary">
       {management?.observed_at
@@ -100,7 +101,7 @@ function NodeQuotaCell({ id, readable, refreshKey, quotaRevision }: {
 
 export function NodeList({
   nodes, nodesReady, confirmedNodes, refreshKey, quotaRevisions, loading, error, management, managementLoading, managementError, deletingNodes, busyNodes,
-  managementBlocked, onOnboard, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
+  access, managementBlocked, onOnboard, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
 }: {
   nodes: NodeSummary[];
   nodesReady: boolean;
@@ -114,6 +115,7 @@ export function NodeList({
   managementError: ApiError | null;
   deletingNodes: string[];
   busyNodes: string[];
+  access: ReadonlyMap<string, import('../../api').PasswordPolicyState>;
   managementBlocked: boolean;
   onOnboard: () => void;
   onCredentials: () => void;
@@ -134,6 +136,8 @@ export function NodeList({
     setParams(next, { replace:true });
   }
   const group = (id: string) => {
+    const policy = access.get(id);
+    if (policy?.workspace === false && policy.original?.status === 'failed') return 'attention';
     const state = management.get(id)?.state;
     if (state === 'ready') return 'ready';
     if (!state || state === 'unknown' || (state === 'unavailable' && !management.get(id)?.observed_at)) return 'unknown';
@@ -163,7 +167,7 @@ export function NodeList({
           {([['','全部'],['ready','就绪'],['attention','需关注'],['unknown','未知']] as const).map(([key,label]) =>
             <button key={key} aria-pressed={status === key} onClick={() => updateFilter('status', key)}>{label} <span>{key ? managementLoading || managementError ? '—' : nodes.filter(n => group(n.id) === key).length : nodes.length}</span></button>)}
         </div>
-        <label>筛选节点 <input type="search" value={query} placeholder="名称、地址或 ID" onChange={e => updateFilter('q', e.target.value)} /></label>
+        <label>筛选节点 <input type="search" value={query} placeholder="名称或地址" onChange={e => updateFilter('q', e.target.value)} /></label>
       </div>
       <details className="node-list__metadata fleet-help"><summary>用量与状态来源</summary><p>管理状态和代理用量来自中心保存的节点观察，各自显示原时间。中心额度 A 来自中心当前保存的设置，0 为 0，不表示节点已执行。</p></details>
       <table className="node-table node-directory">
@@ -184,27 +188,21 @@ export function NodeList({
                   </dl>
                 </details>
               </td>
-              <td className="node-list__management"><ManagementStatus management={management.get(node.id)} loading={managementLoading} failed={!!managementError} /></td>
+              <td className="node-list__management">{access.get(node.id)?.workspace === false && <strong>{access.get(node.id)?.original?.phase === 'environment_check' ? '检查环境受阻' : access.get(node.id)?.original?.status === 'failed' ? '接入失败' : '待接入'}</strong>}<ManagementStatus management={management.get(node.id)} loading={managementLoading} failed={!!managementError} /></td>
               <td aria-label="代理业务用量">
                 <NodeTrafficCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} />
                 <details className="fleet-extra"><summary>中心额度</summary><NodeQuotaCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} quotaRevision={quotaRevisions.get(node.id) ?? 0} /></details>
               </td>
               <td>
-                <div className="node-list__actions">
-                  <button type="button" disabled={blocked || managementBlocked} onClick={() => onManage(node.id)}>管理节点</button>
-
-                  <details className="node-list__more">
-                    <summary>更多操作</summary>
-                    <div className="node-list__more-actions">
-                      {!blocked && <Link to={nodeWorkspaceUrl(node.id, 'system', params)}>节点运维</Link>}
-                      {!blocked && <Link to={nodeWorkspaceUrl(node.id,'core',params)}>内核配置与快速部署</Link>}
-                      {!blocked && <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(node.id)}`}>部署应用</Link>}
-                      <button type="button" disabled={!nodesReady} onClick={() => onDetails(node.id)}>详情 · {node.id}</button>
-                      <button type="button" disabled={blocked} onClick={() => onQuota(node.id)}>设置节点额度 · {node.id}</button>
-                      <button type="button" className="danger" disabled={blocked || busyNodes.includes(node.id)} onClick={() => onDelete(node)}>删除节点 · {node.id}</button>
-                    </div>
-                  </details>
-                </div>
+                <TableOperationActions actions={[
+                  <button key="manage" disabled={blocked || managementBlocked} onClick={() => onManage(node.id)}>{access.get(node.id)?.workspace ? '管理节点' : '连接与接入'}</button>,
+                  access.get(node.id)?.workspace && !blocked && <Link key="system" to={nodeWorkspaceUrl(node.id,'system',params)}>节点运维</Link>,
+                  access.get(node.id)?.workspace && !blocked && <Link key="core" to={nodeWorkspaceUrl(node.id,'core',params)}>内核配置与快速部署</Link>,
+                  access.get(node.id)?.workspace && !blocked && <Link key="deploy" to={`/deployments?node_id=${encodeURIComponent(node.id)}`}>部署应用</Link>,
+                  access.get(node.id)?.workspace && <button key="detail" disabled={blocked} onClick={() => onDetails(node.id)}>详情</button>,
+                  access.get(node.id)?.workspace && <button key="quota" disabled={blocked} onClick={() => onQuota(node.id)}>设置节点额度</button>,
+                  <button key="delete" className="danger" disabled={blocked || busyNodes.includes(node.id)} onClick={() => onDelete(node)}>移除登记</button>
+                ]} />
               </td>
             </tr>;
           })}

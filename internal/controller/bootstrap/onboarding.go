@@ -20,6 +20,7 @@ const OnboardingKind = "node.onboard"
 const PasswordPolicyKind = "node.onboard.password-policy"
 
 type OnboardingAdmission interface {
+	ManagedWorkspace(context.Context, string) (bool, error)
 	CheckRecoveryTarget(context.Context, nodes.Node) error
 	Admit(context.Context, netip.Addr, OnboardingRequest) (nodes.Node, contracttask.Task, []byte, error)
 }
@@ -68,6 +69,8 @@ func (s *Service) ConfigureOnboarding(admission OnboardingAdmission, manager *ss
 }
 
 type OnboardingRequest struct {
+	NodeID       string `json:"node_id,omitempty"`
+	AfterTask    string `json:"after_task_id,omitempty"`
 	IP           string `json:"ip"`
 	Port         int    `json:"ssh_port"`
 	Alias        string `json:"alias"`
@@ -165,6 +168,10 @@ func (s *Service) HandleOnboarding(ctx context.Context, task contracttask.Task) 
 		switch out.ExitCode {
 		case 41:
 			detail = "目标已有管理组件，请从原管理入口核对。"
+			marker := strings.TrimSpace(string(out.Stdout))
+			if marker != "" && !strings.ContainsAny(marker, "\r\n") && len(marker) <= 256 {
+				detail = "空机检查发现已有组件：" + marker + "。已保留原服务。"
+			}
 		case 42:
 			detail = "管理端口 10085 已占用。"
 		}
@@ -387,13 +394,15 @@ const onboardingPreflight = `set -eu
 . /etc/os-release
 [ "$ID" = debian ] || exit 40
 case "$VERSION_ID" in 12|13) ;; *) exit 40;; esac
+units_checked=yes
 for unit in sing-box.service xray.service xnode-agent.service; do
- state=$(systemctl show -p LoadState --value "$unit") || [ "$?" = 4 ] || exit 40
- [ "$state" = not-found ] || exit 41
+ state=$(systemctl show -p LoadState --value "$unit") || [ "$?" = 4 ] || { units_checked=no; break; }
+ [ "$state" = not-found ] || { printf '%s (%s)\n' "$unit" "$state"; exit 41; }
 done
 for path in /usr/bin/sing-box /usr/local/bin/sing-box /usr/local/bin/xray /usr/bin/xray /etc/xui/agent/config.json /etc/xui/core/config.json /opt/xui/cores/*/* /var/lib/xui/bootstrap-input.json; do
- [ ! -e "$path" ] && [ ! -L "$path" ] || exit 41
+ [ ! -e "$path" ] && [ ! -L "$path" ] || { printf '%s\n' "$path"; exit 41; }
 done
+[ "$units_checked" = yes ] || exit 40
 set -- /proc/net/tcp
 if [ -r /proc/net/tcp6 ]; then set -- "$@" /proc/net/tcp6; fi
 listeners=$(awk -v port="$(printf '%04X' 10085)" '$4 == "0A" && $2 ~ (":" port "$") {print $2}' "$@")

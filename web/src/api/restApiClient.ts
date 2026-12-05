@@ -973,7 +973,7 @@ class RestApiClient implements ApiClient {
   }
   getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/onboarding/password-policy`, 'GET', (v): v is PasswordPolicyState => {
-      if (!isObject(v) || typeof v.can_continue !== 'boolean' || (v.reason !== undefined && typeof v.reason !== 'string')) return false;
+      if (!isObject(v) || typeof v.can_continue !== 'boolean' || (v.workspace !== undefined && typeof v.workspace !== 'boolean') || (v.reason !== undefined && typeof v.reason !== 'string')) return false;
       const matches = (value: unknown, kind: string) => {
         const task = parseTaskRecord(value);
         return task !== null && task.node_id === nodeId && task.kind === kind;
@@ -1016,7 +1016,7 @@ class RestApiClient implements ApiClient {
   onboardNode(input: OnboardNodeInput): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/onboard`, 'POST', (value): value is TaskRecord => {
       const task = parseTaskRecord(value);
-      return task !== null && task.kind === 'node.onboard' && !!task.node_id;
+      return task !== null && task.kind === 'node.onboard' && !!task.node_id && (!input.node_id || task.node_id === input.node_id);
     }, input, 202);
   }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return onboardingRequest(NODES_PATH, 'POST', isCreatedNode, input); }

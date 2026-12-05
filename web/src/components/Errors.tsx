@@ -45,6 +45,7 @@ export function ErrorBlock({ error, title }: ErrorBlockProps) {
       {/[a-z]/i.test(error.message) && !/[\u3400-\u9fff]/.test(error.message) ? (
         <details className="error-block__underlying"><summary>查看原始错误</summary><pre>{error.message}</pre></details>
       ) : <div className="error-block__message">{error.message}</div>}
+      {error.requestId && <div className="error-block__ref">请求标识：{error.requestId}</div>}
       {error.refId ? <div className="error-block__ref">关联标识： {error.refId}</div> : null}
       {error.underlying ? (
         <details className="error-block__underlying">
