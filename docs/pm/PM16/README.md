@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 运行总览与命令目标 #2394
+
+运行总览收到有效的 503 时说明当前拿不到管理就绪汇总，并指向同页节点管理状态与观测时间。可按需打开本次诊断。系统维护按名称和 SSH 地址显示所选目标，最终确认可查准确内部标识、完整命令和影响，从受理回执回访同一原任务。
+
+PM 已用本地嵌入成品从 1440px 和 390px 主导航独立验证两处行为。汇总及节点观察边界、确认和原任务证据见[任务合同与独验](workers/dashboard-command-display-2394.md#pm-独立验收) · [集成 #2394](https://github.com/wcyws/xui/issues/2394) · [实现 #2395](https://github.com/wcyws/xui/issues/2395)。整版重固定、现场安装和用户指南沿 [#2389](https://github.com/wcyws/xui/issues/2389)。
+
 ## 节点接入和公共模板 #2374
 
 节点清单以名称和地址显示目标。首次 SSH 失败可从「需关注」修正或移除，真实额度等引用会在确认框说明原因；已获管理资格的节点暂离线仍可打开原工作区。已通过 SSH 但发现组件时，首屏显示本次实际判据和回访原中心的路径。桌面与 390px、旧库升级和双中心实机证据见 [首段合同及 PM 独验](workers/node-admission-recovery.md#pm-独立验收与接续) · [产品 PR](https://github.com/wcyws/xui/pull/2379)。管理员从「管理 SSH 凭据」选择对象，单独新建或编辑；删除被阻挡时可见实际节点和换用凭据的入口。系统维护沿原接入资格显示单机操作，无选机仍可保存中心命令。后段源 cf08e5e0、cb18c597，实际集成 351b0fa7，含 #2388 的 e0640e2b。操作路径、两宽独验、版本来源与任务清单的剩余显示边界见[后段验收](workers/ssh-credential-management.md#管理员复走与-pm-独立验收) · [产品 PR #2386](https://github.com/wcyws/xui/pull/2386)。

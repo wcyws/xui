@@ -48,7 +48,8 @@ try {
       assert.equal(envelope.data.node_id, 'custom-command-proof-node');
       assert.equal(envelope.data.status, 'queued');
       assert.equal(envelope.data.payload.command, input.command);
-      await page.getByRole('link', { name: `查看原命令任务 ${envelope.data.id}`, exact: true }).waitFor();
+      const link = page.getByRole('link', { name: '查看原命令任务', exact: true });
+      assert.equal(await link.getAttribute('href'), `/tasks?task_id=${encodeURIComponent(envelope.data.id)}`);
       assert.equal(requests.filter(r => r.url.endsWith('/commands')).length, 1);
       await fs.writeFile(path.join(root, `${caseId}-accepted.json`), JSON.stringify(envelope, null, 2));
     }
