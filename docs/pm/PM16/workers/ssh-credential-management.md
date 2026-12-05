@@ -15,3 +15,7 @@
 ## 一级系统维护的目标选择
 
 主管 6877 裁决增加 web/src/pages/SystemPage.tsx、web/tests/SystemPage.component.test.mjs，由 PM16 单写。PM 独验仅登记节点的真实 workspace=false，而从一级「系统维护」选择同机仍显示十二项运维。单机运维与原深链用同一管理资格，未接入显示人读名称/地址、前往修正入口；已获权暂离线保留。中心备份恢复、自存命令不依赖该资格，保留正常办理。PM15 的 CommandPresetsPanel 专用表单维持原归属。两宽核首次失败与已获权节点，不需要发起重启或 DD。无匹配版本提供准确可执行的发布/刷新入口，项目支持和当次安装资产核验各按来源。PM 自造基线 11 页的 22 次路由读回、500/200 与未获权机器的运维界面均已保存。
+
+## 凭据操作的既有组件测试
+
+沿 #2374 的 6814/6830 授权，web/tests/NodesPage.component.test.mjs 与 web/tests/CredentialDelete.component.test.mjs 可调整受本次影响的操作定位、具名弹窗和真实输入，覆盖新建、编辑和确认分别办理。保留精确目标、pending 互斥、取消后迟返、请求次数及未知结果不重发的原断言。另一个独立编辑测试是否需要改动，依直属链对该文件的核定。
