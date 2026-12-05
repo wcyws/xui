@@ -18,4 +18,4 @@
 
 ## 凭据操作的既有组件测试
 
-沿 #2374 的 6814/6830 授权，web/tests/NodesPage.component.test.mjs 与 web/tests/CredentialDelete.component.test.mjs 可调整受本次影响的操作定位、具名弹窗和真实输入，覆盖新建、编辑和确认分别办理。保留精确目标、pending 互斥、取消后迟返、请求次数及未知结果不重发的原断言。另一个独立编辑测试是否需要改动，依直属链对该文件的核定。
+沿 #2374 的 6814/6830 授权，web/tests/NodesPage.component.test.mjs 与 web/tests/CredentialDelete.component.test.mjs 可调整受本次影响的操作定位、具名弹窗和真实输入，覆盖新建、编辑和确认分别办理。保留精确目标、pending 互斥、取消后迟返、请求次数及未知结果不重发的原断言。主管对 6886 的裁决将 web/tests/CredentialEdit.component.test.mjs 纳入本任务单写范围。按独立编辑弹窗和当前目标适配并运行该测试，验证取消不写且清空敏感输入、PATCH 仅包含手改的准确字段、旧目标迟返不污染当前对象、结果未知时不自动重发。
