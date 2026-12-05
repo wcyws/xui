@@ -2,9 +2,9 @@
 
 ## 运行总览与命令目标 #2394
 
-本轮复核 12 月 4 日反馈第 3、4 项和末段所要求的信息层次。运行总览依据本次中心响应说明管理就绪汇总，管理员可继续核对各节点的管理状态和观测时间。系统维护按名称和 SSH 地址显示所选目标，最终确认可查准确内部标识与原命令，原任务可从受理回执回访。
+运行总览收到有效的 503 时说明当前拿不到管理就绪汇总，并指向同页节点管理状态与观测时间。可按需打开本次诊断。系统维护按名称和 SSH 地址显示所选目标，最终确认可查准确内部标识、完整命令和影响，从受理回执回访同一原任务。
 
-PM16-2394 集成 [#2394](https://github.com/wcyws/xui/issues/2394)，唯一执行任务为 [#2395](https://github.com/wcyws/xui/issues/2395)。两处行为、Reference、正常入口的两宽验收及单写边界见[冻结合同](workers/dashboard-command-display-2394.md)，启动回执见同一任务的 role-mailbox。合入版本交 [#1403](https://github.com/wcyws/xui/issues/1403)，由 [#2389](https://github.com/wcyws/xui/issues/2389) 重固定整版并完成现场安装和用户指南。
+PM 已用本地嵌入成品从 1440px 和 390px 主导航独立验证两处行为。汇总及节点观察边界、确认和原任务证据见[任务合同与独验](workers/dashboard-command-display-2394.md#pm-独立验收) · [集成 #2394](https://github.com/wcyws/xui/issues/2394) · [实现 #2395](https://github.com/wcyws/xui/issues/2395)。整版重固定、现场安装和用户指南沿 [#2389](https://github.com/wcyws/xui/issues/2389)。
 
 ## 节点接入和公共模板 #2374
 

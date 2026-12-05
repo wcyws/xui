@@ -42,3 +42,16 @@ PM16-2394 直属 SUPERVISOR [#1403](https://github.com/wcyws/xui/issues/1403)。
 复跑先按本地环境设置 Go、`XUI_2395_PLAYWRIGHT` 为 Playwright `index.mjs` 绝对路径、`XUI_2395_CHROMIUM` 为浏览器绝对路径。在成品所在工作树的 `.local/2395` 放入交回的 `run-commands.sh`、`proof.py`、`browser.mjs` 和独立输入 JSON，以 `input.json` 的两个名称、宽度、命令和预期 stdout 为格式。执行 `bash .local/2395/run-commands.sh 新运行目录名 .local/2395/独立输入.json`。入口复用 `web/tests/system-operations.local.py` 的回环 Controller、OpenSSH 和 Agent 准备逻辑，依赖本地 Linux、Python 3、Node/npm、Go、OpenSSH 及非交互 sudo。脚本、哈希、原始结果与证据索引见 Worker 本树 `.local/2395/delivery.md`。
 
 首次按实时采集等待时，精简 chroot 缺少 systemd，实际保存了独立节点观察但没有健康快照，见 `run-01.log`。最终场以仅写自建库的输入验证原汇总和节点卡读侧，实际命令、接受、回访及日志走原链。实时管理健康采集、历史现场及发布由原证据与各自负责方承接。首次真实集成检查点 `6964`，本轮进程已退出并读回监听释放。接续点为 PM 在自己的合入候选及独立输入上验收两宽，再集成唯一产品 PR。
+
+## PM 独立验收
+
+在候选 `67dc5823c808ce31b6cc83612261de0cd064bf49` 用 `web/build-production.sh` 生成嵌入成品，Go 1.26.0，二进制 SHA256 `e88451b01e6374659c32a6bcd48318f2a1a06e83e74e84b7866e91a63e68f305`。PM 使用不同于 Worker 的两台回环 OpenSSH 端点、各自新密钥及预先给定的原命令和双流预期。从主导航的桌面侧栏和手机菜单实际打开两个页面。等同旧产品源码的本地基线同时重现两处 UI 反证。
+
+| 宽度 | 运行总览 | 系统维护 |
+| --- | --- | --- |
+| 1440px | 真实汇总 503 和独立节点卡 200，展开可核本次原码、原文及对应请求标识。 | 按榆湾的名称与地址选机。确认内核对完整 ID、原命令及影响。取消零 POST，明确确认一次 202，换机后回访榆湾原任务。 |
+| 390px | 同一成品真实汇总 503，独立请求标识。节点卡可读最近、历史和缺测，页面无横向溢出。 | 按澄屿的名称与地址选机。准确核对后取消零 POST，明确确认一次 202，换机后的原链接仍打开澄屿的受理任务。 |
+
+两份原 202 请求的目标 ID 和命令逐项相符。原任务详情、SSE 与关停后 SQLite 持久记录按最初受理 ID 回读，各自 stdout、stderr 和退出 0 与独立输入一致，回环 SSH 各执行一次。生产 provider 另用自造健康快照返回真实 200 `ready` 及 `not_ready`，正常页面保留判定与来源时间。浏览器定向中断和坏响应分别显示连接失败与格式无效，REST 回归覆盖有效和非法信封。前后截图及原始响应在自有受限环境保留。
+
+观察快照来自本地预置数据，验证中心读侧和页面对时效的解释。调度采集、整版绿联安装及现场状态仍依原证据与 [#2389](https://github.com/wcyws/xui/issues/2389)。显示纠正沿用原 API、执行、权限、历史和日志合同。PM 的中心与两台 SSH 监听已释放。
