@@ -2,7 +2,7 @@
 
 ## 绿联 NAS 单文件安装
 
-使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。从 GitHub Release 下载一份 `docker-compose.yaml`。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。[0.2.0-alpha.3 下载](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.3/docker-compose.yaml)
+使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。0.2.0-alpha.4 公开后，首装和升级都只需下载同一份 YAML。[下载 0.2.0-alpha.4 的 docker-compose.yaml](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.4/docker-compose.yaml)
 
 1. 在 NAS 的 Docker 中选择「项目 → 创建」，项目名称填 `xui`，存放路径选择一个空目录。
 2. 选择「导入」，打开刚下载的 `docker-compose.yaml`。默认连接已有的外部 macvlan `vnet`，使用 IP `10.1.2.12`、MAC `02:22:02:22:02:12` 和容器 DNS `10.1.2.3`。确认该地址和 MAC 空闲，且 IP 在 DHCP 自动分配范围外。
@@ -50,7 +50,7 @@
 
 ### 0.2.0-alpha.3 实装与重建回访
 
-产品提交为 `245e2b19`，发行标签指向封装提交 `c5930f0b`。绿联 Docker 29.6.2、Compose 5.1.3 在空项目从公开地址取得预编译包。独立 LAN 浏览器直访容器，首页、JS 与 CSS 的字节均与发行包一致。[公开文件及 SHA-256](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.3)
+产品提交为 `245e2b19`，发行标签指向封装提交 `c5930f0b`。绿联 Docker 29.6.2、Compose 5.1.3 在空项目从公开地址取得预编译包。独立 LAN 浏览器直访容器，首页、JS 与 CSS 的字节均与发行包一致。[0.2.0-alpha.3 下载](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.3/docker-compose.yaml) · [公开文件及 SHA-256](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.3)
 
 对已有 SSH 服务的真实节点，本次从「接入节点」选择「仅登记连接资料（不安装）」。在节点页测试 SSH，通过系统运维读取机器的 boot ID 后，在原项目目录执行：
 
