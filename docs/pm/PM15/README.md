@@ -2,9 +2,16 @@
 
 ## 当前任务
 
-[#2375](https://github.com/wcyws/xui/issues/2375) 负责管理员从选定源克隆配置、编辑新目标并明确下发，以及创建用户等实际表单的可编辑默认值和示例。首段 [克隆到新目标](workers/clone-apply-2378.md) 使用节点清单、原草稿和部署确认，按同一目标核真实运行修订。PM15 集成并独立验收，PM16 维护节点接入、凭据及共享页面样式。首段产品与实测见 [#2380](https://github.com/wcyws/xui/pull/2380)；本段的结束条件、提前反思点见任务合同与 #2375。
+[#2375 管理员反馈](https://github.com/wcyws/xui/issues/2375)覆盖克隆到新目标、中心编辑与显式下发，以及用户、模板、证书、自存命令等表单的可编辑默认值和灰色示例。PM15 负责集成，PM16 负责节点接入、SSH 凭据、系统宿主页及公共样式。同版绿联发行由 [#2373](https://github.com/wcyws/xui/issues/2373) 办理。
 
-[创建用户 #2381](workers/client-form-2381.md) 已由 [#2382](https://github.com/wcyws/xui/pull/2382) 合入，桌面及手机均实测创建、编辑、重开和持久身份。[模板与入站 #2383](workers/template-forms-2383.md) 的生产实证见 [#2384](https://github.com/wcyws/xui/pull/2384)，覆盖取源、选目标、手改和中心保存重开。整版可沿原路径在历史受管目标核工作区。当前 #2375 剩余一组普通自造表单：证书选定域名后的名称及独有字段示例、系统快捷命令、用户 B 数量与固定间隔。对应专用成员和两宽基线见 [盘点](https://github.com/wcyws/xui/issues/2375#issuecomment-7428386340)。PM16 负责节点接入、SSH 凭据及共享样式。
+| 管理员操作 | 成果与实测范围 |
+| --- | --- |
+| 节点清单选源克隆 → 新目标完成接入 → 编辑草稿、保存重开 → 审核并明确下发 | [克隆合同](workers/clone-apply-2378.md)及 [#2380](https://github.com/wcyws/xui/pull/2380) 在其版本验证 Xray 新目标运行修订，原源保全。sing-box 原生配置不在该克隆范围。发行版需重新核已获管理资格目标的入口及实际运行。 |
+| 用户清单创建 → 保存 → 重开编辑及绑定 | [用户表单](workers/client-form-2381.md)与 [#2382](https://github.com/wcyws/xui/pull/2382) 验证桌面和手机的默认值、认证遮盖、稳定身份及编译对应。 |
+| 配置模板选来源和成员 → 选目标、手改、保存 → 回到目标草稿 | [模板与入站](workers/template-forms-2383.md)与 [#2384](https://github.com/wcyws/xui/pull/2384) 验证来源、标签、端口和实际中心写入；组合版未接入目标会转到接入办理。 |
+| 证书清单按节点或主机名新建 → 保存后查看设置；系统维护不选节点 → 自存命令建改重开；用户详情 → B 额度与周期 → 明确保存并重开 | [三处专用表单](workers/ordinary-forms-2387.md)与 [#2388](https://github.com/wcyws/xui/pull/2388) 记录实际来源、旧数据、两宽嵌入版及核库。签发、执行命令由管理员另行发起。B 保存遵循原绑定资格和同步合同。 |
+
+部署和统计的现有选择、日期与批量按[实际盘点](https://github.com/wcyws/xui/issues/2375#issuecomment-7428221202)交给同版验证。
 
 ## 当前能力
 
