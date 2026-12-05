@@ -186,6 +186,9 @@ VALUES (?, ?, ?, ?, ?, ?, ?)`,
 	); err != nil {
 		t.Fatalf("insert referencing node: %v", err)
 	}
+	if _, err := db.Exec(`INSERT INTO removed_node_registrations(node_id) VALUES ('node-delete-referenced')`); err != nil {
+		t.Fatalf("retire referencing registration: %v", err)
+	}
 
 	runner := &realDeleteRunner{db: db}
 	err = storecredentials.NewRepository(db, runner).Delete(context.Background(), credential.ID)
@@ -200,6 +203,13 @@ VALUES (?, ?, ?, ?, ?, ?, ?)`,
 		t.Fatalf("sqlite error message = %q, want exact RESTRICT message", sqliteErr.Error())
 	}
 	assertDeleteError(t, err, derrors.CodeConflict, "delete", credential.ID, sqliteErr)
+	var references *credentials.DeleteReferencesError
+	wantReference := credentials.CredentialReference{
+		NodeID: "node-delete-referenced", Alias: "referenced-node", Host: "127.0.0.1", SSHPort: 22, Removed: true,
+	}
+	if !errors.As(err, &references) || len(references.Nodes) != 1 || references.Nodes[0] != wantReference {
+		t.Fatalf("Delete() returned %+v for references, want %+v", references, wantReference)
+	}
 	if runner.calls != 1 || runner.commitCalls != 0 || runner.rollbackCalls != 1 {
 		t.Fatalf("transaction calls = %+v, want one WithTx/rollback and no commit", runner)
 	}

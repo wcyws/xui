@@ -2,6 +2,7 @@
 // Portainer CE 2.45.4 EnvironmentHeader, EnvironmentCard and EditButtons (zlib).
 // One XUI Node ID drives the row link, filter state and all actions.
 import { Link, useSearchParams } from 'react-router-dom';
+import type { ReactNode } from 'react';
 import { useApiClient, type ApiError, type NodeQuotaPolicy, type NodeSummary, type Result, type SavedNodeDetail } from '../../api';
 import type { NodeHealthCard } from '../../api/types';
 import { nodeWorkspaceUrl } from './nodeWorkspace';
@@ -101,7 +102,7 @@ function NodeQuotaCell({ id, readable, refreshKey, quotaRevision }: {
 
 export function NodeList({
   nodes, nodesReady, confirmedNodes, refreshKey, quotaRevisions, loading, error, management, managementLoading, managementError, deletingNodes, busyNodes,
-  access, managementBlocked, onOnboard, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
+  access, managementBlocked, cloneAction, onOnboard, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
 }: {
   nodes: NodeSummary[];
   nodesReady: boolean;
@@ -117,6 +118,7 @@ export function NodeList({
   busyNodes: string[];
   access: ReadonlyMap<string, import('../../api').PasswordPolicyState>;
   managementBlocked: boolean;
+  cloneAction?: ReactNode;
   onOnboard: () => void;
   onCredentials: () => void;
   onRefresh: () => void;
@@ -152,6 +154,7 @@ export function NodeList({
       <div className="node-list__actions">
         <button type="button" className="button-primary" onClick={onOnboard}>接入节点</button>
         <button type="button" onClick={onCredentials}>管理 SSH 凭据</button>
+        <div hidden={nodes.length === 0}>{cloneAction}</div>
         <button type="button" disabled={loading} onClick={onRefresh}>刷新节点列表</button>
       </div>
     </div>
