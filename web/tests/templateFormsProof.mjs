@@ -8,6 +8,7 @@ const {chromium} = await import(pathToFileURL(library));
 const nodes = JSON.parse(readFileSync(join(output, 'fixtures.json')));
 const browser = await chromium.launch({executablePath:process.env.CHROME});
 try {
+  let freeAPIPort = 43441;
   for (const [width, finalTarget] of [[1440, 'free'], [390, 'busy']]) {
     const page = await browser.newPage({viewport:{width, height:900}});
     page.setDefaultTimeout(8000);
@@ -95,24 +96,53 @@ try {
     await page.getByRole('link',{name:'打开目标草稿'}).click();
     await page.waitForURL(base+'/nodes/'+nodes[finalTarget]+'/xray');
     await page.reload();
-    await page.getByRole('navigation',{name:'配置分区'}).getByRole('button',{name:'协议', exact:true}).click();
-    await select('已有本地入站',{label:receipt.inbound_id+' · copied-'+width+' · vless'});
-    await button('编辑入站基础设置').click();
-    await check('入站标签','copied-'+width);
-    await check('入站端口',String(42000+width));
-    await shot('reopened');
-    await page.reload();
-    await page.getByRole('navigation',{name:'配置分区'}).getByRole('button',{name:'协议',exact:true}).click();
-    await button('添加入站').click();
-    await select('新入站协议','vless');
-    await check('新入站标签','vless-in');
-    await check('新入站端口',String(42001+width));
-    await select('新入站传输方式','raw');
-    await select('新入站安全设置','none');
-    await label('新入站解密参数').fill('none');
-    await button('将入站加入本地草稿').click();
-    await button('保存草稿').click();
-    await page.getByText('草稿已保存到中心。应用到节点前，请手动下发。',{exact:true}).waitFor();
+    const blocked = page.getByText('此节点待完成接入。',{exact:true});
+    const tabs = page.getByRole('navigation',{name:'配置分区'});
+    await blocked.or(tabs).waitFor();
+    const gated = await blocked.isVisible();
+    if (gated) {
+      assert.equal(page.url(),base+'/nodes/'+nodes[finalTarget]+'/xray');
+      await page.getByRole('heading',{name:finalTarget,exact:true}).waitFor();
+      assert.equal(await page.getByRole('link',{name:'打开连接与接入'}).getAttribute('href'),'/nodes?node='+nodes[finalTarget]);
+      const readback = (await (await page.request.get(base+'/api/v1/nodes/'+nodes[finalTarget]+'/draft')).json()).data.draft;
+      assert.deepEqual(readback, receipt.draft);
+      writeFileSync(join(output,width+'-target-get.json'),JSON.stringify(readback,null,2));
+      await shot('pending-admission');
+    } else {
+      await page.getByRole('navigation',{name:'配置分区'}).getByRole('button',{name:'协议', exact:true}).click();
+      await select('已有本地入站',{label:receipt.inbound_id+' · copied-'+width+' · vless'});
+      await button('编辑入站基础设置').click();
+      await check('入站标签','copied-'+width);
+      await check('入站端口',String(42000+width));
+      await shot('reopened');
+      await page.reload();
+      await page.getByRole('navigation',{name:'配置分区'}).getByRole('button',{name:'协议',exact:true}).click();
+      await button('添加入站').click();
+      const nextPort = 42001 + width;
+      await check('新入站端口', String(nextPort + (width === 1440 ? 1 : 0)));
+      await button('取消创建入站').click();
+      await button('基本设置').click();
+      const localAPI = '127.0.0.1:'+String(nextPort + (width === 1440 ? 1 : 0));
+      await label('内核 API 地址').fill(localAPI);
+      const beforeSave = (await (await page.request.get(base+'/api/v1/nodes/'+nodes[finalTarget]+'/draft')).json()).data.draft;
+      assert.equal(beforeSave.document.core.api_address, receipt.draft.document.core.api_address);
+      assert.notEqual(beforeSave.document.core.api_address, localAPI);
+      await button('协议').click();
+      await button('添加入站').click();
+      await select('新入站协议','vless');
+      await check('新入站标签','vless-in');
+      await check('新入站端口',String(nextPort + (width === 390 ? 1 : 0)));
+      await shot('local-core-port');
+      await select('新入站传输方式','raw');
+      await select('新入站安全设置','none');
+      await label('新入站解密参数').fill('none');
+      await button('将入站加入本地草稿').click();
+      await button('保存草稿').click();
+      await page.getByText('草稿已保存到中心。应用到节点前，请手动下发。',{exact:true}).waitFor();
+    }
+    if (width === 1440 && !gated) freeAPIPort = 43442;
+    writeFileSync(join(output,width+'-workspace.json'),JSON.stringify({target:nodes[finalTarget],url:page.url(),gated,
+      observation:gated ? await blocked.textContent() : '已重开入站并验证已保存和本地编辑的 API 地址，新增入站已保存'}));
     await page.goto(base+'/templates');
     await button('新建模板').click();
     await select('模板类型','node');
@@ -124,7 +154,7 @@ try {
     await select('目标节点',nodes.empty);
     await check('目标内核 API 地址','127.0.0.1:41001');
     await select('目标节点',nodes.free);
-    await check('目标内核 API 地址','127.0.0.1:41003');
+    await check('目标内核 API 地址', '127.0.0.1:'+freeAPIPort);
     await select('节点模板操作','replace');
     await button('核对完整替换').click();
     await page.getByRole('dialog',{name:'替换完整已保存配置'}).waitFor();

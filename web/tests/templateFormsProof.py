@@ -58,7 +58,7 @@ with (output / "controller.log").open("w") as log:
                 security={"Kind":"none"}) for i in range(2 if key == "hill" else 1)]
             api(path, "PATCH", dict(inbounds=inbounds,
                 outbounds=[dict(id="direct", tag=key+"-out", protocol="freedom", freedom={})],
-                core=dict(core_type="xray", target_version="26.7.28", api_address=f"127.0.0.1:{41000+n}")))
+                core=dict(core_type="xray", target_version="26.7.28", api_address=f"127.0.0.1:{43441 if key == 'free' else 41000+n}")))
         # Freeze an older inbound, then change only its saved source. Its former
         # port and its new live-source port must both be absent on an empty target.
         api("templates", "POST", dict(type="inbound", name="旧河岸", source_node_id=fixtures["river"], source_inbound_id="river-0"))
@@ -85,17 +85,30 @@ with (output / "controller.log").open("w") as log:
                 node = fixtures[key]
                 version, document, applied = after[node]
                 old_version, old, old_applied = before[node]
-                assert version == old_version+2 and applied == old_applied == ""
-                assert document["inbounds"][:-2] == old["inbounds"]
-                assert {k:v for k,v in document.items() if k != "inbounds"} == {k:v for k,v in old.items() if k != "inbounds"}
-                copied, local = document["inbounds"][-2:]
+                workspace = json.loads((output / f"{width}-workspace.json").read_text())
+                assert workspace["target"] == node
+                gated = workspace["gated"]
+                added = 1 if gated else 2
+                assert version == old_version + added and applied == old_applied == ""
+                assert document["inbounds"][:-added] == old["inbounds"]
+                expected_core = dict(old["core"])
+                if gated:
+                    readback = json.loads((output / f"{width}-target-get.json").read_text())
+                    assert (readback["document"], readback["draft_version"]) == (document, version)
+                else:
+                    next_port = 42001+width
+                    expected_core["api_address"] = f"127.0.0.1:{next_port + (width == 1440)}"
+                    local = document["inbounds"][-1]
+                    assert local["tag"] == "vless-in" and local["port"] == next_port + (width == 390)
+                assert {**document, "inbounds": old["inbounds"]} == {**old, "core": expected_core}
+                copied = document["inbounds"][-added]
                 assert (copied["tag"], copied["port"], copied["default_outbound_id"]) == (f"copied-{width}", 42000+width, "direct")
-                assert local["tag"] == "vless-in" and local["port"] == copied["port"]+1
+                print(f"{width}px {key}: {workspace['observation']}；SQLite v{version}")
             for key in ["river", "hill", "empty"]:
                 assert after[fixtures[key]] == before[fixtures[key]]
             assert db.execute("SELECT count(*) FROM tasks").fetchone()[0] == 0
             assert db.execute("SELECT count(*) FROM templates").fetchone()[0] == 6
-        print("PASS — both embedded widths, template receipts, local editor and SQLite")
+        print("PASS — both embedded widths, template receipts and SQLite")
     finally:
         server.terminate()
         server.wait()

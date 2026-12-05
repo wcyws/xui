@@ -3,11 +3,14 @@ import { readXHTTPInbounds } from './xhttpFields';
 import { availableTag, suggestedInboundPort } from './inboundSuggestions';
 import { appendInbound, type InboundCreation, type VLESSSecurity, type VLESSTransport } from './inboundCreateFields';
 
-function CreateForm({ inbounds, onCancel, onSubmit }: { inbounds: ReturnType<typeof readXHTTPInbounds>; onCancel: () => void; onSubmit: (input: InboundCreation) => void }) {
+function CreateForm({ inbounds, apiAddress, onCancel, onSubmit }: {
+  inbounds: ReturnType<typeof readXHTTPInbounds>; apiAddress?: string;
+  onCancel: () => void; onSubmit: (input: InboundCreation) => void;
+}) {
   const [protocol, setProtocol] = useState<'vless' | 'hysteria2' | ''>('');
   const [tagEdit, setTag] = useState<string | null>(null);
   const tag = tagEdit ?? availableTag(protocol && protocol + '-in', inbounds.map(row => row.tag));
-  const [port, setPort] = useState(() => suggestedInboundPort(inbounds.map(row => ({ port: row.port }))));
+  const [port, setPort] = useState(() => suggestedInboundPort(inbounds.map(row => ({ port: row.port })), undefined, apiAddress));
   const [transport, setTransport] = useState<VLESSTransport | ''>('');
   const [security, setSecurity] = useState<VLESSSecurity | ''>('');
   const [decryption, setDecryption] = useState('');
@@ -52,8 +55,8 @@ function CreateForm({ inbounds, onCancel, onSubmit }: { inbounds: ReturnType<typ
   </div>;
 }
 
-export function InboundCreateEditor({ inboundsText, disabled, onSubmit }: {
-  inboundsText: string; disabled: boolean; onSubmit: (text: string) => void;
+export function InboundCreateEditor({ inboundsText, apiAddress, disabled, onSubmit }: {
+  inboundsText: string; apiAddress?: string; disabled: boolean; onSubmit: (text: string) => void;
 }) {
   const [opened, setOpened] = useState<string | null>(null);
   const { inbounds, error } = useMemo(() => {
@@ -66,7 +69,7 @@ export function InboundCreateEditor({ inboundsText, disabled, onSubmit }: {
     <p className="muted">先在本地添加入站，通过基础、传输、安全和高级表单补全设置，再保存草稿。监听地址与默认出站在基础设置中填写。保存后，到客户端页将已有身份绑定到此节点和新入站，再返回编译并手动下发。</p>
     {error ? <p role="alert" className="draft-edit-error">无法添加入站： {error} 已保留原始 JSON。</p> : null}
     <button type="button" disabled={disabled || !!error} onClick={() => setOpened(inboundsText)}>添加入站</button>
-    {opened !== null && opened === inboundsText && !disabled && !error ? <CreateForm inbounds={inbounds} onCancel={() => setOpened(null)}
+    {opened !== null && opened === inboundsText && !disabled && !error ? <CreateForm inbounds={inbounds} apiAddress={apiAddress} onCancel={() => setOpened(null)}
       onSubmit={(input) => { onSubmit(appendInbound(inboundsText, input)); setOpened(null); }} /> : null}
   </section>;
 }
