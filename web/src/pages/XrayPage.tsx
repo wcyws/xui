@@ -86,26 +86,26 @@ function DraftWorkspace({ nodes, nodeId, onCoreRead }: { nodes: ReturnType<typeo
           onChange={(event) => navigate(event.target.value
             ? `/nodes/${encodeURIComponent(event.target.value)}/xray` : '/xray')}>
           <option value="">请选择已保存的节点</option>
-          {nodes.data?.map((node) => <option key={node.id} value={node.id}>{node.alias} · {node.host} ({node.id})</option>)}
+          {nodes.data?.map((node) => <option key={node.id} value={node.id}>{node.alias} · {node.host}:{node.sshPort}</option>)}
         </select>
       </label>
       {nodes.data?.length === 0 ? <EmptyState>暂无已保存的节点。</EmptyState> : null}
       {nodeId && nodes.data && !selected ? <EmptyState>在已保存节点列表中找不到所选节点。</EmptyState> : null}
-      {selected ? <ApiDraftEditor client={client} nodeId={selected.id} onBusy={setBusy} onCoreRead={onCoreRead} /> : null}
+      {selected ? <ApiDraftEditor client={client} nodeId={selected.id} targetLabel={selected.alias + ' · ' + selected.host + ':' + selected.sshPort} onBusy={setBusy} onCoreRead={onCoreRead} /> : null}
     </section>
   );
 }
 
-function ApiDraftEditor({ client, nodeId, onBusy, onCoreRead }: { client: ReturnType<typeof useApiClient>; nodeId: string; onBusy: (busy: boolean) => void; onCoreRead: (type: string) => void }) {
+function ApiDraftEditor({ client, nodeId, targetLabel, onBusy, onCoreRead }: { client: ReturnType<typeof useApiClient>; nodeId: string; targetLabel: string; onBusy: (busy: boolean) => void; onCoreRead: (type: string) => void }) {
   const target = useRef({ client, nodeId, key: 0 });
   const [coreBusy, setCoreBusy] = useState(false);
   if (target.current.client !== client || target.current.nodeId !== nodeId) {
     target.current = { client, nodeId, key: target.current.key + 1 };
   }
-  return <DraftEditor key={target.current.key} nodeId={nodeId} onBusy={onBusy} coreBusy={coreBusy} onCorePending={setCoreBusy} onCoreRead={onCoreRead} />;
+  return <DraftEditor key={target.current.key} nodeId={nodeId} targetLabel={targetLabel} onBusy={onBusy} coreBusy={coreBusy} onCorePending={setCoreBusy} onCoreRead={onCoreRead} />;
 }
 
-function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { nodeId: string; onBusy: (busy: boolean) => void; coreBusy: boolean; onCorePending: (busy: boolean) => void; onCoreRead: (type: string) => void }) {
+function DraftEditor({ nodeId, targetLabel, onBusy, coreBusy, onCorePending, onCoreRead }: { nodeId: string; targetLabel: string; onBusy: (busy: boolean) => void; coreBusy: boolean; onCorePending: (busy: boolean) => void; onCoreRead: (type: string) => void }) {
   const client = useApiClient();
   const [view, setView] = useState<DraftView | null>(null);
   const [texts, setTexts] = useState<DraftTexts | null>(null);
@@ -331,7 +331,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
       </div>
       {review ? <section className="advanced-panel" aria-label="快速部署核对">
         <h3>核对将下发的 Core JSON</h3>
-        <p>目标节点 {review.node_id} · {review.core_type} {review.target_version}</p>
+        <p>目标节点 {targetLabel} · {review.core_type} {review.target_version}</p>
         <pre className="draft-json">{jsonText(review.json)}</pre>
         <button type="button" disabled={editorDisabled} onClick={confirmPush}>确认应用到此节点</button>
         <button type="button" disabled={editorDisabled} onClick={() => setReview(null)}>取消下发</button>
