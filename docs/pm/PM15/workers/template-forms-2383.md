@@ -35,3 +35,7 @@ python3 web/tests/templateFormsProof.py web/xpanel-controller .local/2383/fresh 
 也可用 `CHROME` 指定已安装的 Chromium。原始实图、两笔回执、SQLite 及读回 JSON 在本树 `.local/2383/run4/`。首次执行缺对应 Chromium；第二次已取得保存回执，但重开脚本按成员 ID 选值时发现原控件使用数组索引，改按 UI 显示的完整成员标签定位。原运行均保留。生产构建、现有 Templates REST 与五组页面回归、普通入站组件回归通过。
 
 本任到双宽嵌入版保存、重开与 SQLite 对照交清。用户最终还要在整套中心操作并另行下发；本段独立结果由 PM15-2375 从该 detached commit 用独立数据验收，继而管理原 PR、合并及父任务后续。Worker 无下一写入段。
+
+## PM 独验返修
+
+65752e96 两宽模板、整机和出站、普通入站保存已独验。额外构造同一草稿的已有入站端口 41531、内核 API 地址 127.0.0.1:41532，原 Xray「添加入站」直接建议 41532。允许原 #2375 列出的 web/src/pages/XrayPage.tsx 中 InboundCreateEditor 的直接调用成员传入当下编辑的 core.api_address，复用现有辅助函数，保留手改。读取的是本地正在编辑的 Core 分组。此项在同一 #2383/#2384 修正并验收，前述实证保留。
