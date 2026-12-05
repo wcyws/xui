@@ -55,10 +55,22 @@ type CredentialUpdater interface {
 }
 
 // CredentialDeleter is the narrow C04-F03 seam consumed by the delete
-// handler. The HTTP adapter passes the path ID through unchanged and never
-// accesses persistence details or classifies service errors.
+// handler. The HTTP adapter passes the path ID through unchanged.
 type CredentialDeleter interface {
 	DeleteCredential(context.Context, string) (domaincredentials.DeleteReport, error)
+}
+
+type credentialReferenceResponse struct {
+	NodeID  string `json:"node_id"`
+	Alias   string `json:"alias"`
+	Host    string `json:"host"`
+	SSHPort int    `json:"ssh_port"`
+	Removed bool   `json:"removed"`
+}
+
+type credentialInUseDetails struct {
+	Reason string                        `json:"reason"`
+	Nodes  []credentialReferenceResponse `json:"nodes"`
 }
 
 // CreateCredentialRequest is the complete HTTP body contract for C02-F72. The
@@ -315,7 +327,7 @@ func (h *Handler) HandleUpdateCredential(w http.ResponseWriter, r *http.Request)
 // 1.25 path value r.PathValue("id"); request bodies, query parameters, and
 // fallback ID sources are never inspected. The C04-F03 deleter receives the
 // exact request context and path ID once, and both success and failure use the
-// shared PM00 context-aware serializer with a typed DeleteReport envelope.
+// shared PM00 context-aware serializer.
 func (h *Handler) HandleDeleteCredential(w http.ResponseWriter, r *http.Request) error {
 	if isNilLike(w) {
 		return errors.New("credential HTTP response writer is unavailable")
@@ -334,6 +346,17 @@ func (h *Handler) HandleDeleteCredential(w http.ResponseWriter, r *http.Request)
 
 	report, deleteErr := h.deleter.DeleteCredential(ctx, credentialID)
 	if deleteErr != nil {
+		if code, _ := derrors.CodeOf(deleteErr); code == domaincredentials.CodeCredentialInUse {
+			details := credentialInUseDetails{Reason: "credential_in_use", Nodes: []credentialReferenceResponse{}}
+			var references *domaincredentials.DeleteReferencesError
+			if errors.As(deleteErr, &references) {
+				for _, node := range references.Nodes {
+					details.Nodes = append(details.Nodes, credentialReferenceResponse(node))
+				}
+			}
+			conflict := derrors.Conflict("此凭据仍有节点引用。", operationDelete)
+			return joinErrors(deleteErr, common.WriteAPIErrorWithDetails(w, ctx, conflict, details))
+		}
 		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.DeleteReport](deleteErr))
 		return joinErrors(deleteErr, writeErr)
 	}

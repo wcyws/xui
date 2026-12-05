@@ -45,6 +45,7 @@ try {
     React.createElement(SystemPageView, {
       nodes: readyNodes,
       kernels: readyKernels,
+      nodeAccess: null,
       selectedNodeId: node.id,
       operation: 'kernel-install', onOperationChange,
       onNodeChange: () => undefined,
@@ -66,6 +67,7 @@ try {
     React.createElement(SystemPageView, {
       nodes: { loading: false, error: null, data: [] },
       kernels: { loading: false, error: null, data: null },
+      nodeAccess: null,
       selectedNodeId: '',
       onOperationChange,
       onNodeChange: () => undefined,
@@ -79,6 +81,7 @@ try {
     React.createElement(SystemPageView, {
       nodes: readyNodes,
       kernels: { loading: true, error: null, data: null },
+      nodeAccess: null,
       selectedNodeId: node.id,
       operation: 'kernel-install', onOperationChange,
       onNodeChange: () => undefined,
@@ -90,6 +93,7 @@ try {
   const errorMarkup = renderToStaticMarkup(
     React.createElement(SystemPageView, {
       nodes: readyNodes,
+      nodeAccess: null,
       kernels: {
         loading: false,
         data: null,
@@ -119,6 +123,7 @@ try {
     getKernelDefault: async () => ({ ok: false, error: { phase: 'fetch', cause: 'unavailable', message: 'GRUB unavailable in this fixture' } }),
     getDashboardSummary: async () => ({ ok: true, value: {} }),
     listNodes: async () => ({ ok: true, value: [node] }),
+    getPasswordPolicy: async () => ({ ok: true, value: { workspace: true, original: null, latest: null, can_continue: false } }),
     listAvailableKernels: async () => {
       kernelCalls += 1;
       return { ok: true, value: kernels };
@@ -383,7 +388,7 @@ try {
     created_at: node.createdAt, updated_at: node.updatedAt };
   const commandClient = { ...upgradeClient, listCommandPresets: async () => ({ ok: true, value: [preset] }), runCustomCommand: (id, command) => { commands.push({ id, command }); return new Promise(resolve => { settleCommand = resolve; }); } };
   await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: commandClient }, React.createElement(SystemPage))); });
-  await open('快捷命令与执行');
+  await open('自存命令');
   const choosePreset = () => renderer.root.findByProps({ type: 'radio', name: 'command-preset' }).props.onChange();
   await act(async () => choosePreset());
   assert.equal(button('载入编辑框').props.disabled, true);

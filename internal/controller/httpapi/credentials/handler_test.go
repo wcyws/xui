@@ -722,7 +722,14 @@ func TestHandleDeleteCredentialNilAndTypedNilDependenciesAreContextual(t *testin
 
 func TestHandleDeleteCredentialPassesServiceErrorUnchanged(t *testing.T) {
 	serviceCause := errors.New("credential repository conflict cause")
-	serviceErr := derrors.New(domaincredentials.CodeCredentialInUse, "credential is in use").WithWrap(serviceCause)
+	references := &domaincredentials.DeleteReferencesError{
+		Nodes: []domaincredentials.CredentialReference{
+			{NodeID: "node-active", Alias: "active", Host: "active.example", SSHPort: 22},
+			{NodeID: "node-removed", Alias: "retained", Host: "retained.example", SSHPort: 2222, Removed: true},
+		},
+		Cause: serviceCause,
+	}
+	serviceErr := derrors.New(domaincredentials.CodeCredentialInUse, "credential is in use").WithWrap(references)
 	h := httpcredentials.NewDeleteHandler(&recordingCredentialDeleter{err: serviceErr})
 	req := httptest.NewRequest(http.MethodDelete, "/api/v1/credentials/error-id", nil)
 	req.SetPathValue("id", "error-id")
@@ -739,7 +746,32 @@ func TestHandleDeleteCredentialPassesServiceErrorUnchanged(t *testing.T) {
 	if !errors.As(gotErr, &domainErr) || domainErr.Code != domaincredentials.CodeCredentialInUse {
 		t.Fatalf("error = %#v, want CREDENTIAL_IN_USE domain error", gotErr)
 	}
-	assertHandlerErrorEnvelope(t, rec, http.StatusInternalServerError, "INTERNAL_ERROR")
+	assertHandlerErrorEnvelope(t, rec, http.StatusConflict, "CONFLICT")
+	var body struct {
+		Error struct {
+			Details struct {
+				Reason string                       `json:"reason"`
+				Nodes  []map[string]json.RawMessage `json:"nodes"`
+			} `json:"details"`
+		} `json:"error"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatal(err)
+	}
+	details := body.Error.Details
+	want := []string{
+		`{"alias":"active","host":"active.example","node_id":"node-active","removed":false,"ssh_port":22}`,
+		`{"alias":"retained","host":"retained.example","node_id":"node-removed","removed":true,"ssh_port":2222}`,
+	}
+	if details.Reason != "credential_in_use" || len(details.Nodes) != len(want) {
+		t.Fatalf("conflict details = %+v", details)
+	}
+	for i, node := range details.Nodes {
+		encoded, err := json.Marshal(node)
+		if err != nil || string(encoded) != want[i] {
+			t.Fatalf("reference %d = %s, err = %v, want %s", i, encoded, err, want[i])
+		}
+	}
 }
 
 func TestHandleDeleteCredentialPreservesServiceAndWriterCauses(t *testing.T) {

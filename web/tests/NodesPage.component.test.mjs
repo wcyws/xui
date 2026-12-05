@@ -120,7 +120,15 @@ try {
   };
   const markup = () => JSON.stringify(renderer.toJSON());
   const control = (label) => renderer.root.findByProps({ 'aria-label': label });
-  const button = (label) => (label === '取消' ? renderer.root.findByProps({ 'aria-labelledby': 'node-form-title' }) : renderer.root).findAllByType('button').find((b) => b.children.join('') === label);
+  const button = (label) => {
+    const scope = label === '取消' ? renderer.root.findByProps({ 'aria-labelledby': 'node-form-title' }) : renderer.root;
+    const buttons = scope.findAllByType('button').filter(b => b.children.join('') === label);
+    if (buttons.length > 1 && ['编辑此凭据', '删除此凭据'].includes(label)) {
+      const row = renderer.root.findAllByType('tr').find(r => r.props['data-current']);
+      return row?.findAllByType('button').find(b => b.children.join('') === label) ?? buttons[0];
+    }
+    return buttons[0];
+  };
   const exactTask = () => {
     const receipt=renderer.root.findByProps({'aria-label':'本次初始化任务'});
     const fields=Object.fromEntries(receipt.findAllByType('dt').map(dt=>[dt.children.join(''),dt.parent.findByType('dd').children.join('')]));
@@ -155,13 +163,16 @@ try {
   await click('接入节点');
   await click('仅登记连接资料（不安装）');
   assert.equal(calls.length, beforeForm);
+  await click('新建凭据');
+  assert.match(markup(), /新建 SSH 凭据/);
   await change('凭据名称', 'private'); await change('凭据类型', 'private_key'); await change('SSH 用户名', 'root'); await change('SSH 私钥', 'UTF-8 私钥\nline');
   await click('保存新凭据');
   assert.equal(control('SSH 私钥').props.value, 'UTF-8 私钥\nline');
   assert.match(markup(), /credential-failure|UNAVAILABLE/);
   failCredential = false; await click('保存新凭据');
-  assert.deepEqual(JSON.parse(calls.at(-1)[1].body), { name: 'private', type: 'private_key', username: 'root', secret: 'UTF-8 私钥\nline' });
-  assert.equal(control('SSH 私钥').props.value, '');
+  const credentialPost = calls.find(([path, options]) => path === '/api/v1/credentials' && options.method === 'POST' && JSON.parse(options.body).secret === 'UTF-8 私钥\nline');
+  assert.deepEqual(JSON.parse(credentialPost[1].body), { name: 'private', type: 'private_key', username: 'root', secret: 'UTF-8 私钥\nline' });
+  assert.equal(renderer.root.findAllByProps({ 'aria-label': 'SSH 私钥' }).length, 0);
   await change('节点名称', 'one'); await change('SSH 地址', first.host); await change('SSH 端口', '2222');
   await click('创建节点');
   assert.deepEqual(JSON.parse(calls.find(([p,o]) => p === '/api/v1/nodes' && o.method === 'POST')[1].body), { alias: 'one', host: first.host, port: 2222, credential: credential.id });
@@ -240,14 +251,14 @@ try {
     await click('测试 SSH 连接');await change('节点组件版本','v0.1.3');await change('内核类型','xray');await change('内核版本','26.7.28');await change('内核 API 地址','pending-preserved');
     await click('编辑此凭据');await change(outcome==='name'?'编辑凭据名称':'替换 SSH secret',outcome==='name'?'pending rename':'inflight secret');delayCredentialSave=true;
     const start=calls.length;await act(async()=>{button('保存凭据修改').props.onClick();});assert.equal(calls.length,start+1);
-    if(hide==='cancel')await click('取消凭据编辑');
+    if(hide==='cancel')await click('返回凭据清单');
     else if(hide==='reread') {
       const panel = renderer.root.findByProps({ 'aria-label': '编辑已有凭据' });
       assert.equal(button('重读凭据列表').props.disabled, true);
       await act(async () => button('重读凭据列表').props.onClick());
       assert.equal(renderer.root.findByProps({ 'aria-label': '编辑已有凭据' }), panel);
       assert.equal(calls.length, start + 1);
-      await click('取消凭据编辑');
+      await click('返回凭据清单');
     }
     else await change('选择管理节点',second.id);
     assert.equal(renderer.root.findAllByProps({'aria-label':'编辑已有凭据'}).length,0);
@@ -543,17 +554,21 @@ try {
   await act(async () => renderer.update(page(modalAPI)));
   await change('选择管理节点', bNode.id);
   await click('管理 SSH 凭据');
-  await change('SSH 凭据', modalCredential.id);
+  const modalRow = renderer.root.findAllByType('tr').find(row => row.findAllByType('button').some(b => b.children.join('') === modalCredential.name));
+  await act(async () => modalRow.findAllByType('button').find(b => b.children.join('') === modalCredential.name).props.onClick());
   await click('编辑此凭据');
   await change('替换 SSH 用户名', 'modal-update');
   const nodeForm = () => renderer.root.findByProps({ 'aria-labelledby': 'node-form-title' });
-  const pressEscape = () => nodeForm().props.onCancel({ preventDefault() {} });
+  const pressEscape = title => renderer.root.findByProps({ 'aria-labelledby': title }).props.onCancel({ preventDefault() {} });
   const checkOuterActions = async (label, dialogTitle) => {
     const panel = renderer.root.findByProps({ 'aria-label': label });
+    const edit = label === '编辑已有凭据';
+    const heading = edit ? 'credential-edit-title' : 'credential-delete-title';
+    const cancel = edit ? '取消凭据编辑' : '取消凭据删除';
     const readsBefore = modalReads;
-    assert.equal(button('取消').props.disabled, true);
+    assert.equal(button(cancel).props.disabled, true);
     assert.equal(button('重读凭据列表').props.disabled, true);
-    await act(async () => { button('取消').props.onClick(); pressEscape(); button('重读凭据列表').props.onClick(); });
+    await act(async () => { button(cancel).props.onClick(); pressEscape(heading); button('重读凭据列表').props.onClick(); });
     assert.equal(renderer.root.findByProps({ id: 'node-form-title' }).children.join(''), dialogTitle);
     assert.equal(renderer.root.findByProps({ 'aria-label': label }), panel);
     assert.equal(modalReads, readsBefore);
@@ -565,10 +580,10 @@ try {
   const savedByModal = { ...modalCredential, name: 'modal saved result' };
   modalList = [savedByModal, spareCredential];
   await act(async () => finishModalPatch({ ok: true, value: savedByModal }));
-  assert.match(markup(), /已保存凭据：.*modal saved result/);
+  assert.match(markup(), /凭据已持久保存/);
   assert.equal(button('测试 SSH 连接').props.disabled, false);
   await click('重读凭据列表');
-  await click('取消');
+  await click('关闭凭据管理');
 
   await change('选择管理节点', spareNode.id);
   await click('接入节点');
@@ -595,7 +610,7 @@ try {
   assert.equal(button('测试 SSH 连接').props.disabled, false);
   modalList = [savedByModal];
   await act(async () => finishModalDelete({ ok: true, value: { id: spareCredential.id } }));
-  assert.match(markup(), /凭据已删除：credential\/modal-spare/);
+  assert.match(markup(), new RegExp('凭据已删除：' + spareCredential.name));
   assert.equal(control('SSH 凭据').props.value, '');
   assert.equal(button('测试 SSH 连接').props.disabled, false);
   await click('取消');

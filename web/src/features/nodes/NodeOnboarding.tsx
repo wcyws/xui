@@ -6,12 +6,16 @@ import type { ApiError, EditAuthCheck, RecoveryTarget, CredentialView, CreatedNo
 import type { CoreVersions, OfficialCoreVersions, VersionedCore } from '../../api/types';
 import { ErrorBlock } from '../../components';
 import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
+import { TableOperationActions } from '../../components/TableOperationActions';
 import { CredentialDelete } from './CredentialDelete';
-import { CredentialEdit } from './CredentialEdit';
+import { CredentialEdit, credentialDisambiguator, credentialLabel, credentialTypeLabel } from './CredentialEdit';
 import { NodeEdit } from './NodeEdit';
 import { ManagedOnboarding, ManagedReceipt, SavedPasswordPolicy } from './ManagedOnboarding';
 import { NodeFormModal } from './NodeFormModal';
 import { SSHTrustConfirmation } from './SSHTrustConfirmation';
+import { nodeWorkspaceUrl } from './nodeWorkspace';
+
+const newCredential: CreateCredentialInput = { name: '', type: 'password', username: 'root', secret: '' };
 
 export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady = true, deletingNodes = [], editingNodes = [], managementNodes = [], onNodePendingChange, refreshKey = 0, credentialRefreshKey = 0, deletingCredentials = [], deletingCredentialRequests = [], savingCredentials = [], onDeleteTargetChange, onDeletePendingChange, onSavePendingChange, onCredentialsChanged, renderList }: {
   access?: ReadonlyMap<string, PasswordPolicyState>;
@@ -29,7 +33,9 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
   const [credentials, setCredentials] = useState<CredentialView[]>([]);
   const [loadingCredentials, setLoadingCredentials] = useState(true);
   const [credential, setCredential] = useState('');
-  const [input, setInput] = useState<CreateCredentialInput>({ name: '', type: 'password', username: '', secret: '' });
+  const [input, setInput] = useState<CreateCredentialInput>(newCredential);
+  const creatingCredentialRequest = useRef(false);
+  const [creatingCredential, setCreatingCredential] = useState(false);
   const [alias, setAlias] = useState('');
   const [host, setHost] = useState('');
   const [port, setPort] = useState('22');
@@ -44,8 +50,10 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
   const [editing, setEditing] = useState(false);
   const [editingCredential, setEditingCredential] = useState<CredentialView | null>(null);
   const [deletingCredential, setDeletingCredential] = useState<CredentialView | null>(null);
+  const [credentialTargetLabel, setCredentialTargetLabel] = useState('');
   const [credentialError, setCredentialError] = useState<ApiError | null>(null);
   const [savedCredential, setSavedCredential] = useState<CredentialView | null>(null);
+  const [credentialNotice, setCredentialNotice] = useState('');
   const [authRevision, setAuthRevision] = useState(0);
   const [credentialSaves, setCredentialSaves] = useState<{ source: typeof client; ids: string[] }>({ source: client, ids: [] });
   const pendingCredentials = credentialSaves.source === client ? credentialSaves.ids : [];
@@ -75,7 +83,13 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
   useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
   async function readCredentials(preserveNodeEdit = false) {
     const token = ++credentialRequest.current;
-    if (!preserveNodeEdit) { setEditingCredential(null); setEditing(false); } setCredentials([]); setLoadingCredentials(true); setCredentialError(null);
+    if (!preserveNodeEdit) {
+      setEditingCredential(null);
+      setEditing(false);
+    }
+    setCredentials([]);
+    setLoadingCredentials(true);
+    setCredentialError(null);
     const result = await client.listCredentials();
     if (token !== credentialRequest.current) return;
     setLoadingCredentials(false);
@@ -86,7 +100,9 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
   }
   useEffect(() => {
     setCredentialSaves({ source: client, ids: [] });
-    setSavedCredential(null); setCredential(''); setInput({ name: '', type: 'password', username: '', secret: '' });
+    creatingCredentialRequest.current = false;
+    setBusy(false); setCreatingCredential(false);
+    setSavedCredential(null); setCredentialNotice(''); setCredential(''); setInput(newCredential);
     readCredentials();
     return () => { credentialRequest.current++; };
   }, [client]);
@@ -98,14 +114,23 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
   }, [client]);
   const currentDeletion = useRef(deletingCredential); currentDeletion.current = deletingCredential;
   const closeDelete = () => { setDeletingCredential(null); onDeleteTargetChange?.(null); };
+  function refreshCredentialConsumers() {
+    if (onCredentialsChanged) onCredentialsChanged();
+    else void readCredentials(true);
+  }
   const createCredential = async () => {
-    setBusy(true); setError(null); setMessage('');
+    if (creatingCredentialRequest.current || busy || !input.name || !input.username || !input.secret) return;
+    creatingCredentialRequest.current = true;
+    setBusy(true); setError(null); setCredentialNotice('');
     const result = await client.createCredential(input);
     if (!active.current || currentSource.current !== client || sourceGeneration.current !== sourceToken) return;
+    creatingCredentialRequest.current = false;
     setBusy(false);
     if (!result.ok) { setError(result.error); return; }
-    setCredentials((old) => [...old, result.value]); setCredential(result.value.id);
-    setInput((old) => ({ ...old, secret: '' })); setMessage('凭据已持久保存。');
+    setSavedCredential(result.value); setCredential(result.value.id);
+    setInput(newCredential); setCreatingCredential(false);
+    setCredentialNotice('凭据已持久保存。');
+    refreshCredentialConsumers();
   };
   const createNode = async () => {
     if (busy || credentialBlocked) return;
@@ -148,28 +173,28 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
   function openForm(mode: 'onboard' | 'add' | 'credentials') {
     setError(null);
     setMessage('');
+    if (mode === 'credentials') setCredentialNotice('');
     setFormMode(mode);
   }
   function cancelForm() {
     setFormMode(null);
+    setCreatingCredential(false);
     setEditingCredential(null);
     closeDelete();
-    setInput(old => ({ ...old, secret: '' }));
+    setInput(newCredential);
     setError(null);
   }
   const selectedCredential = credentials.find(c => c.id === credential);
   const credentialBlocked = loadingCredentials || !!credentialError || !selectedCredential ||
     deletingCredentials.includes(credential) || savingCredentials.includes(credential) ||
     pendingCredentials.includes(credential) || editingCredential?.id === credential;
-  const formPending = busy ||
-    (!!editingCredential && pendingCredentials.includes(editingCredential.id)) ||
+  const formPending = busy || (!!editingCredential && pendingCredentials.includes(editingCredential.id)) ||
     (!!deletingCredential && deletingCredentialRequests.includes(deletingCredential.id));
   function refreshCredentials() {
     if (formPending) return;
     closeDelete();
     setEditingCredential(null);
-    readCredentials(true);
-    onCredentialsChanged?.();
+    refreshCredentialConsumers();
   }
   const currentNode = useRef(node); currentNode.current = node;
   const authChanged = (id: string) => { if (active.current && currentSource.current === client && sourceToken === sourceGeneration.current && currentNode.current?.credentialId === id) { setAuthRevision(v => v + 1); setReceiptRevision(v => v + 1); } };
@@ -179,9 +204,9 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
     setCredentialSaves(old => ({ source: client, ids: pending ? [...(old.source === client ? old.ids : []), id] : old.ids.filter(value => value !== id) }));
   };
   const credentialSaved = (value: CredentialView) => {
-    setSavedCredential(value); setEditingCredential(null); setCredentials(old => old.map(c => c.id === value.id ? value : c));
-    setMessage(`凭据已持久保存：${value.name} · ${value.type} · ${value.id}。正在重读列表。`);
-    readCredentials();
+    setSavedCredential(value); setEditingCredential(null);
+    setCredentialNotice('凭据已持久保存。');
+    refreshCredentialConsumers();
   };
   const credentialDeleted = (id: string, visible: boolean) => {
     if (!active.current || currentSource.current !== client) return;
@@ -190,17 +215,51 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
     setCredential(old => old === id ? '' : old);
     setSavedCredential(old => old?.id === id ? null : old);
     setEditingCredential(old => old?.id === id ? null : old);
-    if (visible && currentDeletion.current?.id === id) { closeDelete(); setMessage(`凭据已删除：${id}。正在重读安全列表。`); }
-    onCredentialsChanged?.();
+    const target = currentDeletion.current;
+    if (visible && target?.id === id) { setSavedCredential(null); closeDelete(); setCredentialNotice(`凭据已删除：${target.name}。`); }
+    refreshCredentialConsumers();
   };
   const deletionUnchecked = () => {
     if (!active.current || currentSource.current !== client) return;
-    onCredentialsChanged?.();
+    refreshCredentialConsumers();
   };
   const original = node && access?.get(node.id)?.original;
   const visibleReceipt = onboardingTask?.node_id === selected ? onboardingTask :
     original?.phase === 'environment_check' && original.status === 'failed' ? original : null;
-  const deleteBusy = !selectedCredential || deletingCredentials.includes(credential) || savingCredentials.includes(credential) || pendingCredentials.includes(credential) || !!editingCredential || busy || (node?.credentialId === credential && (managementBusy || installing));
+  const credentialDialogOpen = creatingCredential || !!editingCredential || !!deletingCredential;
+  const registration = formMode === 'add';
+  const credentialParentOpen = !credentialDialogOpen && (registration || formMode === 'credentials');
+  const confirmableCredentials = !loadingCredentials && !credentialError;
+  const savedNotice = savedCredential && !!credentialError;
+  function chooseCredential(id: string) {
+    if (id !== credential) setCredentialNotice('');
+    setCredential(id);
+  }
+  function blockedCredential(id: string) {
+    return !confirmableCredentials || busy || deletingCredentials.includes(id) || savingCredentials.includes(id) ||
+      pendingCredentials.includes(id) || (node?.credentialId === id && (managementBusy || installing));
+  }
+  function startCreateCredential() {
+    if (formPending) return;
+    setInput(newCredential); setError(null); setCredentialNotice(''); setCreatingCredential(true);
+  }
+  function startEditCredential(value: CredentialView) {
+    if (blockedCredential(value.id) || editing) return;
+    setCredential(value.id); setCredentialTargetLabel(credentialLabel(value, credentials));
+    setCredentialNotice(''); setEditingCredential(value);
+  }
+  function startDeleteCredential(value: CredentialView) {
+    if (blockedCredential(value.id) || editingCredential) return;
+    setCredential(value.id); setCredentialTargetLabel(credentialLabel(value, credentials));
+    setCredentialNotice(''); setDeletingCredential(value); onDeleteTargetChange?.(value.id);
+  }
+  function credentialActions(value: CredentialView) {
+    const blocked = blockedCredential(value.id);
+    return <TableOperationActions actions={[
+      <button type="button" key="edit" disabled={blocked || editing || !!editingCredential} onClick={() => startEditCredential(value)}>编辑此凭据</button>,
+      <button type="button" key="delete" className="danger" disabled={blocked || !!editingCredential} onClick={() => startDeleteCredential(value)}>删除此凭据</button>,
+    ]} />;
+  }
   return <>
     <div hidden={formMode === 'onboard'}>{renderList({
       onOnboard: () => { setRetry(null); openForm('onboard'); },
@@ -222,42 +281,38 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
       readCredentials();
     }} />}
     {formMode !== 'onboard' && visibleReceipt && connectionView && <ManagedReceipt key={visibleReceipt.id} accepted={visibleReceipt} />}
-    <NodeFormModal open={formMode === 'add' || formMode === 'credentials'} title={formMode === 'credentials' ? '管理 SSH 凭据' : '添加节点'}
-      submitting={formPending} onCancel={cancelForm} save={formMode !== 'credentials' ? (
-        <button type="button" className="button-primary" disabled={busy || credentialBlocked || !alias || !host || !port}
+    <NodeFormModal open={credentialParentOpen} title={registration ? '添加节点' : '管理 SSH 凭据'}
+      submitting={formPending} onCancel={cancelForm} cancelLabel={formMode === 'credentials' ? '关闭凭据管理' : '取消'} save={formMode !== 'credentials' ? (
+        <button type="button" className="button-primary" disabled={!registration || busy || credentialBlocked || !alias || !host || !port}
           onClick={createNode}>创建节点</button>
       ) : null}>
       <div className="node-onboarding">
-        {error ? <><ErrorBlock error={error} title="节点管理请求失败" /><p>{error.code} {error.requestId}</p></> : null}
+        {error && !creatingCredential ? <><ErrorBlock error={error} title="节点管理请求失败" /><p>{error.code} {error.requestId}</p></> : null}
         {formMode && message ? <p role="status">{message}</p> : null}
-        {savedCredential ? <p aria-label="已保存凭据">已保存凭据：{savedCredential.name} · {savedCredential.type} · {savedCredential.id}</p> : null}
-        {credentialError ? <><ErrorBlock error={credentialError} title="凭据列表重读失败" /><p>已保存结果以原保存回包为准；请显式重读凭据列表。</p></> : null}
-        <button type="button" disabled={formPending} onClick={refreshCredentials}>重读凭据列表</button>
-        <fieldset disabled={formPending || loadingCredentials}>
+        {savedNotice ? <p role="status" aria-label="已保存凭据">凭据已持久保存：{credentialLabel(savedCredential, credentials)}</p> :
+          credentialNotice && <p role="status">{credentialNotice}</p>}
+        {credentialError && <ErrorBlock error={credentialError} title="凭据列表重读失败" />}
+        <div className="node-list__actions">
+          <button type="button" className={registration ? undefined : 'button-primary'} disabled={formPending} onClick={startCreateCredential}>新建凭据</button>
+          <button type="button" disabled={formPending} onClick={refreshCredentials}>重读凭据列表</button>
+        </div>
+        {loadingCredentials ? <p role="status">正在读取凭据…</p> : null}
+        {confirmableCredentials && credentials.length === 0 && <p className="credential-empty">还没有 SSH 凭据。请选择「新建凭据」。</p>}
+        <fieldset hidden={!registration} disabled={formPending || !confirmableCredentials}>
           <legend>已保存的登录凭据</legend>
-          {loadingCredentials ? <p role="status">正在读取凭据…</p> : null}
-          <label>选择凭据 <select aria-label="SSH 凭据" value={credential} onChange={(e) => { setEditingCredential(null); closeDelete(); setCredential(e.target.value); }}>
+          <label>选择凭据 <select aria-label="SSH 凭据" value={credential} onChange={e => chooseCredential(e.target.value)}>
             <option value="">请选择凭据</option>
-            {savedCredential?.id === credential && !credentials.some(c => c.id === credential) ? <option value={savedCredential.id}>{savedCredential.name} · {savedCredential.type} · {savedCredential.id}（已保存；待列表重读）</option> : null}
-            {credentials.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.type} · {c.id}</option>)}
+            {savedCredential?.id === credential && !selectedCredential && <option value={savedCredential.id}>{credentialLabel(savedCredential, credentials)}（已保存，待列表重读）</option>}
+            {credentials.map(c => <option key={c.id} value={c.id} disabled={blockedCredential(c.id)}>{credentialLabel(c, credentials)}</option>)}
           </select></label>
-          <div className="node-list__actions">
-            <button type="button" disabled={!selectedCredential || deletingCredentials.includes(credential) || savingCredentials.includes(credential) || pendingCredentials.includes(credential) || editing || !!editingCredential || (node?.credentialId === credential && (managementBusy || installing))} onClick={() => { setEditingCredential(selectedCredential ?? null); setMessage(''); }}>编辑此凭据</button>
-            <button type="button" disabled={deleteBusy} onClick={() => { if (deleteBusy) return; setDeletingCredential(selectedCredential ?? null); onDeleteTargetChange?.(credential); setMessage(''); }}>删除此凭据</button>
-          </div>
-          <details><summary>创建凭据</summary>
-            <label>凭据名称 <input aria-label="凭据名称" value={input.name} onChange={(e) => setInput({ ...input, name: e.target.value })} /></label>
-            <label>凭据类型 <select aria-label="凭据类型" value={input.type} onChange={(e) => setInput({ ...input, type: e.target.value as CreateCredentialInput['type'] })}><option value="password">密码</option><option value="private_key">私钥</option></select></label>
-            <label>SSH 用户名 <input aria-label="SSH 用户名" autoComplete="off" value={input.username} onChange={(e) => setInput({ ...input, username: e.target.value })} /></label>
-            <label>{input.type === 'password' ? 'SSH 密码' : 'SSH 私钥'} {input.type === 'password'
-              ? <input aria-label="SSH 密码" type="password" autoComplete="new-password" value={input.secret} onChange={(e) => setInput({ ...input, secret: e.target.value })} />
-              : <textarea aria-label="SSH 私钥" autoComplete="off" value={input.secret} onChange={(e) => setInput({ ...input, secret: e.target.value })} />}</label>
-            <button disabled={busy || !!editingCredential || !input.name || !input.username || !input.secret} onClick={createCredential}>保存新凭据</button>
-          </details>
+          {formMode !== 'credentials' && selectedCredential && credentialActions(selectedCredential)}
+          {formMode !== 'credentials' && !selectedCredential && <div className="node-list__actions">
+            <button type="button" disabled>编辑此凭据</button>
+            <button type="button" disabled>删除此凭据</button>
+          </div>}
         </fieldset>
-        {deletingCredential ? <CredentialDelete credential={deletingCredential} onCancel={closeDelete} onDeleted={credentialDeleted} onUnchecked={deletionUnchecked} onPendingChange={(id, pending) => onDeletePendingChange?.(id, pending)} /> : null}
-        {editingCredential ? <CredentialEdit credential={editingCredential} onCancel={() => setEditingCredential(null)} onSaved={credentialSaved} onAuthChanged={authChanged} onPendingChange={credentialPending} /> : null}
-        <fieldset disabled={busy} hidden={formMode === 'credentials'}>
+        {!registration && credentials.length > 0 && <CredentialList items={credentials} selected={credential} onSelect={chooseCredential} rowActions={credentialActions} />}
+        <fieldset disabled={busy} hidden={!registration}>
           <legend>节点连接信息</legend>
           <label>节点名称 <input aria-label="节点名称" placeholder="上海节点" value={alias} onChange={(e) => setAlias(e.target.value)} /></label>
           <div className="node-form-modal__endpoint">
@@ -267,6 +322,27 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
         </fieldset>
       </div>
     </NodeFormModal>
+    {creatingCredential && <NodeFormModal open headingId="credential-create-title" title="新建 SSH 凭据" submitting={busy}
+      onCancel={() => { setCreatingCredential(false); setInput(newCredential); setError(null); }}
+      save={<button type="button" className="button-primary" disabled={busy || !input.name || !input.username || !input.secret} onClick={createCredential}>保存新凭据</button>}>
+      <div className="node-onboarding">
+        {error && <ErrorBlock error={error} title={error.cause === 'backend_error' ? '凭据创建失败' : '创建结果未知，请先重读凭据清单'} />}
+        <fieldset className="credential-fields" disabled={busy}>
+          <label>凭据名称 <input aria-label="凭据名称" placeholder="例如 上海节点维护凭据" value={input.name} onChange={e => setInput({ ...input, name: e.target.value })} /></label>
+          <label>凭据类型 <select aria-label="凭据类型" value={input.type} onChange={e => setInput({ ...input, type: e.target.value as CreateCredentialInput['type'], secret: '' })}><option value="password">密码</option><option value="private_key">私钥</option></select></label>
+          <label>SSH 用户名 <input aria-label="SSH 用户名" autoComplete="off" value={input.username} onChange={e => setInput({ ...input, username: e.target.value })} /></label>
+          <label>{input.type === 'password' ? 'SSH 密码' : 'SSH 私钥'} {input.type === 'password'
+            ? <input aria-label="SSH 密码" type="password" autoComplete="new-password" placeholder="输入目标节点的 SSH 密码" value={input.secret} onChange={e => setInput({ ...input, secret: e.target.value })} />
+            : <textarea aria-label="SSH 私钥" autoComplete="off" spellCheck={false} placeholder="-----BEGIN OPENSSH PRIVATE KEY-----" value={input.secret} onChange={e => setInput({ ...input, secret: e.target.value })} />}</label>
+        </fieldset>
+        {busy && <p role="status">正在保存凭据…</p>}
+      </div>
+    </NodeFormModal>}
+    {deletingCredential && <CredentialDelete credential={deletingCredential} identity={credentialTargetLabel}
+      connectionUrl={id => nodeWorkspaceUrl(id, 'connection', params)} onOpenConnection={cancelForm}
+      onCancel={closeDelete} onDeleted={credentialDeleted} onUnchecked={deletionUnchecked} onPendingChange={onDeletePendingChange ?? (() => {})} />}
+    {editingCredential && <CredentialEdit credential={editingCredential} identity={credentialTargetLabel} onCancel={() => setEditingCredential(null)}
+      onSaved={credentialSaved} onAuthChanged={authChanged} onPendingChange={credentialPending} />}
     <section className="node-onboarding panel" aria-label="节点接入" tabIndex={-1} ref={managementPanel}
       hidden={formMode === 'onboard' || !connectionView || !node}>
       <h2>连接管理</h2>
@@ -293,6 +369,28 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
   </>;
 }
 
+// List and current-row selection adapted from 1Panel node-drawer and SSH
+// certification/index at 283ce138. Copyright 1Panel contributors, GPL-3.0 (LICENSE.1panel).
+function CredentialList({ items, selected, onSelect, rowActions }: {
+  items: CredentialView[]; selected: string; onSelect: (id: string) => void;
+  rowActions: (credential: CredentialView) => ReactNode;
+}) {
+  return <table className="credential-list" aria-label="已保存的 SSH 凭据">
+    <thead><tr><th scope="col">名称</th><th scope="col">类型</th><th scope="col">最近更新</th><th scope="col">操作</th></tr></thead>
+    <tbody>{items.map(item => {
+      const identity = credentialDisambiguator(item, items);
+      return <tr key={item.id} data-current={item.id === selected || undefined}>
+        <td><button type="button" className="link-button credential-name" aria-pressed={item.id === selected} onClick={() => onSelect(item.id)}>
+          {item.name}{identity && <small> · {identity}</small>}
+        </button></td>
+        <td>{credentialTypeLabel[item.type]}</td>
+        <td><time dateTime={item.updated_at}>{new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'medium', hour12: false }).format(new Date(item.updated_at))}</time></td>
+        <td>{rowActions(item)}</td>
+      </tr>;
+    })}</tbody>
+  </table>;
+}
+
 const editAuthStatus: Record<EditAuthCheck['status'], string> = {
   verified: '登录成功，只读命令 true 已成功执行', unreachable: '无法连接对端', not_offered: '对端未提供此认证方式',
   rejected: '此认证方式未获接受', additional_auth_required: '对端还要求其他认证', handshake_failed: 'SSH 握手未完成',
@@ -317,6 +415,7 @@ function PersistedNodeManagement({ displayedTask, node, credentialVersion, authR
   const [core, setCore] = useState<'' | VersionedCore>('');
   const [versionChoice, setVersion] = useState<string | null>('');
   const [api, setAPI] = useState('');
+  const [catalogRevision, setCatalogRevision] = useState(0);
   const [bootstrapCatalog, setBootstrapCatalog] = useState<{ client: typeof client; core: VersionedCore; result: Result<CoreVersions> } | null>(null);
   useEffect(() => {
     let current = true;
@@ -327,7 +426,7 @@ function PersistedNodeManagement({ displayedTask, node, credentialVersion, authR
       });
     }
     return () => { current = false; };
-  }, [client, core]);
+  }, [client, core, catalogRevision]);
   const catalogRead = bootstrapCatalog?.core === core && bootstrapCatalog.client === client ? bootstrapCatalog.result : null;
   // The original form remains available while the new Node release is checked.
   const bootstrapVersions = Object.entries(catalogRead?.ok && catalogRead.value.bootstrap
@@ -337,6 +436,8 @@ function PersistedNodeManagement({ displayedTask, node, credentialVersion, authR
   const preferred = catalogRead?.ok ? catalogRead.value.versions.findLast(item =>
     !item.prerelease && bootstrapVersions.some(pair => pair.version === item.version && pair.available && pair.node_release)) : undefined;
   const recommendedPair = bootstrapVersions.find(pair => pair.version === preferred?.version);
+  const nodeAssets = 'https://github.com/wcyws/xui/releases';
+  const missingAssets = bootstrapVersions.filter(item => item.node_release && !item.available);
   const release = releaseChoice ?? recommendedPair?.node_release ?? '';
   const version = versionChoice ?? recommendedPair?.version ?? '';
   const selectedVersion = bootstrapVersions.find(item => item.version === version);
@@ -463,8 +564,18 @@ function PersistedNodeManagement({ displayedTask, node, credentialVersion, authR
           {item.version}{item.node_release ? `（需 ${item.node_release}${item.available ? '' : '，组件暂不可用'}）` : ''}
         </option>)}
       </select></label>
-      {catalogRead?.ok && !recommendedPair && <p role="status">未取得可用的推荐组合。可切换内核或核对发布资产后重新打开。</p>}
-      {catalogRead && !catalogRead.ok ? <p role="status">无法核对新版初始化组件。</p> : null}
+      {core && !catalogRead && <p role="status">正在核对节点安装资产…</p>}
+      {catalogRead && (!recommendedPair || missingAssets.length > 0) && <div className="setup-note">
+        {catalogRead.ok ? <p>{recommendedPair ? '部分版本的节点安装资产未通过本次核验。' : '当前未取得可用的推荐组合。'}</p> :
+          <ErrorBlock error={catalogRead.error} title="节点安装资产核验失败" />}
+        {missingAssets.length > 0 && <ul>{missingAssets.map(item => <li key={item.version}>
+          {core} {item.version} 需要节点组件 <a href={nodeAssets + '/tag/' + encodeURIComponent(item.node_release)}>{item.node_release}</a>
+        </li>)}</ul>}
+        <div className="node-next">
+          <a href={nodeAssets}>打开 XUI 节点组件发布页</a>
+          <button type="button" onClick={() => { setBootstrapCatalog(null); setCatalogRevision(value => value + 1); }}>重新核对安装版本</button>
+        </div>
+      </div>}
       <label>内核 API 地址 <input aria-label="内核 API 地址" value={api} onChange={(e) => { setAPI(e.target.value); onEdit(); }} /></label>
       <button disabled={!canBootstrap} onClick={bootstrap}>开始初始化</button>
     </fieldset>
@@ -489,7 +600,8 @@ function CoreVersionReadback({ core, catalog }: { core: VersionedCore; catalog: 
   const pending = read > 0 && !result;
 
   return <section aria-label="内核版本核对">
-    {catalog ? <p>项目已验证版本：{catalog.versions.map(version => version.tag).join('、')} · 清单读取时间 <time>{catalog.read_at}</time></p> : null}
+    {catalog ? <p>项目支持的 {core} 版本：{catalog.versions.map(version => version.tag).join('、')} · 清单读取时间 <time>{catalog.read_at}</time></p> : null}
+    <p>官方发布列表用于核对上游版本。此页面的安装选项仍以 XUI 的节点组件配对和资产核验为准。</p>
     <button type="button" disabled={pending} onClick={() => setRead(read + 1)}>刷新官方版本</button>
     {pending ? <p role="status">正在读取官方版本…</p> : null}
     {result?.ok ? <OfficialCoreVersionList observation={result.value} /> : null}
