@@ -2,6 +2,8 @@
 // Template search, name-to-detail and dedicated creation views adapted from 1Panel
 // frontend/src/views/container/{template,compose}/index.vue (e7ef3574, see ../LICENSE.1panel).
 import { Fragment, useEffect, useRef, useState } from "react";
+import { parse } from "lossless-json";
+import { availableTag, suggestedInboundPort } from "../features/xray/inboundSuggestions";
 import { Link } from "react-router-dom";
 import {
   useApiClient,
@@ -10,7 +12,7 @@ import {
   type DraftView,
   type NodeSummary,
 } from "../api";
-import type { TemplateInput, TemplateInstantiateInput, TemplateInstantiateResult, TemplateView } from "../api/types";
+import type { NodeDraft, DraftInbound, DraftOutbound, TemplateInput, TemplateInstantiateInput, TemplateInstantiateResult, TemplateView } from "../api/types";
 import { NodeFormModal } from "../features/nodes/NodeFormModal";
 import { ordinaryOutboundProtocols } from "../features/xray/outboundCreateFields";
 import { readVLESSUpstreamObjects } from "../features/xray/outboundVLESSUpstreamFields";
@@ -22,6 +24,23 @@ type Screen = "list" | "detail" | "create" | "update" | "apply";
 const readingSource = "正在读取来源草稿";
 
 const typeLabels = { node: "整机配置", outbound: "出站", inbound: "入站" };
+
+function sourceRows(draft: NodeDraft | undefined, type: TemplateType) {
+  if (type === "inbound") return (draft?.document.inbounds ?? []).filter(row => ["vless", "hysteria2"].includes(row.protocol));
+  return (draft?.document.outbounds ?? []).filter(row => {
+    if (ordinaryOutboundProtocols.some(protocol => protocol.value === row.protocol)) return true;
+    try { readVLESSUpstreamObjects(row as unknown as ProxyOutbound); return true; }
+    catch { return false; }
+  });
+}
+
+function snapshotMember(view: TemplateView, draft?: NodeDraft) {
+  if (!draft || view.type === "node" || draft.node_id !== view.source.node_id ||
+      String(draft.draft_version) !== String(view.source.draft_version)) return;
+  const id = view.type === "inbound" ? view.source.inbound_id : view.source.outbound_id;
+  const rows = sourceRows(draft, view.type).filter(row => row.id === id);
+  if (rows.length === 1 && rows[0].protocol === view.protocol) return rows[0];
+}
 
 function templateKind(view: TemplateView) {
   if (view.type === "node") return typeLabels.node;
@@ -84,13 +103,14 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   const [source, setSource] = useState<DraftView | null>(null);
   const [type, setType] = useState<TemplateType>("outbound");
   const [sourceMember, setSourceMember] = useState("");
-  const [name, setName] = useState("");
+  const [nameEdit, setName] = useState<string | null>(null);
   const [targetId, setTargetId] = useState("");
   const [target, setTarget] = useState<DraftView | null>(null);
-  const [apiAddress, setAPIAddress] = useState("");
+  const [apiEdit, setAPIAddress] = useState<string | null>(null);
   const [nodeAction, setNodeAction] = useState<"instantiate" | "replace">("instantiate");
-  const [tag, setTag] = useState("");
-  const [port, setPort] = useState("");
+  const [memberHint, setMemberHint] = useState<DraftInbound | DraftOutbound>();
+  const [tagEdit, setTag] = useState<string | null>(null);
+  const [portEdit, setPort] = useState<string | null>(null);
   const [defaultId, setDefaultId] = useState("");
   const [dependency, setDependency] = useState("");
   const [dialer, setDialer] = useState("");
@@ -169,14 +189,17 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   function openEditor(mode: "create" | "update") {
     invalidate();
     setType(mode === "update" && view ? view.type : "outbound");
-    setName(mode === "update" && view ? view.name : "");
+    setName(mode === "update" && view ? view.name : null);
     setSourceId("");
     setSource(null);
     setSourceMember("");
     setScreen(mode);
+    if (mode === "update" && view && nodes.some(row => row.id === view.source.node_id)) {
+      void selectSource(view.source.node_id, view);
+    }
   }
 
-  async function selectSource(id: string) {
+  async function selectSource(id: string, original?: TemplateView) {
     const token = invalidate();
     setSourceId(id);
     setSource(null);
@@ -185,7 +208,10 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setPending(readingSource);
     const result = await client.getDraft(id);
     if (!current(token)) return;
-    if (result.ok) setSource(result.value);
+    if (result.ok) {
+      setSource(result.value);
+      if (original) setSourceMember(snapshotMember(original, result.value.draft)?.id ?? "");
+    }
     else setError(result.error);
     setPending("");
   }
@@ -234,7 +260,6 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   }
 
   function clearTargetChoices() {
-    setAPIAddress("");
     setDefaultId("");
     setDependency("");
     setDialer("");
@@ -245,8 +270,9 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     invalidate();
     setTargetId("");
     setTarget(null);
-    setTag("");
-    setPort("");
+    setTag(null);
+    setPort(null);
+    setAPIAddress(null);
     setNodeAction("instantiate");
     clearTargetChoices();
     setScreen("apply");
@@ -254,6 +280,8 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
 
   async function selectTarget(id: string) {
     const token = invalidate();
+    setMemberHint(undefined);
+    setNodeAction("instantiate");
     setTargetId(id);
     setTarget(null);
     clearTargetChoices();
@@ -261,7 +289,21 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setPending("正在读取目标草稿");
     const result = await client.getDraft(id);
     if (!current(token)) return;
-    if (result.ok) setTarget(result.value);
+    if (result.ok) {
+      let hint = view ? snapshotMember(view, result.value.draft) : undefined;
+      if (view?.type === "inbound" && id !== view.source.node_id && nodes.some(node => node.id === view.source.node_id)) {
+        // A saved draft export is read-only, including when the original source is gone.
+        const source = await client.exportNodeDraft(view.source.node_id);
+        if (!current(token)) return;
+        if (source.ok) {
+          try { hint = snapshotMember(view, parse(await source.value.blob.text()) as NodeDraft); }
+          catch { /* The target draft still supplies its own suggestions. */ }
+        }
+      }
+      if (!current(token)) return;
+      setMemberHint(hint);
+      setTarget(result.value);
+    }
     else setError(result.error);
     setPending("");
   }
@@ -318,7 +360,17 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   const filtered = templates.filter(row => row.name.toLocaleLowerCase().includes(searchText));
   const nameCounts = new Map<string, number>();
   for (const row of filtered) nameCounts.set(row.name, (nameCounts.get(row.name) ?? 0) + 1);
-  const sourceMembers = type === "inbound" ? source?.draft.document.inbounds : source?.draft.document.outbounds;
+  const sourceMembers = sourceRows(source?.draft, type);
+  const name = nameEdit ?? (type === "node" ? nodes.find(node => node.id === sourceId)?.alias : sourceMembers.find(row => row.id === sourceMember)?.tag) ?? "";
+  const inbounds = target?.draft.document.inbounds ?? [];
+  const reserved = view?.type === "outbound"
+    ? [...targetOutbounds.flatMap(row => [row.tag, row.sockopt?.dialerProxy, row.vless?.download_settings?.sockopt?.dialerProxy]), ...inbounds.map(row => row.sockopt?.dialerProxy)]
+    : inbounds.map(row => row.tag);
+  const tag = tagEdit ?? availableTag(memberHint?.tag || view?.name || "", reserved);
+  const targetAPI = target?.draft.document.core.api_address;
+  const port = portEdit ?? suggestedInboundPort(inbounds, memberHint && "port" in memberHint ? memberHint.port : undefined, targetAPI);
+  const snapshotAPI = view?.environment.find(item => item.name === "Core APIAddress")?.value;
+  const apiAddress = apiEdit ?? (targetAPI || (snapshotAPI === "Configured; value hidden. Inspect in the original editor." ? "" : snapshotAPI) || "");
   const canStore = !pending && !!source && !!name && (type === "node" || !!sourceMember);
   const needsDefaultOutbound = view?.type === "inbound";
   const needsDependency = view?.type === "outbound" && view.references.dependency_required;
@@ -432,7 +484,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             {feedback}
             <form className="template-form" onSubmit={event => { event.preventDefault(); if (canStore) void store(); }}>
               <div className="template-fields">
-                <label>模板名称<input value={name} onChange={event => {
+                <label>模板名称<input placeholder="例如 华东入站" value={name} onChange={event => {
                   if (pending !== readingSource) invalidate();
                   setName(event.target.value);
                 }} /></label>
@@ -463,12 +515,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
                   <label>来源{typeLabels[type]}
                     <select aria-label={`来源${typeLabels[type]}`} value={sourceMember} disabled={!source} onChange={event => { invalidate(); setSourceMember(event.target.value); }}>
                       <option value="">选择已保存的{typeLabels[type]}</option>
-                      {sourceMembers?.filter(row => {
-                        if (type === "inbound") return ["vless", "hysteria2"].includes(row.protocol);
-                        if (ordinaryOutboundProtocols.some(protocol => protocol.value === row.protocol)) return true;
-                        try { readVLESSUpstreamObjects(row as unknown as ProxyOutbound); return true; }
-                        catch { return false; }
-                      }).map((row, index) => (
+                      {sourceMembers.map((row, index) => (
                         <option key={index} value={row.id}>{row.tag} · {row.id} · {row.protocol}</option>
                       ))}
                     </select>
@@ -535,14 +582,14 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
                         </select>
                       </label>
                       <label>目标内核 API 地址
-                        <input value={apiAddress} onChange={event => { invalidate(); setAPIAddress(event.target.value); }} />
+                        <input placeholder="例如 127.0.0.1:10085" value={apiAddress} onChange={event => { invalidate(); setAPIAddress(event.target.value); }} />
                       </label>
                     </div>
                   ) : (
                     <div className="template-fields">
-                      <label>新{typeLabels[view.type]}标签<input aria-label="新标签" value={tag} onChange={event => { invalidate(); setTag(event.target.value); }} /></label>
+                      <label>新{typeLabels[view.type]}标签<input aria-label="新标签" placeholder="例如 direct" value={tag} onChange={event => { invalidate(); setTag(event.target.value); }} /></label>
                       {view.type === "inbound" ? <label>新入站端口
-                        <input type="number" min="1" max="65535" value={port} onChange={event => { invalidate(); setPort(event.target.value); }} />
+                        <input type="number" min="1" max="65535" placeholder="例如 8443" value={port} onChange={event => { invalidate(); setPort(event.target.value); }} />
                       </label> : null}
                     </div>
                   )}
@@ -579,7 +626,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
                       ? "替换目标草稿的全部入站、出站、内核设置和原始补丁，保留已应用版本。目标须无用户绑定。"
                       : "将完整配置保存到无配置、无已应用版本及无用户绑定的节点，保留模板内部引用。")
                       : view.type === "inbound"
-                        ? "在目标草稿新增一个入站。保存后可在用户页关联已有用户。"
+                        ? "在目标草稿新增一个入站。端口建议仅核对草稿，节点实际监听需另行确认。保存后可在用户页关联已有用户。"
                         : "在目标草稿新增一个出站。可在目标草稿核对入站的默认路由。"}
                     {" "}本次只保存到中心，需另行下发。
                   </p>
