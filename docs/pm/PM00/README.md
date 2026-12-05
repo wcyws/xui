@@ -1,6 +1,10 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
-## 当前任务 · 全站中文中心单文件安装与发行 #2357
+## 当前任务 · 绿联单文件升级及同版用户流程 #2389
+
+PM00 已取得含 #2375 全部四项的产品基线 `e0640e2b`。发行还需取得 #2374 合入后的固定 main。绿联官方 Docker 的独立项目已从公开 alpha.3 的运行包启动，沿用该项目的整个 `./data` 用于升级。已在独立 LAN 浏览器核对旧版页面、创建两条凭据，并取得首次 SSH 认证失败的真实登记与原任务。已获权旧节点、升级回访、默认 YAML 的独立安装、同版两宽七项与模板、克隆目标实际应用及现场归还由本任务接续。[发行合同与现场跟踪](https://github.com/wcyws/xui/issues/2389) · [在途产品依赖](https://github.com/wcyws/xui/issues/2374)
+
+## 已交付 · 全站中文中心单文件安装与发行 #2357
 
 公开版本 0.2.0-alpha.3 已在绿联官方 Docker 空项目导入单份中文 YAML 实装。另一台 LAN 设备直访节点页；沿用原 `./data` 重建后，在新浏览器重开原任务，并以保存的连接资料在同一台真实节点执行了第二条命令。此前的内部候选为 `ec78d87e`，旧 alpha.2 仍可下载。[下载 YAML](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.3/docker-compose.yaml) · [安装与改址](CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [最终同版实证](https://github.com/wcyws/xui/issues/2357#issuecomment-7367240156)
 
