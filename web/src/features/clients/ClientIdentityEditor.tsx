@@ -21,6 +21,7 @@ export function ClientIdentityEditor({ client, drafts, onSaved }: {
   const [error, setError] = useState<ApiError | null>(null);
   const [saved, setSaved] = useState<ClientUpdate | null>(null);
   const request = useRef(0);
+  const [showAuth, setShowAuth] = useState(false);
   useEffect(() => {
     setPending(false);
     setError(null);
@@ -54,9 +55,16 @@ export function ClientIdentityEditor({ client, drafts, onSaved }: {
     } else setError(result.error);
     setPending(false);
   }
+  function field([key, label]: [keyof IdentityInput, string]) {
+    const secret = key === 'vless_uuid' || key === 'hy2_auth';
+    return <label key={key}>{label}
+      <input aria-label={label} type={secret && !showAuth ? 'password' : 'text'} value={input[key]} required
+        autoComplete={secret ? 'new-password' : 'off'} onChange={event => edit(key, event.target.value)} />
+    </label>;
+  }
   const uncertain = error && (error.phase === 'network' || error.cause === 'invalid_response');
   return <section className="panel client-workspace" aria-label="编辑客户端身份">
-    <h2>编辑所选客户端身份</h2>
+    <h2>编辑所选客户端身份 · {client.name}</h2>
     <p className="muted">将四项身份信息保存到中心。客户端 ID、统计标识和创建时间沿用原记录。</p>
     <dl className="kv">
       <dt>客户端 ID</dt><dd className="mono">{client.id}</dd>
@@ -65,12 +73,14 @@ export function ClientIdentityEditor({ client, drafts, onSaved }: {
     </dl>
     <form aria-label="保存客户端身份" onSubmit={save}>
       <fieldset disabled={pending} className="client-fields">
-        {fields.map(([key, label]) => <label key={key}>{label}
-          <input aria-label={label} type={key === 'hy2_auth' ? 'password' : 'text'} value={input[key]} required
-            onChange={(event) => edit(key, event.target.value)} />
-        </label>)}
+        {fields.slice(0, 2).map(field)}
       </fieldset>
-      <button type="submit" disabled={pending || fields.some(([key]) => input[key] === '')}>保存客户端身份</button>
+      <details className="editor-group">
+        <summary>协议认证</summary>
+        <fieldset disabled={pending} className="client-fields">{fields.slice(2).map(field)}</fieldset>
+        <button type="button" aria-pressed={showAuth} onClick={() => setShowAuth(!showAuth)}>{showAuth ? '隐藏认证' : '显示认证'}</button>
+      </details>
+      <button type="submit" className="button-primary" disabled={pending || fields.some(([key]) => input[key] === '')}>保存客户端身份</button>
     </form>
     {pending ? <Spinner label="正在保存客户端身份…" /> : null}
     {error ? <>
