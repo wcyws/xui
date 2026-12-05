@@ -93,8 +93,9 @@ function TaskNodeIdentity({ nodeId, nodes }: { nodeId: string; nodes: AsyncState
 function TaskStatus({ task }: { task: TaskRecord }) {
   // The Controller can persist a failed task while its business result is partial or unknown.
   const status = task.status === 'failed' && (task.phase === 'unknown' || task.phase === 'partial') ? task.phase : task.status;
-  const tone = status === 'succeeded' ? 'good' : status === 'failed' ? 'bad' : ['unknown', 'partial'].includes(status) ? 'warn' : 'neutral';
-  return <Pill tone={tone}>{status === 'unknown' ? '结果未知' : stateLabel(status)}</Pill>;
+  const succeeded = status === 'succeeded' || status === 'success';
+  const tone = succeeded ? 'good' : status === 'failed' ? 'bad' : ['unknown', 'partial'].includes(status) ? 'warn' : 'neutral';
+  return <Pill tone={tone}>{succeeded ? '成功' : status === 'unknown' ? '结果未知' : stateLabel(status)}</Pill>;
 }
 
 function TaskDetails({ taskId, task, nodes, onClose, children, logs }: {
@@ -243,11 +244,13 @@ function LiveTaskDetails({ taskId, nodes, onClose }: { taskId: string; nodes: As
     </div>
   );
   return (
-    <TaskDetails taskId={taskId} task={task} nodes={nodes} onClose={onClose} logs={logs}>
-      {task?.node_id ? (
-        <p><Link className="link-button" to={nodeWorkspaceUrl(task.node_id,'detail',new URLSearchParams(location.state?.fleet))}>{task.kind === 'node.push' ? '查看节点运行确认' : '返回原节点'}</Link></p>
-      ) : null}
-    </TaskDetails>
+    <section aria-label={`任务事件 ${taskId}`}>
+      <TaskDetails taskId={taskId} task={task} nodes={nodes} onClose={onClose} logs={logs}>
+        {task?.node_id ? (
+          <p><Link className="link-button" to={nodeWorkspaceUrl(task.node_id,'detail',new URLSearchParams(location.state?.fleet))}>{task.kind === 'node.push' ? '查看节点运行确认' : '返回原节点'}</Link></p>
+        ) : null}
+      </TaskDetails>
+    </section>
   );
 }
 

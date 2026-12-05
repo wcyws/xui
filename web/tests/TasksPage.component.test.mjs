@@ -347,7 +347,8 @@ try {
     assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录');
     assert.deepEqual(nodeValues(), [exactNode.alias, 'exact.example:22']);
     assert.ok(calls.every(([path]) => path.startsWith('/api/v1/tasks') || path === '/api/v1/nodes'));
-    const logDetails = renderer.root.findByProps({ className: 'task-log-panel' }).findByType('details');
+    const eventRegion = renderer.root.findByProps({ 'aria-label': `任务事件 ${push.id}` });
+    const logDetails = eventRegion.findByProps({ className: 'task-log-panel' }).findByType('details');
     assert.equal(logDetails.props.open, undefined);
     assert.equal(logDetails.findByType('summary').children.join(''), '详细日志（1 条）');
     assert.equal(logDetails.findByType('pre').children.join(''), '原持久日志');
