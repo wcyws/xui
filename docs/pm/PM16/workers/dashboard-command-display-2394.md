@@ -1,0 +1,34 @@
+# 管理就绪汇总与命令目标展示
+
+PM16-2394 直属 SUPERVISOR [#1403](https://github.com/wcyws/xui/issues/1403)。PM [#2394](https://github.com/wcyws/xui/issues/2394) 集成唯一 W16-2395 [#2395](https://github.com/wcyws/xui/issues/2395) 的 C29-F01/F13 结果。原 12 月 4 日第 3、4 项与末段要求管理员一眼辨认真实状态、办理对象和下一步，按需打开细节。发行 #2389 在固定 `99453ba8` 的 1440px 和 390px 成品中，记录有效 503 被标成网络无法连接、普通命令区域夹入长节点 ID。证据已由 PM 对照原始响应和页面，两处须由各自真实数据驱动。[反馈原文](../../../archive/2026-12-04_USER_ALPHA3_FEEDBACK.md) · [原反证及允许范围](https://github.com/wcyws/xui/issues/2394)
+
+## C29-F01 · 运行总览
+
+一级「运行总览」从原 `restApiClient.getDashboardSummary()` 单次同源 GET 读取 C02-F58。合法 HTTP 200 的 `ready` 与 `not_ready` 仍按各自状态、生成时间、可信来源及观测时间展示。
+
+仅 HTTP 503 加现有有效 `ok:false / UNAVAILABLE` 信封表示中心回答本次无法提供可信就绪汇总。页首用简短中文说明「暂时无法取得管理就绪汇总」和可在下方查看各节点的管理状态与观测时间。保留原安全错误文字、原码及请求标识供管理员展开核对，使用现有 ErrorBlock 承接展示。原因精度以实际响应为限。读取失败时无可信汇总值、节点归因或具体数量。已有健康、观察、探针和在线身份区域各从自己的来源读取，已有历史保持原时间与范围。
+
+原 fetch 拒绝仍属网络无法连接。坏 JSON、坏 200、坏 503 信封或其它不满足本接口合同的响应仍为非法响应。既有 GET、刷新和独立读取、C28-F01 汇总算法、C02-F58 DTO 及信封保持。[当前 Web 消费合同](dashboard-rest-consumer-629.md) · [汇总来源合同](../../PM09/workers/dashboard-summary-read-contract-625.md) · [产品语义](../../../core/PRODUCT.md#dashboard-persisted-snapshot-readiness)
+
+## C29-F13 · 系统维护
+
+从系统维护选择已有管理资格的节点，进入「快捷命令与执行」。普通命令区域使用所选节点的名称、SSH host:port；常用动作与受理后的「查看原命令任务」用动作文字。来自另一节点的原任务即使仍可回看，也不得被冠以当前选中节点。原链接继续携带同一接受任务 ID，详情可读原目标与原记录。
+
+打开原最终确认，先看到准确名称和 SSH 地址、完整原命令及影响提示，完整节点 ID 可在同一个确认内按需展开。保持原 `SystemPage` 的已保存目标、确认失效与 pending 规则；取消零 POST，明确确认才向原 `/api/v1/nodes/{id}/commands` 提交一次精确 node.id 和未改写的命令。HTTP 202 只代表接受。原 Task 的节点、kind、结果、日志、未知边界和回访原 Task 的数据继续使用同一记录。中心快捷命令库、权限与执行合同沿原行为。[公共运维合同](admin-system-operations.md) · [PM13 原命令合同](../../PM13/workers/custom-command.md#system-确认与既有行为) · [产品和 Task 合同](../../../core/PRODUCT.md#task-列表-api-ownership)
+
+## 实际采用的界面层次
+
+固定 1Panel `283ce138757092ef1a7688589010d1a45e8dba84` 的节点抽屉以名称选择、地址辅助识别，点击只选择当前行；行操作按可见性选出常用项，其余收入「更多」菜单；抽屉以内容和底部动作分区。三个文件已与当时上游 `34fab0a0ab461c385bd2fac3b46a08e7bd13b07b` 核为同内容。复用 XUI 原选择目标、ErrorBlock、原命令确认与浏览器的 `details`，使正常状态、名址和动作在主层，内部证据与准确 ID 按需打开。1Panel 的 Vue/Element Plus 组件及其节点授权模型不进入本 React 成品。[节点抽屉](https://github.com/1Panel-dev/1Panel/blob/283ce138757092ef1a7688589010d1a45e8dba84/frontend/src/layout/components/Sidebar/components/node-drawer/index.vue) · [常用动作及更多](https://github.com/1Panel-dev/1Panel/blob/283ce138757092ef1a7688589010d1a45e8dba84/frontend/src/components/table/TableOperationActions.vue) · [详情布局](https://github.com/1Panel-dev/1Panel/blob/283ce138757092ef1a7688589010d1a45e8dba84/frontend/src/components/drawer-pro/index.vue)
+
+## 本任与验收
+
+- PM 工作树 `/work/xui/.worktrees/pm16-dashboard-feedback-2394`，唯一分支 `codex/pm16-dashboard-feedback-2394`，产品起点 `99453ba8b65ce828961b242ccf620ccee96f492f`。Worker 工作树 `/work/xui/.worktrees/w16-dashboard-feedback-2395`，detached 在本合同冻结提交。用默认 Sol 6.2 max、never/full，依据是两个直接消费点已定位、既有合同承接。实际创建、基线和状态见 W16-2395 的启动回执。
+- Worker 允许写 `web/src/api/restApiClient.ts`，直接需要时写 `web/src/api/errors.ts`、`web/src/components/Errors.tsx`，以及 `web/src/pages/DashboardPage.tsx`、`web/src/features/system/CustomCommandPanel.tsx`。定向验证允许 `web/tests/restApiClient.contract.test.mjs`、`web/tests/SystemPage.component.test.mjs`、`web/tests/system-operations.browser.mjs`、`tools/pm13-custom-command/browser.mjs` 对应断言和现有链接选择器。Worker 原位维护本文件的「实现与证明」，PM 维护 README、WEB、F01 REST 与公共 System 的现行展示合同和唯一产品 PR。
+- Worker 读 [唯一启动链](../../../README.md)、[产品定义与交付](../../../core/PRODUCT.md)、架构的 [Web 依赖](../../../core/ARCHITECTURE.md#依赖方向)、上列完整适用合同及实际 provider/consumer；按 [通信](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑) 给直属 PM 首次 status、首次真实集成 checkpoint、结果交付。共用命令 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`。日常技术自主完成，发现范围或产品反证交 PM。
+- Worker 实现、焦点验证和可运行材料一并交回。最低证明涵盖有效 503 对照 200、fetch 拒绝和 malformed，正常动作层次及精确回执/链接，并提供能从嵌入 SPA 验证的入口和必要输入。PM 同自己独立输入使用正式 web/build-production.sh，分别从 1440px 和 390px 主导航复走真实 503、独立节点观察及所选命令目标、展开精确核对、取消与原任务回访。相邻历史证明沿原版本引用。
+- PM 本任到唯一产品 PR 合入、两宽实证及给主管可固定 SHA、历史观察和诊断边界，收口 Worker 与领域任务。Worker 本任到交回两个真实消费点、合约证据、源码提交及自有运行环境退出，由 PM 接续验收。发现须改汇总 provider 或执行合同、涉及跨域或发行现场、反证扩大、关键证据缺失或上下文承压时先核本任，再把具体反证沿直属链交回；可独立部分继续。
+- 仅用本地隔离中心和自造数据；Worker 的测试素材放其自有 `.local/2395/`。发行材料由 PM 阅读获准证据后给出本合同事实，私人原图、密钥、库、发行现场、专用 NAS/Docker 入口和已有 VM 都沿原保管。#2373 全局、#2389 重固定/现场/公开由原主管与发行 PM 接续，已经 accepted 的角色保持收口。本结果无获准延期债。
+
+## 实现与证明
+
+由 W16-2395 在交回提交中记录实际路径、复用、运行步骤和证据边界。
