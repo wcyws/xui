@@ -266,15 +266,26 @@ a:hover {
   text-decoration: none;
 }
 
-.task-table__id {
-  font-family: var(--mono);
+.task-table__kind {
+  font-weight: 650;
 }
+
+.task-table__note {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.task-table__time { color: var(--muted); }
+.task-table__action button { min-height: 40px; }
 
 .task-drawer {
   position: fixed;
   inset: 0 0 0 auto;
   width: min(440px, 100%);
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 24px;
   background: var(--panel);
   border-left: 1px solid var(--border);
@@ -618,8 +629,6 @@ a:hover {
 .outbound-direct-range, .outbound-direct-noise { border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; padding: 12px; min-width: 0; }
 
 .outbound-wireguard-peer { margin: 0.75rem 0; padding: 0.75rem; min-width: 0; border: 1px solid var(--border); border-radius: 6px; }
-/* The live record and log page remain separate read views. */
-.task-live-details { display: grid; gap: 1rem; }
 .task-log-panel { padding: 1rem; border: 1px solid var(--border); border-radius: 0.5rem; }
 .task-logs { list-style: none; margin: 1rem 0; padding: 0; }
 .task-logs li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
@@ -941,7 +950,23 @@ pre { max-width: 100%; overflow: auto; }
   .breadcrumb { margin-bottom: 16px; }
   .page-header, .panel__head { flex-wrap: wrap; align-items: center; }
   .page table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
-  .task-table :is(th, td) { white-space: nowrap; overflow-wrap: normal; }
+  .page .task-table { border: 0; background: transparent; overflow: visible; }
+  .task-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .task-table tbody { display: grid; gap: 10px; }
+  .task-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    background: var(--panel);
+  }
+  .task-table td { padding: 0; border: 0; }
+  .task-table__target { grid-area: 2 / 1 / 3 / -1; }
+  .task-table__status { grid-area: 1 / 2; }
+  .task-table :is(.task-table__status, .task-table__action) { justify-self: end; text-align: right; }
   .page .node-directory { border: 0; background: transparent; overflow: visible; }
   .node-directory thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .node-directory tbody { display: flex; flex-direction: column; gap: 12px; }
