@@ -45,13 +45,22 @@ try {
   await act(async () => renderer.unmount());
   let credentials = [first, second], finishDelete, finishRead, delayRead = false, failRead = false, mutations = [], finishSave;
   const node = { id: 'node', alias: 'node', host: 'saved', sshPort: 22, credentialId: second.id, createdAt: time, updatedAt: time };
-  const client = { kind: 'rest', listNodes: async () => ({ ok: true, value: [node] }), listCredentials: async () => delayRead ? new Promise(r => { finishRead = r; }) : failRead ? { ok: false, error: { phase: 'fetch', cause: 'backend_error', code: 'UNAVAILABLE', message: 'read failed' } } : { ok: true, value: [...credentials] }, deleteCredential: async id => { mutations.push(['DELETE', id]); return new Promise(r => { finishDelete = v => { if (v.ok) credentials = credentials.filter(c => c.id !== id); r(v); }; }); }, getNodeQuota: async () => ({ ok: false, error: { code: 'NOT_FOUND', message: 'missing' } }), updateNode: async (id, patch) => { mutations.push(['PATCH', id, patch]); return new Promise(r => { finishSave = r; }); } };
+  const client = { kind: 'rest',
+    getPasswordPolicy: async () => ({ ok: true, value: { workspace: true, original: null, latest: null, can_continue: false } }),
+    getCoreVersions: async () => ({ ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'catalog unavailable' } }),
+    exportNodeDraft: async id => ({ ok: true, value: { filename: 'xui-node-draft.json', blob: new Blob([JSON.stringify({
+      node_id: id, draft_version: 2, document: { schema_version: 'xui-draft/v1', core: { core_type: 'xray', target_version: '26.7.28', api_address: '127.0.0.1:19085' } },
+    })], { type: 'application/json' }) } }), listNodes: async () => ({ ok: true, value: [node] }), listCredentials: async () => delayRead ? new Promise(r => { finishRead = r; }) : failRead ? { ok: false, error: { phase: 'fetch', cause: 'backend_error', code: 'UNAVAILABLE', message: 'read failed' } } : { ok: true, value: [...credentials] }, deleteCredential: async id => { mutations.push(['DELETE', id]); return new Promise(r => { finishDelete = v => { if (v.ok) credentials = credentials.filter(c => c.id !== id); r(v); }; }); }, getNodeQuota: async () => ({ ok: false, error: { code: 'NOT_FOUND', message: 'missing' } }), updateNode: async (id, patch) => { mutations.push(['PATCH', id, patch]); return new Promise(r => { finishSave = r; }); } };
+  const openClone = async () => {
+    await click('克隆节点');
+    await change('克隆来源节点', node.id);
+  };
   const page = c => React.createElement(ApiProvider, { client: c }, React.createElement(MemoryRouter, null, React.createElement(NodesPage)));
   await act(async () => { renderer = create(page(client)); });
   await change('SSH 凭据', first.id); await change('节点名称', 'create-preserved'); await change('SSH 地址', 'create-host');
-  await change('新节点名称', 'clone-preserved'); await change('新节点主机地址', 'clone-host'); await change('新节点内核 API 地址', 'api'); await change('新节点凭据', first.id); await change('克隆来源节点', node.id);
+  await openClone(); await change('新节点名称', 'clone-preserved'); await change('新节点主机地址', 'clone-host'); await change('新节点内核 API 地址', 'api'); await change('新节点凭据', first.id);
   await change('选择管理节点', node.id); await click('编辑此节点'); await change('编辑节点名称', 'edit-preserved'); await change('编辑 SSH 凭据', first.id);
-  await click('删除此凭据'); assert.equal(button('保存节点修改').props.disabled, true); assert.equal(button('创建节点').props.disabled, true); assert.equal(button('克隆新节点').props.disabled, true); assert.equal(button('编辑此凭据').props.disabled, true);
+  await click('删除此凭据'); assert.equal(button('保存节点修改').props.disabled, true); assert.equal(button('创建节点').props.disabled, true); assert.equal(button('核对新节点').props.disabled, true); assert.equal(button('编辑此凭据').props.disabled, true);
   await click('确认删除此凭据'); await click('取消凭据删除'); assert.equal(button('删除此凭据').props.disabled, true); assert.equal(button('保存节点修改').props.disabled, true);
   await click('重读凭据列表'); assert.equal(button('删除此凭据').props.disabled, true);
   await act(async () => finishDelete({ ok: true, value: { id: first.id } }));
@@ -64,7 +73,7 @@ try {
   await click('删除此凭据'); await click('确认删除此凭据');
   failRead = true;
   await act(async () => finishDelete({ ok: true, value: { id: second.id } }));
-  assert.match(text(), /凭据已删除/); assert.match(text(), /凭据列表重读失败/); assert.equal(button('创建节点').props.disabled, true); assert.equal(button('克隆新节点').props.disabled, true);
+  assert.match(text(), /凭据已删除/); assert.match(text(), /凭据列表重读失败/); assert.equal(button('创建节点').props.disabled, true); assert.equal(button('核对新节点').props.disabled, true);
   failRead = false; delayRead = true; await click('重读凭据列表'); assert.equal(control('新节点凭据').props.disabled, true); assert.equal(button('创建节点').props.disabled, true);
   delayRead = false;
   const oldRead = finishRead;
@@ -90,8 +99,8 @@ try {
     await act(async () => { renderer = create(page(relatedSaves)); });
     await change('SSH 凭据', first.id);
     if (kind === 'clone') {
-      await change('克隆来源节点', node.id); await change('新节点名称', 'new'); await change('新节点主机地址', 'new-host'); await change('新节点内核 API 地址', 'api'); await change('新节点凭据', first.id);
-      await click('克隆新节点'); await click('确认克隆新节点'); await click('取消克隆');
+      await openClone(); await change('新节点名称', 'new'); await change('新节点主机地址', 'new-host'); await change('新节点内核 API 地址', 'api'); await change('新节点凭据', first.id);
+      await click('核对新节点'); await click('确认创建新节点'); await act(async () => renderer.root.findByProps({ 'aria-labelledby': 'clone-node-heading' }).findAllByType('button').find(b => b.children.includes('取消')).props.onClick());
     } else if (kind === 'create') {
       await change('节点名称', 'new'); await change('SSH 地址', 'new-host'); await click('创建节点');
     } else {
@@ -104,17 +113,17 @@ try {
     await act(async () => renderer.unmount());
   }
   credentials = [first, second];
-  const clonePageClient = { ...client, cloneNode: async () => ({ ok: true, value: { node: { ID: 'page-saved-clone' }, draft: { draft_version: 2 }, source: { node_id: node.id, draft_version: 1, saved_at: time }, node_policy: null } }) };
+  const clonePageClient = { ...client, cloneNode: async () => ({ ok: true, value: { node: { ID: 'page-saved-clone', Alias: 'survivor-clone', Host: 'survivor-host', SSHPort: 22 }, draft: { draft_version: 2 }, source: { node_id: node.id, draft_version: 1, saved_at: time }, node_policy: null } }) };
   await act(async () => { renderer = create(page(clonePageClient)); });
-  await change('克隆来源节点', node.id); await change('新节点名称', 'survivor-clone'); await change('新节点主机地址', 'survivor-host'); await change('新节点内核 API 地址', 'api'); await change('新节点凭据', second.id);
-  await click('克隆新节点'); assert.equal(button('确认克隆新节点').props.disabled, false);
+  await openClone(); await change('新节点名称', 'survivor-clone'); await change('新节点主机地址', 'survivor-host'); await change('新节点内核 API 地址', 'api'); await change('新节点凭据', second.id);
+  await click('核对新节点'); assert.equal(button('确认创建新节点').props.disabled, false);
   await change('SSH 凭据', first.id); await click('删除此凭据'); await click('确认删除此凭据');
   await act(async () => finishDelete({ ok: true, value: { id: first.id } }));
-  assert.equal(button('确认克隆新节点').props.disabled, false); assert.equal(control('新节点凭据').props.value, second.id); assert.equal(control('新节点名称').props.value, 'survivor-clone');
-  await click('确认克隆新节点'); assert.match(text(), /page-saved-clone/);
-  await click('重读凭据列表'); assert.match(text(), /page-saved-clone/); assert.equal(control('新节点名称').props.value, 'survivor-clone');
+  assert.equal(button('确认创建新节点').props.disabled, false); assert.equal(control('新节点凭据').props.value, second.id); assert.equal(control('新节点名称').props.value, 'survivor-clone');
+  await click('确认创建新节点'); assert.match(text(), /page-saved-clone/);
+  await click('重读凭据列表'); assert.match(text(), /page-saved-clone/); assert.match(text(), /survivor-clone/);
   await change('SSH 凭据', second.id); await click('删除此凭据'); await click('确认删除此凭据');
   await act(async () => finishDelete({ ok: true, value: { id: second.id } }));
-  assert.doesNotMatch(text(), /page-saved-clone/); assert.equal(control('新节点凭据').props.value, ''); assert.equal(button('克隆新节点').props.disabled, true);
+  assert.doesNotMatch(text(), /page-saved-clone/); assert.equal(control('新节点凭据').props.value, ''); assert.equal(button('核对新节点').props.disabled, true);
   console.log('Credential DELETE exact wire, final confirmation, real settlement lock, unknown/late isolation and three consumer refresh checks passed');
 } finally { if (renderer) await act(async () => renderer.unmount()); await vite.close(); }

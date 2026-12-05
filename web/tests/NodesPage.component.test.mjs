@@ -47,9 +47,16 @@ try {
     },
   };
   let finishXrayOfficial;
+  const managedPolicy = { workspace: true, original: null, latest: null, can_continue: false };
   const response = (data, status = 200) => new Response(JSON.stringify({ ok: true, request_id: 'success', data }), { status });
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
+    if (nodes.some(n => path === '/api/v1/nodes/' + encodeURIComponent(n.id) + '/onboarding/password-policy')) return response(managedPolicy);
+    if (path === '/api/v1/nodes/' + encodeURIComponent(first.id) + '/draft/export') {
+      return new Response(JSON.stringify({ node_id: first.id, draft_version: 2, document: {
+        schema_version: 'xui-draft/v1', core: { core_type: 'xray', target_version: '26.7.28', api_address: '127.0.0.1:19085' },
+      } }), { headers: { 'Content-Type': 'application/json', 'Content-Disposition': 'attachment; filename=xui-node-draft.json' } });
+    }
     if (path === '/api/v1/core/versions?core=xray&bootstrap=true') return response(bootstrapVersions);
     if (path === '/api/v1/core/versions?core=sing-box&bootstrap=true') return response(singBoxVersions);
     if (path === '/api/v1/core/versions/official?core=xray') return new Promise(resolve => { finishXrayOfficial = resolve; });
@@ -113,7 +120,7 @@ try {
   };
   const markup = () => JSON.stringify(renderer.toJSON());
   const control = (label) => renderer.root.findByProps({ 'aria-label': label });
-  const button = (label) => renderer.root.findAllByType('button').find((b) => b.children.join('') === label);
+  const button = (label) => (label === '取消' ? renderer.root.findByProps({ 'aria-labelledby': 'node-form-title' }) : renderer.root).findAllByType('button').find((b) => b.children.join('') === label);
   const exactTask = () => {
     const receipt=renderer.root.findByProps({'aria-label':'本次初始化任务'});
     const fields=Object.fromEntries(receipt.findAllByType('dt').map(dt=>[dt.children.join(''),dt.parent.findByType('dd').children.join('')]));
@@ -122,7 +129,11 @@ try {
   const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
   const click = async (label) => { assert.notEqual(button(label).props.disabled, true); await act(async () => { await button(label).props.onClick(); }); };
   await act(async () => { renderer = create(page(restApiClient)); });
-  assert.equal(calls.length, 6); // persisted list, management status, one detail, one policy and two safe credential consumers
+  const listedNode = '/api/v1/nodes/' + encodeURIComponent(second.id);
+  assert.deepEqual(calls.map(([path, options]) => [options.method, path]), [
+    '/api/v1/credentials', '/api/v1/credentials', '/api/v1/nodes', '/api/v1/dashboard/nodes',
+    listedNode, listedNode + '/traffic-policy', listedNode + '/onboarding/password-policy',
+  ].map(path => ['GET', path]));
   const nodeRow = id => renderer.root.findAllByType('tr').find(row =>
     row.findAllByType('span').some(span => span.children.join('') === id));
   assert.match(JSON.stringify(nodeRow(second.id).findByType('time').props), /2026-10-03T01:02:03Z/);
@@ -168,11 +179,12 @@ try {
   assert.match(markup(), /信任已保存，请再次测试 SSH/);
   assert.equal(button('开始初始化').props.disabled, true);
   await click('测试 SSH 连接');
-  assert.deepEqual(control('节点组件版本').findAllByType('option').map(option => option.props.value), ['', 'v0.1.6', 'v0.1.3']);
+  assert.deepEqual(control('节点组件版本').findAllByType('option').map(option => option.props.value), ['', 'v0.1.6', 'v0.1.3', 'v0.1.7-pm07.2']);
   await change('节点组件版本', 'v0.1.6'); await change('内核类型', 'xray'); await change('内核版本', '26.7.28');
   assert.equal(control('内核版本').findByProps({ value: '26.11.9' }).props.disabled, true);
   assert.equal(control('节点组件版本').findByProps({ value: 'v0.1.7-pm07.2' }).props.disabled, true);
-  assert.equal(button('开始初始化').props.disabled, true);
+  assert.equal(control('内核 API 地址').props.value, '127.0.0.1:10085');
+  await change('内核 API 地址', ''); assert.equal(button('开始初始化').props.disabled, true);
   await change('内核 API 地址', '127.0.0.1:19085');
   const beforeBootstrap = calls.length;
   await click('开始初始化'); assert.equal(calls.length, beforeBootstrap + 1);
@@ -205,7 +217,7 @@ try {
   assert.match(markup(),/credential-update-failure/); assert.match(markup(),/\\"auth\\": true/);
   credentialFailure='unknown'; const unknownStart=calls.length; await click('保存凭据修改'); assert.equal(calls.length,unknownStart+1);
   assert.match(markup(),/可能已保存/); assert.equal(control('替换 SSH secret').props.value,'raw 秘密\n');
-  assert.equal(control('内核 API 地址').props.value,''); assert.equal(button('开始初始化').props.disabled,true);
+  assert.equal(control('内核 API 地址').props.value,'127.0.0.1:10085'); assert.equal(button('开始初始化').props.disabled,true);
   assert.doesNotMatch(markup(),/SSH 测试完成/); exactTask();
   credentialFailure=null; credentialListFailure=true; await click('保存凭据修改');
   assert.match(markup(),/凭据已持久保存/); assert.match(markup(),/凭据列表重读失败/);assert.equal(button('创建节点').props.disabled,true);const rejectedCreate=calls.length;await act(async()=>button('创建节点').props.onClick());assert.equal(calls.length,rejectedCreate); assert.equal(control('SSH 凭据').props.value,credential.id); assert.match(markup(),/已保存凭据/); assert.equal(button('编辑此凭据').props.disabled,true);
@@ -244,7 +256,7 @@ try {
     // Unknown uses a malformed safe response rather than a definite backend rejection.
     await act(async()=>finishCredentialSave(outcome==='unknown'?new Response('broken',{status:200}):result));delayCredentialSave=false;
     assert.equal(button('测试 SSH 连接').props.disabled,false);assert.doesNotMatch(markup(),/late must not display|inflight secret/);
-    if(outcome==='success'||outcome==='unknown'){assert.equal(control('内核 API 地址').props.value,'');assert.doesNotMatch(markup(),/SSH 测试完成/);}else if(hide==='cancel'){assert.equal(control('内核 API 地址').props.value,'pending-preserved');assert.equal(button('开始初始化').props.disabled,false);}exactTask();
+    if(outcome==='success'||outcome==='unknown'){assert.equal(control('内核 API 地址').props.value,'127.0.0.1:10085');assert.doesNotMatch(markup(),/SSH 测试完成/);}else if(hide==='cancel'){assert.equal(control('内核 API 地址').props.value,'pending-preserved');assert.equal(button('开始初始化').props.disabled,false);}exactTask();
   }
   await change('选择管理节点',first.id);await click('测试 SSH 连接');await change('节点组件版本','v0.1.3');await change('内核类型','xray');await change('内核版本','26.7.28');await change('内核 API 地址','127.0.0.1:19086');
   // Existing accepted Task stays on its original Node after metadata Saves.
@@ -258,7 +270,7 @@ try {
   conflict = true; await click('测试 SSH 连接'); assert.match(markup(), /SHA256:new/);
   await click('编辑此节点'); await change('编辑 SSH 地址', 'changed.example'); await click('保存节点修改');
   assert.doesNotMatch(markup(), /SHA256:new|SSH 测试完成/);
-  assert.equal(control('内核 API 地址').props.value, '');
+  assert.equal(control('内核 API 地址').props.value, '127.0.0.1:10085');
   assert.equal(button('开始初始化').props.disabled, true);
   assert.match(markup(), /task\/exact/);
   // A late request cannot attach its result to a different selected Node.
@@ -272,6 +284,7 @@ try {
   assert.equal(button('开始初始化').props.disabled, true);
   assert.match(markup(), /task\/exact|原目标/);
   assert.equal(calls.filter(([p]) => p.endsWith('/bootstrap')).length, 1);
+  await change('内核类型', '');
   const beforeVersionRead = calls.length;
   await change('内核类型', 'xray');
   await click('刷新官方版本');
@@ -326,10 +339,11 @@ try {
   await change('节点组件版本', 'v0.1.3'); await change('内核类型', 'xray');
   await change('内核版本', '26.7.28'); await change('内核 API 地址', 'old-api-input');
   await change('SSH 凭据', credential.id);
-  await change('克隆来源节点', first.id); await change('新节点名称', 'clone');
+  await click('克隆节点');
+  if (control('克隆来源节点').props.value !== first.id) await change('克隆来源节点', first.id); await change('新节点名称', 'clone');
   await change('新节点主机地址', 'clone.example'); await change('新节点凭据', credential.id);
   await change('新节点内核 API 地址', '127.0.0.1:9000');
-  assert.equal(button('克隆新节点').props.disabled, false);
+  assert.equal(button('核对新节点').props.disabled, false);
   delayedList = true; await click('刷新节点列表');
   assert.equal(button('编辑此节点').props.disabled, true); // pending list preserves inputs but cannot supply actions
   assert.equal(control('内核 API 地址').props.value, 'old-api-input');
@@ -340,7 +354,9 @@ try {
   const bNode = { id: first.id, alias: 'owned by B', host: 'b.example', sshPort: 24, credentialId: bCredential.id, createdAt: timestamp, updatedAt: timestamp };
   const alternate = {
     ...restApiClient,
-    getPasswordPolicy: async () => ({ok:true, value:{original:null,latest:null,can_continue:false}}),
+    exportNodeDraft: async id => ({ ok: true, value: { filename: 'xui-node-draft.json', blob: new Blob([JSON.stringify({ node_id: id, draft_version: 1,
+      document: { core: { core_type: 'xray', api_address: '127.0.0.1:10085', target_version: '26.7.28' } } })]) } }),
+    getPasswordPolicy: async () => ({ok:true, value:managedPolicy}),
     getCoreVersions: async () => ({ ok: true, value: bootstrapVersions }),
     listNodes: () => { bCalls.push(['list']); return new Promise(resolve => { finishBList = resolve; }); },
     listCredentials: () => { bCalls.push(['credentials']); return new Promise(resolve => { bCredentialReads.push(resolve); }); },
@@ -354,10 +370,11 @@ try {
   };
   await act(async () => renderer.update(page(alternate)));
   const noOldTargets = () => {
+    assert.equal(renderer.root.findAllByProps({ 'aria-label': '新节点凭据' }).length, 0);
     assert.equal(button('编辑此节点'), undefined);
     assert.equal(button('测试 SSH 连接'), undefined);
-    assert.equal(button('克隆新节点').props.disabled, true);
-    for (const label of ['选择管理节点', '克隆来源节点', 'SSH 凭据', '新节点凭据']) {
+    assert.equal(button('核对新节点').props.disabled, true);
+    for (const label of ['选择管理节点', '克隆来源节点', 'SSH 凭据']) {
       assert.equal(control(label).findAllByType('option').length, 1, label);
       assert.equal(control(label).props.value, '', label);
     }
@@ -378,13 +395,15 @@ try {
   await act(async () => finishBList({ ok: true, value: [bNode] }));
   assert.equal(control('选择管理节点').findAllByType('option').length, 2);
   await act(async () => bCredentialReads.splice(0).forEach(resolve => resolve({ ok: true, value: [bCredential] })));
+  await click('克隆节点');
+  if (control('克隆来源节点').props.value !== bNode.id) await change('克隆来源节点', bNode.id);
   for (const label of ['SSH 凭据', '新节点凭据']) {
     assert.equal(control(label).findAllByType('option').length, 2);
     assert.equal(control(label).findAllByType('option')[1].props.value, bCredential.id);
     assert.equal(control(label).props.value, '');
   }
   await change('选择管理节点', bNode.id);
-  for (const label of ['节点组件版本', '内核类型', '内核版本', '内核 API 地址']) assert.equal(control(label).props.value, '', label);
+  for (const label of ['节点组件版本', '内核类型', '内核版本', '内核 API 地址']) assert.equal(control(label).props.value, label === '内核类型' ? 'xray' : label === '内核 API 地址' ? '127.0.0.1:10085' : '', label);
   assert.equal(button('开始初始化').props.disabled, true);
   assert.doesNotMatch(markup(), /SHA256:new|old-api-input|late API A/);
   assert.match(markup(), /task\/exact|原目标/);
@@ -395,7 +414,7 @@ try {
   await change('编辑节点名称', 'saved to B'); await click('保存节点修改');
   assert.deepEqual(bCalls.filter(([kind]) => kind === 'save'), [['save', bNode.id, { alias: 'saved to B' }]]);
   assert.match(markup(), /管理目标：.*saved to B/);
-  assert.equal(control('内核 API 地址').props.value, '');
+  assert.equal(control('内核 API 地址').props.value, '127.0.0.1:10085');
   assert.match(markup(), /task\/exact|原目标/);
 
   await act(async () => finishBList({ ok: true, value: [{ ...bNode, alias: 'saved to B' }] }));
@@ -407,7 +426,7 @@ try {
   await act(async () => renderer.update(page(third)));
   assert.equal(control('选择管理节点').props.value, '');
   await change('选择管理节点', bNode.id);
-  for (const label of ['节点组件版本', '内核类型', '内核版本', '内核 API 地址']) assert.equal(control(label).props.value, '', label);
+  for (const label of ['节点组件版本', '内核类型', '内核版本', '内核 API 地址']) assert.equal(control(label).props.value, label === '内核类型' ? 'xray' : label === '内核 API 地址' ? '127.0.0.1:10085' : '', label);
   assert.doesNotMatch(markup(), /SSH 测试完成|b-api-input/);
   assert.equal(button('开始初始化').props.disabled, true);
   assert.match(markup(), /task\/exact|原目标/);
@@ -436,7 +455,7 @@ try {
     updateCredential: async(id,patch)=>({ok:true,value:{...bCredential,...patch}}),
   };
   await act(async()=>renderer.update(page(isolated)));
-  const aButton=renderer.root.findAllByType('button').find(b=>b.children[0]==='设置节点额度 · '); await act(async()=>aButton.props.onClick());
+  const aButton=renderer.root.findAllByType('button').find(b=>b.children[0]==='设置节点额度'); await act(async()=>aButton.props.onClick());
   await change('节点额度 A（字节）','789'); await change('SSH 凭据',bCredential.id); await click('编辑此凭据');
   await change('替换 SSH secret','local secret'); await click('重读凭据列表');
   assert.equal(renderer.root.findAllByProps({'aria-label':'编辑已有凭据'}).length,0);assert.equal(control('节点额度 A（字节）').props.value,'789');
@@ -527,7 +546,8 @@ try {
   await change('SSH 凭据', modalCredential.id);
   await click('编辑此凭据');
   await change('替换 SSH 用户名', 'modal-update');
-  const pressEscape = () => renderer.root.findByType('dialog').props.onCancel({ preventDefault() {} });
+  const nodeForm = () => renderer.root.findByProps({ 'aria-labelledby': 'node-form-title' });
+  const pressEscape = () => nodeForm().props.onCancel({ preventDefault() {} });
   const checkOuterActions = async (label, dialogTitle) => {
     const panel = renderer.root.findByProps({ 'aria-label': label });
     const readsBefore = modalReads;
@@ -592,7 +612,7 @@ try {
   const lists = [];
   const reads = [];
   const linkedClient = source => ({
-    getPasswordPolicy: async () => ({ok:true, value:{original:null,latest:null,can_continue:false}}),
+    getPasswordPolicy: async () => ({ok:true, value:managedPolicy}),
     listNodes: () => new Promise(resolve => lists.push(resolve)),
     listCredentials: async () => ({ ok: true, value: [] }),
     getNodeHealthCards: async () => ({ ok: true, value: [] }),
@@ -641,7 +661,7 @@ try {
   await listed(other, bNode);
   assert.equal(readTargets('B', first.id).length, 2);
   assert.equal(readTargets('B', other.id).length, 1);
-  await click(`详情 · ${other.id}`);
+  await act(async () => nodeRow(other.id).findAllByType('button').find(b => b.children.includes('详情')).props.onClick());
   assert.equal(router.state.location.search, '?detail=node%2Ftwo&row=node%2Ftwo');
   assert.equal(readTargets('B', other.id).length, 2);
   await resolveDetails('B', bNode, 'late linked detail');
@@ -708,6 +728,7 @@ try {
   const trafficCalls = [];
   globalThis.fetch = async (path, options) => {
     trafficCalls.push([path, options]);
+    if (trafficNodes.some(n => path === '/api/v1/nodes/' + encodeURIComponent(n.id) + '/onboarding/password-policy')) return response(managedPolicy);
     if (path === '/api/v1/nodes') return response(trafficNodes);
     if (path === '/api/v1/dashboard/nodes' || path === '/api/v1/credentials') return response([]);
     const quotaNode = trafficNodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id) + '/traffic-policy');
@@ -756,7 +777,7 @@ try {
   assert.match(renderedQuota('node/error'), /314159 B/);
   assert.match(renderedQuota('node/wrong'), /未取得.*来源不匹配/);
   assert.doesNotMatch(renderedQuota('node/wrong'), /987654321/);
-  assert.equal(trafficCalls.filter(([path]) => path.startsWith('/api/v1/nodes/') && !path.endsWith('/traffic-policy')).length, trafficNodes.length);
+  assert.equal(trafficCalls.filter(([path]) => trafficNodes.some(n => path === '/api/v1/nodes/' + encodeURIComponent(n.id))).length, trafficNodes.length);
 
   holdFirst = true;
   await click('刷新节点列表');
@@ -776,7 +797,7 @@ try {
   assert.equal(trafficCalls.every(([, options]) => options.method === 'GET'), true);
   console.log('Node list traffic and center quota: exact current/old/zero values and separate errors, mismatched and late responses PASS');
 
-  await click('设置节点额度 · ' + first.id);
+  await act(async () => nodeRow(first.id).findAllByType('button').find(b => b.children.includes('设置节点额度')).props.onClick());
   await change('节点额度 A（字节）', savedQuota);
   const quotaForm = () => control('保存节点额度 A');
   const submitQuota = () => act(async () => quotaForm().props.onSubmit({ preventDefault() {} }));
