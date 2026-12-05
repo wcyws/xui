@@ -60,6 +60,9 @@ func (s *NodeCloner) CloneNode(ctx context.Context, sourceID string, input Clone
 		if err != nil {
 			return err
 		}
+		if source.Document.Core.CoreType == "sing-box" {
+			return derrors.Invalid("sing-box 原生配置不支持克隆，请选择已保存的 Xray 源", "CloneNode")
+		}
 		if err := nodeProtocols(source.Document); err != nil {
 			return err
 		}

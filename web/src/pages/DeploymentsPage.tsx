@@ -63,7 +63,7 @@ function ReviewConfig({ node, onAccepted }: { node: NodeSummary; onAccepted: (ta
   return <>
     {review ? <section aria-label="快速部署核对">
       <h3>核对将下发的 Core JSON</h3>
-      <p>{node.alias} · {node.host}:{node.sshPort} · {review.node_id}</p>
+      <p>{node.alias} · {node.host}:{node.sshPort}</p>
       <p>{review.core_type} {review.target_version}</p>
       <pre className="draft-json">{stringify(review.json, null, 2)}</pre>
       <p>确认后将替换该节点的本地配置。</p>
@@ -136,7 +136,7 @@ function SavedConfigPush() {
           >
             <option value="">请选择节点</option>
             {nodes.data.map((node) => (
-              <option key={node.id} value={node.id}>{node.alias} · {node.host}:{node.sshPort} · {node.id}</option>
+              <option key={node.id} value={node.id}>{node.alias} · {node.host}:{node.sshPort}</option>
             ))}
           </select>
         </div>

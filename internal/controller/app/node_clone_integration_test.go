@@ -105,6 +105,21 @@ func TestNodeCloneProductionRootCompleteDocumentPolicyAndSQLRollback(t *testing.
 	}
 }
 
+func TestNodeCloneRejectsSingBoxNativeSource(t *testing.T) {
+	_, db, controller, ids := inboundCopyFixture(t)
+	source := draftCompileDocument()
+	source.Core.CoreType = "sing-box"
+	patchDraftThroughRouter(t, httpapi.BuildRouter(controller.Services), ids[0], source)
+	before := cloneNodeDraftPolicyRows(t, db)
+	_, err := controller.Services.NodeCloner.CloneNode(context.Background(), ids[0], templates.CloneNodeInput{APIAddress: "127.0.0.1:10085"})
+	if !errors.Is(err, derrors.ErrInvalid) || !strings.Contains(err.Error(), "sing-box") {
+		t.Fatalf("unexpected clone error: %v", err)
+	}
+	if !reflect.DeepEqual(before, cloneNodeDraftPolicyRows(t, db)) {
+		t.Fatal("unsupported clone changed node, draft or policy rows")
+	}
+}
+
 type cloneProofNodes struct {
 	*storenodes.Repository
 	tx            *sql.Tx
