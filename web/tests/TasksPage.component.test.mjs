@@ -30,6 +30,7 @@ try {
     updated_at: '2026-08-31T01:03:03.000Z',
   };
   const viewProps = {
+    nodes: { loading: false, error: null, data: [] },
     selectedTask: null,
     onSelectTask: () => undefined,
     onCloseDetails: () => undefined,
@@ -42,26 +43,15 @@ try {
       tasks: { loading: false, error: null, data: [task] },
     }),
   );
-  for (const heading of [
-    '类型',
-    '节点',
-    '状态',
-    '阶段',
-    '进度',
-    '更新时间',
-    '创建时间',
-    'ID',
-  ]) {
-    assert.match(readyMarkup, new RegExp(`<th>${heading}</th>`));
-  }
-  assert.ok(readyMarkup.indexOf('<th>类型</th>') < readyMarkup.indexOf('<th>ID</th>'));
-  assert.match(readyMarkup, /<td>node_provision<\/td>/);
-  assert.match(readyMarkup, /<td>—<\/td>/);
-  assert.match(readyMarkup, /<td>执行中<\/td>/);
-  assert.match(readyMarkup, /<td>应用中<\/td>/);
-  assert.match(readyMarkup, />37</);
-  assert.match(readyMarkup, /task-opaque-1/);
-  assert.doesNotMatch(readyMarkup, /opaque-target|<dt>|Payload/);
+  assert.deepEqual([...readyMarkup.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match => match[1]),
+    ['类型', '任务目标', '状态', '更新时间', '操作']);
+  assert.match(readyMarkup, /未知任务类型/);
+  assert.match(readyMarkup, /未关联节点/);
+  assert.match(readyMarkup, /执行中/);
+  assert.match(readyMarkup, /进度 37</);
+  assert.match(readyMarkup, /<time dateTime="2026-08-31T01:03:03.000Z">/);
+  assert.match(readyMarkup, /<button type="button">查看详情<\/button>/);
+  assert.doesNotMatch(readyMarkup, /task-opaque-1|node_provision|应用中|opaque-target|<dt>|Payload/);
 
   const loadingMarkup = renderToStaticMarkup(
     React.createElement(TasksPageView, {
@@ -102,6 +92,7 @@ try {
     assert.match(detailMarkup, new RegExp(`<dt>${field}</dt>`));
   }
   assert.match(detailMarkup, /<dt>节点 ID<\/dt><dd>—<\/dd>/);
+  assert.match(detailMarkup, /<dt>类型<\/dt><dd>node_provision<\/dd>/);
   assert.match(detailMarkup, /<details><summary>任务原始数据<\/summary><pre class="task-payload">/);
   assert.match(detailMarkup, /opaque-target/);
   assert.match(detailMarkup, /nested/);
@@ -118,7 +109,7 @@ try {
     }),
   );
   assert.doesNotMatch(recoveredMarkup, /Failed to load tasks|task read failed/);
-  assert.match(recoveredMarkup, />38</);
+  assert.match(recoveredMarkup, /进度 38</);
 
   let shouldRecover = false;
   const client = {
@@ -165,7 +156,7 @@ try {
     refreshButton.props.onClick();
   });
   assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /Failed to load tasks|task read failed/);
-  assert.match(JSON.stringify(renderer.toJSON()), /task-opaque-1/);
+  assert.match(JSON.stringify(renderer.toJSON()), /查看详情/);
   await act(async () => renderer.unmount());
 
   const { NodesPage } = await vite.ssrLoadModule('/src/pages/NodesPage.tsx');
@@ -211,7 +202,10 @@ try {
     withReceipt('wrong-apply-target', { apply: { ...apply, revisionId: 'different' }, enforcement }),
   ];
   const missing = { ...unrelated, id: 'missing-node-task', node_id: 'deleted-node' };
-  const records = [missing, unrelated, noNode, push, allowed, binding, recovered, partialReceipt, ...unproven, ...wrongApply];
+  const queued = { ...push, id: 'queued-onboarding', kind: 'node.onboard', status: 'queued', phase: '', progress: 0 };
+  const interrupted = { ...queued, id: 'interrupted-onboarding', status: 'failed', phase: 'unknown' };
+  const partial = { ...push, id: 'partial-tuning', kind: 'node.network.tuning', status: 'failed', phase: 'partial' };
+  const records = [missing, unrelated, noNode, push, allowed, binding, recovered, partialReceipt, ...unproven, ...wrongApply, queued, interrupted, partial];
   const expectedLink = '/nodes?detail=node%2F%252F%3F%E7%94%B2%2B%23';
   const detailPath = '/api/v1/nodes/node%2F%252F%3F%E7%94%B2%2B%23';
   const observedAt = '2026-08-31T01:02:07.123456789Z';
@@ -229,13 +223,24 @@ try {
     }),
   };
   const calls = [];
+  let nodesFail = false;
   const originalFetch = globalThis.fetch;
   const response = data => new Response(JSON.stringify({ ok: true, request_id: 'fixture', data }));
   const taskLog = { task_id: push.id, sequence: 1, stream: 'system', source: 'node.push', message: '原持久日志', created_at: task.created_at };
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
-    if (path === '/api/v1/tasks?limit=20') return response(records.map(record => ({ ...record, kind: 'node.push', node_id: otherNode.id })));
-    if (path === '/api/v1/nodes') return response([otherNode, exactNode]);
+    if (path === '/api/v1/tasks?limit=20') return response(records.map(record => record === push ? { ...record, node_id: otherNode.id } : record));
+    if (path === '/api/v1/nodes') {
+      if (nodesFail) throw new Error('unreachable node list');
+      return response([otherNode, exactNode]);
+    }
+    if (path === '/api/v1/dashboard/nodes') return response([]);
+    if (path === `${detailPath}/onboarding/password-policy`) {
+      return response({ workspace: true, original: null, latest: null, can_continue: false });
+    }
+    if (path === '/api/v1/nodes/other/onboarding/password-policy') {
+      return response({ workspace: false, original: null, latest: null, can_continue: false });
+    }
     if (path === '/api/v1/credentials') return response([]);
     if (path === detailPath) return response({ node: exactNode, observation, read_at: task.updated_at });
     for (const record of records) {
@@ -262,6 +267,10 @@ try {
     });
     const links = () => renderer.root.findAllByType('a').filter(link => link.children.includes('查看节点运行确认'));
     const click = async label => act(async () => renderer.root.findAllByType('button').find(button => button.children.includes(label)).props.onClick());
+    const row = id => renderer.root.findAllByType('tbody')[0].findAllByType('tr')[records.findIndex(record => record.id === id)];
+    const cell = (id, name) => row(id).findAllByType('td').find(td => td.props.className === `task-table__${name}`);
+    const textOf = node => node.children.map(child => typeof child === 'string' ? child : textOf(child)).join('');
+    const open = async id => act(async () => row(id).findByType('button').props.onClick({ currentTarget: { focus() {} } }));
     assert.ok(calls.some(([path]) => path === '/api/v1/tasks/unrelated/events?after=0'));
     assert.equal(links().length, 0);
     const receiptLabel = { 'aria-label': '本次下发结果' };
@@ -274,47 +283,65 @@ try {
     const identity = () => renderer.root.findAllByProps({ 'aria-label': '任务节点' });
     const nodeValues = () => identity()[0].findAllByType('dd').map(dd => dd.children.join(''));
     assert.deepEqual(nodeValues(), [otherNode.alias, '[2001:db8::4]:2222']);
-    await click(missing.id);
+    assert.equal(textOf(cell(unrelated.id, 'target')), otherNode.alias + '[2001:db8::4]:2222');
+    assert.equal(textOf(cell(queued.id, 'target')), exactNode.alias + 'exact.example:22');
+    assert.equal(textOf(cell(queued.id, 'kind')), '接入节点');
+    assert.match(textOf(cell(queued.id, 'status')), /排队中/);
+    assert.match(textOf(cell(interrupted.id, 'status')), /结果未知/);
+    assert.match(textOf(cell(partial.id, 'status')), /部分完成/);
+    assert.equal(textOf(cell(missing.id, 'target')), '当前清单无匹配节点');
+    assert.equal(textOf(cell(noNode.id, 'target')), '未关联节点');
+    nodesFail = true;
+    await click('刷新');
+    assert.equal(textOf(cell(queued.id, 'target')), '节点清单读取失败');
+    assert.equal(textOf(cell(noNode.id, 'target')), '未关联节点');
+    await open(queued.id);
+    assert.ok(calls.some(([path]) => path === '/api/v1/tasks/queued-onboarding/events?after=0'));
+    assert.equal(identity().length, 0);
+    nodesFail = false;
+    await click('刷新');
+    assert.deepEqual(nodeValues(), [exactNode.alias, 'exact.example:22']);
+    await open(missing.id);
     assert.equal(identity().length, 0);
     const missingDrawer = renderer.root.findByProps({ role: 'dialog' });
-    assert.ok(missingDrawer.findAllByType('p').some(p => p.children.includes('当前节点清单中没有此任务的节点。')));
+    assert.ok(missingDrawer.findAllByType('p').some(p => p.children.includes('当前清单无匹配节点')));
     assert.ok(missingDrawer.findAllByType('dd').some(dd => dd.children.includes(missing.node_id)));
     assert.equal(missingDrawer.findAllByType('a').find(a => a.children.includes('返回原节点')).props.href, '/nodes?detail=deleted-node');
-    await click(noNode.id);
+    await open(noNode.id);
     assert.equal(identity().length, 0);
     assert.ok(calls.some(([path]) => path === '/api/v1/tasks/no-node/events?after=0'));
     assert.equal(links().length, 0);
-    await click(binding.id);
+    await open(binding.id);
     assert.deepEqual(fields(), {
       '下发目标修订': 'failed-target', '节点回执请求 ID': 'sample-binding', '回执失败阶段': '节点绑定',
       '当次实际运行修订': '回执未确认', '节点额度执行判断': '未取得匹配的节点级执行记录',
     });
-    await click(allowed.id);
+    await open(allowed.id);
     assert.deepEqual(fields(), {
       '下发目标修订': target, '节点回执请求 ID': requestId, '当次实际运行修订': target,
       '节点额度执行判断': '允许（来自本次回执的节点级执行记录）',
     });
     assert.equal(renderer.root.findByProps({ className: 'task-payload' }).children.join(''), JSON.stringify(allowed.payload, null, 2));
-    await click(recovered.id);
+    await open(recovered.id);
     assert.equal(fields()['下发目标修订'], target);
     assert.equal(fields()['当次实际运行修订'], 'previous');
     assert.equal(fields()['节点额度执行判断'], '限制（来自本次回执的节点级执行记录）');
-    await click(partialReceipt.id);
+    await open(partialReceipt.id);
     assert.deepEqual(fields(), {
       '下发目标修订': target, '节点回执请求 ID': '未取得', '回执失败阶段': '应用中',
       '当次实际运行修订': 'previous', '节点额度执行判断': '限制（来自本次回执的节点级执行记录）',
     });
     for (const record of unproven) {
-      await click(record.id);
+      await open(record.id);
       assert.equal(fields()['当次实际运行修订'], target, record.id);
       assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录', record.id);
     }
     for (const record of wrongApply) {
-      await click(record.id);
+      await open(record.id);
       assert.equal(fields()['当次实际运行修订'], '回执未确认', record.id);
       assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录', record.id);
     }
-    await click(push.id);
+    await open(push.id);
     assert.equal(fields()['节点回执请求 ID'], '未取得');
     assert.equal(fields()['当次实际运行修订'], '回执未确认');
     assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录');
