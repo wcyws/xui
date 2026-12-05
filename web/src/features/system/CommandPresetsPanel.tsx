@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useApiClient, type ApiClient, type ApiError, type Result } from '../../api';
 import type { CommandPreset, CommandPresetInput } from '../../api/types';
+import { NodeFormModal } from '../nodes/NodeFormModal';
 import { ErrorBlock, Spinner } from '../../components';
 
 type Scope = {
@@ -123,7 +124,7 @@ export function CommandPresetsPanel({ onLoad, onDeleteReview, deleteReviewRef }:
     <button type="button" disabled={locked} onClick={() => setLibrary(state => ({ ...state, draft: { name: '', command: '' } }))}>新建快捷命令</button>
     {loading ? <Spinner label="正在读取快捷命令…" /> : null}
     {library.readError ? <ErrorBlock title="无法读取快捷命令" error={library.readError} /> : null}
-    {library.writeError ? <>
+    {library.writeError && !draft ? <>
       <ErrorBlock title="未确认快捷命令变更" error={library.writeError} />
       <p>可以重新读取已存记录，核对当前状态后再决定下一步。</p>
     </> : null}
@@ -152,14 +153,18 @@ export function CommandPresetsPanel({ onLoad, onDeleteReview, deleteReviewRef }:
       setLibrary(state => ({ ...state, deleting: review }));
     }}>删除快捷命令</button>
 
-    {draft ? <div>
-      <label htmlFor="command-preset-name">快捷命令名称</label>
-      <textarea id="command-preset-name" rows={1} disabled={locked} value={draft.name} onChange={event => changeDraft({ name: event.target.value })} />
-      <label htmlFor="command-preset-text">快捷命令文本</label>
-      <textarea id="command-preset-text" rows={5} disabled={locked} value={draft.command} onChange={event => changeDraft({ command: event.target.value })} />
-      <button type="button" disabled={locked} onClick={save}>{draft.id === undefined ? '保存快捷命令' : '更新快捷命令'}</button>
-      <button type="button" disabled={locked} onClick={() => setLibrary(state => ({ ...state, draft: null }))}>取消编辑</button>
-    </div> : null}
+    {draft ? <NodeFormModal open title={draft.id === undefined ? '新建快捷命令' : '编辑快捷命令'} headingId="command-preset-title"
+      submitting={pending} onCancel={() => setLibrary(state => ({ ...state, draft: null, writeError: null }))}
+      save={<button type="button" className="button-primary" disabled={locked} onClick={save}>{draft.id === undefined ? '保存快捷命令' : '更新快捷命令'}</button>}>
+      {library.writeError && <><ErrorBlock title="未确认快捷命令变更" error={library.writeError} />
+        <p>可以取消编辑并重新读取已存记录，核对当前状态后再决定下一步。</p></>}
+      <div className="template-form">
+        <label htmlFor="command-preset-name">快捷命令名称</label>
+        <textarea id="command-preset-name" placeholder="例如：查看系统时间" rows={1} disabled={locked} value={draft.name} onChange={event => changeDraft({ name: event.target.value })} />
+        <label htmlFor="command-preset-text">快捷命令文本</label>
+        <textarea id="command-preset-text" placeholder="date -u" rows={5} disabled={locked} value={draft.command} onChange={event => changeDraft({ command: event.target.value })} />
+      </div>
+    </NodeFormModal> : null}
 
     {deleting ? <div role="dialog" aria-label="确认删除快捷命令">
       <p style={{ whiteSpace: 'pre-wrap' }}>{deleting.preset.name} · {deleting.preset.id}</p>
