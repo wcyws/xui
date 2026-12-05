@@ -4,6 +4,8 @@
 
 节点清单以名称和地址显示目标。首次 SSH 失败可从「需关注」修正或移除，真实额度等引用会在确认框说明原因；已获管理资格的节点暂离线仍可打开原工作区。已通过 SSH 但发现组件时，首屏显示本次实际判据和回访原中心的路径。桌面与 390px、旧库升级和双中心实机证据见 [首段合同及 PM 独验](workers/node-admission-recovery.md#pm-独立验收与接续) · [产品 PR](https://github.com/wcyws/xui/pull/2379)。管理员从「管理 SSH 凭据」选择对象，单独新建或编辑；删除被阻挡时可见实际节点和换用凭据的入口。系统维护沿原接入资格显示单机操作，无选机仍可保存中心命令。后段源 cf08e5e0、cb18c597，实际集成 351b0fa7，含 #2388 的 e0640e2b。操作路径、两宽独验、版本来源与任务清单的剩余显示边界见[后段验收](workers/ssh-credential-management.md#管理员复走与-pm-独立验收) · [产品 PR #2386](https://github.com/wcyws/xui/pull/2386)。
 
+任务清单的具名目标、业务状态与手机首屏回访从 #2386 的 5b49e420 接续，见[单页合同](workers/task-list-target.md)及 [#2392](https://github.com/wcyws/xui/issues/2392)。
+
 ## 公共工作区和节点接入 #2342
 
 首页和一级「节点」使用中文多机清单。管理员以密码或匹配私钥首次接入，从原任务的名称、地址回到同一节点。PM16 已独验桌面、390px 手机、原节点密钥收紧与还场。公共余页仍由 #2342 接续。[工作合同与来源](workers/admin-node-onboarding.md) · [管理任务](https://github.com/wcyws/xui/issues/2342)
