@@ -2,7 +2,7 @@
 
 ## 当前任务 · 绿联单文件升级及同版用户流程 #2389
 
-绿联独立项目已从公开 alpha.3 建库，保留整个 `./data` 和原密钥升级至内部候选 `99453ba8`。该候选有 1440 和 390 两宽七项、11 个一级页的现场记录，其中总览的汇总不可用提示和普通命令的目标显示已交 PM16 修正。最终成品待主管指定修正后的固定源。两份公开成员、同版复核、绿联公源冷装及升级、独立 Docker 默认安装和现场归还由本任务接续。[发行跟踪](https://github.com/wcyws/xui/issues/2389) · [界面修正](https://github.com/wcyws/xui/issues/2394) · [管理员首装或升级](CONTROLLER_DEPLOYMENT.md#020-alpha4-首装或从-alpha3-升级)
+绿联独立项目已从公开 alpha.3 建库，保留整个 `./data` 和原密钥升级至内部候选 `99453ba8`。该候选有 1440 和 390 两宽七项、11 个一级页的现场记录，其中总览的汇总不可用提示和普通命令的目标显示已交 PM16 修正。修正后的固定产品源 `8039f404` 已编成候选，在同一绿联项目沿用整目录和密钥后，两宽均可识别汇总不可用并在命令确认时核准目标。两份公开成员、同版复核、绿联公源冷装及升级、独立 Docker 默认安装和现场归还由本任务接续。[本版同库实测与两成员摘要](https://github.com/wcyws/xui/issues/2389#issuecomment-7430330724) · [发行跟踪](https://github.com/wcyws/xui/issues/2389) · [界面修正](https://github.com/wcyws/xui/issues/2394) · [管理员首装或升级](CONTROLLER_DEPLOYMENT.md#020-alpha4-首装或从-alpha3-升级)
 
 [W00-2391 的安装输入](workers/alpha4-compose-2391.md)已验收归档。最终成品编译、现场验证和公开字节由 PM00 独立核对。
 
