@@ -52,6 +52,12 @@ try {
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
     if (path === '/api/v1/nodes') return response(nodes);
+    if (path === '/api/v1/credentials' || path === '/api/v1/dashboard/nodes') return response([]);
+    if (options.method === 'GET' && nodes.some(node => path === '/api/v1/nodes/' + node.id + '/onboarding/password-policy')) {
+      return response({ workspace: true, original: null, latest: null, can_continue: false });
+    }
+    const listedNode = nodes.find(node => path === '/api/v1/nodes/' + node.id);
+    if (options.method === 'GET' && listedNode) return response({ node: listedNode, observation: null, read_at: timestamp });
     if (path === '/api/v1/clients/client') return response(identity);
     if (path === '/api/v1/clients/client/traffic/sync') return response(history);
     if (options.method === 'GET' && path === '/api/v1/clients/client/traffic-policy' && automaticRead) {
@@ -109,8 +115,14 @@ try {
   };
   const change = async (label, value) => act(async () => field(label).props.onChange({ target: { value } }));
   const submit = async (label) => act(async () => field(label).props.onSubmit({ preventDefault() {} }));
+  const openNodeQuota = async id => {
+    const target = renderer.root.findAllByType('tr').find(entry => entry.findAllByType('a').some(link => link.props.id === 'fleet-' + id));
+    const open = target.findAllByType('button').find(action => action.children.join('') === '设置节点额度');
+    assert.equal(open.props.disabled, false);
+    await act(async () => open.props.onClick());
+  };
   await mount('/nodes');
-  await act(async () => button('设置节点额度 · one').props.onClick());
+  await openNodeQuota('one');
   assert.equal(field('节点计量方式').props.value, '');
   await change('节点额度 A（字节）', '9223372036854775807');
   assert.equal(button('保存并同步策略').props.disabled, true);
@@ -134,7 +146,7 @@ try {
   assert.deepEqual(links(row('one')), ['/nodes']);
   delay = true;
   await act(async () => { void field('保存节点额度 A').props.onSubmit({ preventDefault() {} }); });
-  await act(async () => button('设置节点额度 · two').props.onClick());
+  await openNodeQuota('two');
   await act(async () => finish());
   assert.doesNotMatch(text(), /中心已保存/);
   assert.equal(field('节点额度 A（字节）').props.value, '');

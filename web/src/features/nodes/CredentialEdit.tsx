@@ -1,14 +1,33 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Separate resource form adapted from 1Panel SSH certification/operate
+// at 283ce138. Copyright 1Panel contributors, see ../../LICENSE.1panel.
 import { useEffect, useRef, useState } from 'react';
 import { useApiClient } from '../../api';
 import type { ApiError, CredentialUpdatePatch, CredentialView } from '../../api';
 import { ErrorBlock } from '../../components';
+import { NodeFormModal } from './NodeFormModal';
 
-export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged, onPendingChange }: {
+export const credentialTypeLabel = { password: '密码', private_key: '私钥' } as const;
+
+export function credentialDisambiguator(credential: CredentialView, items: CredentialView[]) {
+  const peers = items.filter(item => item.name === credential.name);
+  if (peers.length < 2) return '';
+  const suffix = credential.id.slice(-8);
+  return peers.filter(item => item.id.endsWith(suffix)).length > 1 ? credential.id : suffix;
+}
+
+export function credentialLabel(credential: CredentialView, items: CredentialView[]) {
+  return [credential.name, credentialTypeLabel[credential.type], credentialDisambiguator(credential, items)].filter(Boolean).join(' · ');
+}
+
+export function CredentialEdit({ credential, identity, onSaved, onCancel, onAuthChanged, onPendingChange }: {
+  identity?: string;
   credential: CredentialView; onSaved: (value: CredentialView) => void;
   onCancel: () => void; onAuthChanged: (id: string) => void; onPendingChange: (id: string, pending: boolean) => void;
 }) {
   const client = useApiClient();
   const request = useRef(0);
+  const inFlight = useRef(false);
   const [name, setName] = useState(credential.name);
   const [type, setType] = useState(credential.type);
   const [username, setUsername] = useState('');
@@ -28,10 +47,12 @@ export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged, o
   const changed = Object.keys(patch).length > 0;
   const unknown = error && error.cause !== 'backend_error';
   async function save() {
-    if (!changed || pending) return;
+    if (!changed || inFlight.current) return;
+    inFlight.current = true;
     const token = ++request.current;
     setPending(true); setError(null); onPendingChange(credential.id, true);
     const result = await client.updateCredential(credential.id, patch);
+    inFlight.current = false;
     if (authChanged && (result.ok || result.error.cause !== 'backend_error')) onAuthChanged(credential.id);
     onPendingChange(credential.id, false);
     if (token !== request.current) return;
@@ -47,20 +68,24 @@ export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged, o
     setUsername(''); setSecret('');
     onSaved(result.value);
   }
-  return <section aria-label="编辑已有凭据">
-    <h3>编辑凭据：{credential.name}</h3>
-    <p>{credential.type} · {credential.id}</p>
-    <p>用户名和秘密仅用于新替换；留空保持原值。保存后通过原入口显式测试 SSH。</p>
-    {error ? <><ErrorBlock error={error} title={unknown ? '保存结果未知' : '凭据保存失败'} /><p>错误码： {error.code ?? '—'}</p><p>请求 ID： {error.requestId ?? '—'}</p></> : null}
-    {unknown ? <p>可能已保存。本次输入保留，请明确重读或自行决定再次保存。</p> : null}
-    <fieldset disabled={pending}>
-      <label>名称 <input aria-label="编辑凭据名称" value={name} onChange={e => setName(e.target.value)} /></label>
-      <label>类型 <select aria-label="编辑凭据类型" value={type} onChange={e => setType(e.target.value as CredentialView['type'])}><option value="password">密码</option><option value="private_key">私钥</option></select></label>
-      <label>新用户名 <input aria-label="替换 SSH 用户名" autoComplete="off" value={username} onChange={e => setUsername(e.target.value)} /></label>
-      <label>{type === 'password' ? '新密码（原文本）' : '新私钥'} <textarea aria-label="替换 SSH secret" autoComplete="off" value={secret} onChange={e => setSecret(e.target.value)} /></label>
-      <button disabled={pending || !changed} onClick={save}>保存凭据修改</button>
-    </fieldset>
-    {pending ? <p role="status">正在保存凭据…</p> : null}
-    <button onClick={() => { request.current++; setUsername(''); setSecret(''); onCancel(); }}>取消凭据编辑</button>
-  </section>;
+  function cancel() {
+    request.current++; setUsername(''); setSecret(''); onCancel();
+  }
+  return <NodeFormModal open headingId="credential-edit-title" title={`编辑凭据 · ${identity ?? credential.name}`}
+    submitting={pending} cancelLabel="取消凭据编辑" onCancel={cancel}
+    save={<button type="button" className="button-primary" disabled={pending || !changed} onClick={save}>保存凭据修改</button>}>
+    <section className="node-onboarding" aria-label="编辑已有凭据">
+      <p className="muted">用户名和认证内容留空时保留原值。更换认证后可从节点连接页复核 SSH。</p>
+      {error ? <div><ErrorBlock error={error} title={unknown ? '保存结果未知' : '凭据保存失败'} /><p>错误码：{error.code ?? '—'} · 请求 ID：{error.requestId ?? '—'}</p></div> : null}
+      {unknown ? <p>可能已保存。本次输入保留，请先重读凭据清单。</p> : null}
+      <fieldset className="credential-fields" disabled={pending}>
+        <label>名称 <input aria-label="编辑凭据名称" value={name} onChange={e => setName(e.target.value)} /></label>
+        <label>类型 <select aria-label="编辑凭据类型" value={type} onChange={e => setType(e.target.value as CredentialView['type'])}><option value="password">密码</option><option value="private_key">私钥</option></select></label>
+        <label>新用户名 <input aria-label="替换 SSH 用户名" placeholder="例如 root" autoComplete="off" value={username} onChange={e => setUsername(e.target.value)} /></label>
+        <label>{type === 'password' ? '新密码' : '新私钥'} <textarea aria-label="替换 SSH secret" className={type === 'password' ? 'credential-password' : undefined} autoComplete="off" spellCheck={false}
+          placeholder={type === 'password' ? '输入新 SSH 密码' : '-----BEGIN OPENSSH PRIVATE KEY-----'} value={secret} onChange={e => setSecret(e.target.value)} /></label>
+      </fieldset>
+      {pending ? <div><p role="status">正在保存凭据。返回清单后，本次保存仍待结果。</p><button type="button" onClick={cancel}>返回凭据清单</button></div> : null}
+    </section>
+  </NodeFormModal>;
 }

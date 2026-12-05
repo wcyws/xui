@@ -941,6 +941,7 @@ pre { max-width: 100%; overflow: auto; }
   .breadcrumb { margin-bottom: 16px; }
   .page-header, .panel__head { flex-wrap: wrap; align-items: center; }
   .page table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+  .task-table :is(th, td) { white-space: nowrap; overflow-wrap: normal; }
   .page .node-directory { border: 0; background: transparent; overflow: visible; }
   .node-directory thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .node-directory tbody { display: flex; flex-direction: column; gap: 12px; }
@@ -995,13 +996,53 @@ pre { max-width: 100%; overflow: auto; }
 .node-form-modal__header h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
 .node-form-modal__body { overflow-y: auto; flex: 1; min-height: 0; }
 .node-form-modal__actions { flex-shrink: 0; }
+.node-form-modal__actions .button-danger { background: var(--bad); border-color: var(--bad); color: white; }
+.node-form-modal__actions .button-danger:hover:enabled { background: #84231f; }
+.node-form-modal__actions .button-danger:disabled { opacity: .55; }
 .table-operations { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
 .table-operations button, .table-operations summary, .table-operations a { width: auto; padding: .25rem 0; border: 0; color: var(--accent); background: transparent; cursor: pointer; font: inherit; text-align: start; }
 .table-operations button:disabled { opacity: .5; cursor: default; }
 .table-operations details { position: relative; }
+.node-onboarding .table-operations details { display: block; padding: 0; border: 0; background: transparent; }
 .table-operations__menu { display: grid; gap: .25rem; min-width: max-content; padding: .5rem .8rem; border: 1px solid var(--border); background: white; border-radius: 5px; }
 .table-operations__menu .danger { color: var(--bad); }
+.node-form-modal .credential-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.credential-fields label:last-child { grid-column: 1 / -1; }
+.credential-fields textarea { min-height: 5rem; resize: vertical; }
+.credential-password { -webkit-text-security: disc; }
+.credential-empty { margin: 0; padding: 16px; color: var(--muted); background: #f5f8f9; border-radius: var(--radius); }
+.credential-list { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.credential-list :is(th, td) { text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); padding: 10px 8px; overflow-wrap: anywhere; }
+.credential-list th:first-child { width: 32%; }
+.credential-list th:nth-child(2) { width: 12%; }
+.credential-list th:last-child { width: 30%; }
+.credential-list tr[data-current] { background: #eaf5f2; box-shadow: inset 3px 0 var(--accent); }
+.credential-name { text-align: start; overflow-wrap: anywhere; }
+.credential-list .credential-name { padding: .2rem 0; border: 0; background: transparent; }
+.credential-list .credential-name[aria-pressed="true"] { font-weight: 650; }
+.credential-name small, .credential-list time { color: var(--muted); }
+.credential-references { display: grid; gap: 8px; padding-inline-start: 1.25rem; }
+.credential-references li { overflow-wrap: anywhere; }
+.credential-references li > :is(span, a) { margin-inline-start: .5rem; }
 @media (max-width: 600px) { .node-form-modal { width: 100%; max-width: 100%; } }
+@media (max-width: 600px) {
+  .node-form-modal .credential-fields { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .page .credential-list { display: table; overflow: visible; }
+  .credential-list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .credential-list tbody { display: grid; gap: 10px; }
+  .credential-list tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .credential-list td { padding: 4px 0; border: 0; }
+  .credential-list td:nth-child(n+3) { grid-column: 1 / -1; }
+  .credential-list .table-operations :is(button, summary) { min-height: 36px; padding-block: 8px; }
+}
 
 .admission-receipt h2, .admission-receipt p { margin: 0; }
 .admission-receipt p { line-height: 1.6; overflow-wrap: anywhere; }

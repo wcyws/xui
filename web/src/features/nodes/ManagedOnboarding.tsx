@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useApiClient, type ApiError, type CredentialView, type NodeSummary, type PasswordPolicyState, type RecoveryTarget, type TaskRecord } from '../../api';
 import { ErrorBlock } from '../../components';
 import { stateLabel } from '../../components/taskLabels';
+import { credentialLabel } from './CredentialEdit';
 
 export function ManagedOnboarding({ retry, credentials, onRegister, onCancel, onAccepted }: {
   retry?: {node:NodeSummary; after?:string} | null;
@@ -53,8 +54,8 @@ export function ManagedOnboarding({ retry, credentials, onRegister, onCancel, on
         <option value="password">密码</option><option value="private_key">公钥认证 · 输入匹配私钥</option><option value="saved">公钥认证 · 使用已存凭据</option>
       </select></label>
       {method === 'saved' ? <label>已存 root 私钥<select required value={credential} disabled={busy} onChange={e => setCredential(e.target.value)}>
-        <option value="">请选择私钥凭据</option>{credentials.map(c => <option key={c.id} value={c.id}>{c.name} · {c.id}</option>)}
-      </select></label> : method === 'password'
+        <option value="">请选择私钥凭据</option>{credentials.map(c => <option key={c.id} value={c.id}>{credentialLabel(c, credentials)}</option>)}
+      </select>{credentials.length === 0 && <span className="muted">请在节点清单的「管理 SSH 凭据」新建私钥，或选择直接输入匹配私钥。</span>}</label> : method === 'password'
         ? <label>当前 root 密码<input type="password" autoComplete="new-password" value={secret} placeholder="输入目标节点的认证资料" required disabled={busy} onChange={e => setSecret(e.target.value)} /></label>
         : <label>与目标公钥匹配的 SSH 私钥<textarea autoComplete="off" spellCheck={false} value={secret} placeholder="输入目标节点的认证资料" required disabled={busy} onChange={e => setSecret(e.target.value)} /></label>}
       <p>在空 Debian 12/13 上安装管理组件。验证独立密钥连接和恢复通道后关闭 SSH 密码登录。</p>

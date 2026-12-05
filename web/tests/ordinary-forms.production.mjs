@@ -159,7 +159,7 @@ async function run(width) {
     assert.deepEqual(safe, [provider]);
     assert.equal(provider.has_token, true);
 
-    const openCommands = async () => { await click('快捷命令与执行'); await value('选择节点', ''); };
+    const openCommands = async () => { await click('自存命令'); await value('选择节点', ''); };
     await page.goto(url + '/system');
     await openCommands();
     await click('新建快捷命令');

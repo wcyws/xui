@@ -1,6 +1,7 @@
 /** Controller recovery plus management of an explicitly selected persisted Node. */
 
 import { useEffect, useRef, useState } from 'react';
+import { useAsync } from '../hooks/useAsync';
 import { useAvailableKernels, useKernelDefault, useSystemNodes } from '../hooks/useApiData';
 import { useApiClient } from '../api';
 import type { ApiClient } from '../api/ApiClient';
@@ -8,6 +9,7 @@ import type { ApiError, TaskRecord } from '../api';
 import type { AsyncState } from '../hooks/useAsync';
 import type { KernelPackage, KernelDefaultEntry, KernelDefaultState, NodeSummary } from '../api/types';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
+import { nodeWorkspaceUrl } from '../features/nodes/nodeWorkspace';
 import { KernelDefaultPanel, type KernelDefaultControl } from '../features/system/KernelDefaultPanel';
 import { SystemUpgradePanel, type SystemUpgradeControl } from '../features/system/SystemUpgradePanel';
 import type { SystemUpgradeMode } from '../api/types';
@@ -54,6 +56,7 @@ export interface SystemPageViewProps {
   kernels: AsyncState<KernelPackage[] | null>;
   fixedNode?: boolean;
   selectedNodeId: string;
+  nodeAccess: { kind: 'pending' | 'unmanaged' } | { kind: 'error'; error: ApiError } | null;
   operation?: SystemOperation | null;
   onOperationChange: (operation: SystemOperation | null) => void;
   onNodeChange: (nodeId: string) => void;
@@ -78,7 +81,7 @@ export function SystemPageView({
   coreServiceLogs,
   nodes,
   kernels,
-  selectedNodeId, fixedNode,
+  selectedNodeId, fixedNode, nodeAccess,
   operation = null, onOperationChange,
   onNodeChange,
   onRefresh,
@@ -95,7 +98,8 @@ export function SystemPageView({
   providerCleanup,
   nodeDD,
 }: SystemPageViewProps) {
-  const selectedNode = !nodes.loading && !nodes.error ? nodes.data?.find((node) => node.id === selectedNodeId) : undefined;
+  const listedNode = !nodes.loading && !nodes.error ? nodes.data?.find((node) => node.id === selectedNodeId) : undefined;
+  const selectedNode = nodeAccess ? undefined : listedNode;
   const globalOperation = operation === 'controller-recovery' || operation === 'route-tuning';
   const nodeListStatus = <>
     {nodes.loading ? <Spinner label="正在读取节点…" /> : null}
@@ -108,9 +112,9 @@ export function SystemPageView({
     <div className="page system-workspace">
       <PageHeader
         title={fixedNode ? '节点运维' : '系统维护'}
-        subtitle={fixedNode && selectedNode ? `节点 ID：${selectedNode.id}` : undefined}
+        subtitle={fixedNode && selectedNode ? `${selectedNode.alias} · ${selectedNode.host}:${selectedNode.sshPort}` : undefined}
         actions={
-          selectedNode && !globalOperation ? (
+          listedNode && !globalOperation ? (
             <button className="link-button" type="button" onClick={onRefresh}>
               刷新
             </button>
@@ -139,18 +143,25 @@ export function SystemPageView({
             <option value="">请选择节点</option>
             {nodes.data.map((node) => (
               <option key={node.id} value={node.id}>
-                {node.alias} · {node.host}:{node.sshPort} · {node.id}
+                {node.alias} · {node.host}:{node.sshPort}
               </option>
             ))}
           </select>
         </section>
       ) : null}
 
+      {!globalOperation && listedNode && nodeAccess ? <section className="panel" aria-label="所选节点的运维资格">
+        <h2>{listedNode.alias} · {listedNode.host}:{listedNode.sshPort}</h2>
+        {nodeAccess.kind === 'pending' && <Spinner label="正在核对节点接入资格…" />}
+        {nodeAccess.kind === 'error' && <ErrorBlock error={nodeAccess.error} title="接入资格读取失败，请刷新重查" />}
+        {nodeAccess.kind === 'unmanaged' && <p>此节点待完成接入。<a href={nodeWorkspaceUrl(listedNode.id, 'connection', new URLSearchParams())}>打开节点连接与接入</a></p>}
+      </section> : null}
+
       {!operation && (selectedNode || !fixedNode) ? <section className="panel">
         <h2>运维事项</h2>
         <div className="system-operations">
           {nodeOperations.filter(([key]) => selectedNode || key === 'commands').map(([key, label]) => (
-            <button key={key} type="button" onClick={() => onOperationChange(key)}>{label}</button>
+            <button key={key} type="button" onClick={() => onOperationChange(key)}>{selectedNode ? label : '自存命令'}</button>
           ))}
         </div>
       </section> : null}
@@ -158,14 +169,15 @@ export function SystemPageView({
       {operation && !globalOperation ? <div className="system-operation">
         <button type="button" onClick={() => onOperationChange(null)}>返回运维事项</button>
 
+        {operation === 'commands' ? <>
+          {selectedNode && customCommand ? <CustomCommandPanel node={selectedNode} control={customCommand} /> : null}
+          {commandPresets}
+        </> : null}
+        {selectedNode ? <>
         {operation === 'logs' ? coreServiceLogs : null}
         {operation === 'node-recovery' ? nodeRecovery : null}
         {operation === 'dd' && nodeDD ? <NodeDDPanel node={selectedNode} control={nodeDD} /> : null}
         {operation === 'cleanup' && providerCleanup ? <ProviderCleanupPanel node={selectedNode} control={providerCleanup} /> : null}
-        {operation === 'commands' ? <>
-          {customCommand ? <CustomCommandPanel node={selectedNode} control={customCommand} /> : null}
-          {commandPresets}
-        </> : null}
         {operation === 'templates' && commandTemplates ? <CommandTemplatesPanel node={selectedNode} control={commandTemplates} /> : null}
         {operation === 'network' && networkTuning ? <NetworkTuningPanel node={selectedNode} control={networkTuning} /> : null}
         {operation === 'upgrade' && upgrade ? <SystemUpgradePanel node={selectedNode} control={upgrade} /> : null}
@@ -238,6 +250,7 @@ export function SystemPageView({
           {install?.error ? <section className="panel"><ErrorBlock error={install.error} title="未确认安装任务接受" /><p>结果可能未知；先查看任务记录，页面不会自动重发。</p></section> : null}
           {install?.task ? <section className="panel"><p>任务已接受：{install.task.node_id} · {install.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(install.task.id)}`}>查看原安装任务 {install.task.id}</a><p>接受不等于安装完成；以任务中的真实输出和 dpkg 安装观察为准。</p></section> : null}
         </> : null}
+        </> : null}
       </div> : null}
     </div>
   );
@@ -254,7 +267,19 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   const nodes = useSystemNodes(refreshKey);
   const [selection, setSelection] = useState({ source: client, id: '' });
   const selectedNodeId = nodeId ?? (selection.source === client ? selection.id : '');
-  const selectedNode = !nodes.loading && !nodes.error ? nodes.data?.find((n) => n.id === selectedNodeId) : undefined;
+  const listedNode = !nodes.loading && !nodes.error ? nodes.data?.find((n) => n.id === selectedNodeId) : undefined;
+  // The fixed-node route has already checked the same provider in NodeTool.
+  const access = useAsync(client, async source => {
+    const result = !nodeId && selectedNodeId ? await source.getPasswordPolicy(selectedNodeId) : null;
+    return { ok: true, value: { source, selection, refreshKey, result } };
+  }, [client, nodeId, selection, refreshKey]);
+  const policy = access.data?.source === client && access.data.selection === selection &&
+    access.data.refreshKey === refreshKey ? access.data.result : null;
+  const nodeAccess: SystemPageViewProps['nodeAccess'] = !listedNode || nodeId ? null :
+    access.error ? { kind: 'error', error: access.error } :
+    !policy ? { kind: 'pending' } : !policy.ok ? { kind: 'error', error: policy.error } :
+    policy.value.workspace ? null : { kind: 'unmanaged' };
+  const selectedNode = nodeAccess ? undefined : listedNode;
   const kernels = useAvailableKernels(operation === 'kernel-install' ? selectedNode?.id : undefined, refreshKey);
   const kernelDefault = useKernelDefault(operation === 'kernel-default' ? selectedNode?.id : undefined, refreshKey);
   const [aptState, setAptState] = useState<{ source: ApiClient; pending: boolean; error: ApiError | null; task: TaskRecord | null }>(() => ({ source: client, pending: false, error: null, task: null }));
@@ -289,14 +314,14 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   upgradeCurrent.current = { selectedUpgrade, selectedNode };
   const [templateCatalog, setTemplateCatalog] = useState<{ source: ApiClient; templates: CommandTemplate[] | null; loading: boolean; error: ApiError | null }>({ source: client, templates: null, loading: true, error: null });
   useEffect(() => {
-    if (operation !== 'templates') return;
+    if (operation !== 'templates' || !selectedNode) return;
     let active = true;
     setTemplateCatalog({ source: client, templates: null, loading: true, error: null });
     void client.listCommandTemplates().then(result => {
       if (active) setTemplateCatalog({ source: client, templates: result.ok ? result.value : null, loading: false, error: result.ok ? null : result.error });
     });
     return () => { active = false; };
-  }, [client, operation]);
+  }, [client, operation, selectedNode?.id]);
   type TemplateForm = { generation: number; id: string; params: Record<string, string> };
   const [templateForm, setTemplateForm] = useState<TemplateForm>({ generation: 0, id: '', params: {} });
   const form = templateForm.generation === current.current.generation ? templateForm : { generation: current.current.generation, id: '', params: {} };
@@ -731,6 +756,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   return (
     <SystemPageView
       fixedNode={!!nodeId}
+      nodeAccess={nodeAccess}
       operation={operation}
       onOperationChange={changeOperation}
       controllerRecovery={!nodeId && <ControllerRecoveryPanel pending={aptState.pending} beginRequest={() => beginRecoveryRequest('controller-recovery')} />}
