@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { readXHTTPInbounds } from './xhttpFields';
+import { availableTag, suggestedInboundPort } from './inboundSuggestions';
 import { appendInbound, type InboundCreation, type VLESSSecurity, type VLESSTransport } from './inboundCreateFields';
 
-function CreateForm({ onCancel, onSubmit }: { onCancel: () => void; onSubmit: (input: InboundCreation) => void }) {
+function CreateForm({ inbounds, onCancel, onSubmit }: { inbounds: ReturnType<typeof readXHTTPInbounds>; onCancel: () => void; onSubmit: (input: InboundCreation) => void }) {
   const [protocol, setProtocol] = useState<'vless' | 'hysteria2' | ''>('');
-  const [tag, setTag] = useState('');
-  const [port, setPort] = useState('');
+  const [tagEdit, setTag] = useState<string | null>(null);
+  const tag = tagEdit ?? availableTag(protocol && protocol + '-in', inbounds.map(row => row.tag));
+  const [port, setPort] = useState(() => suggestedInboundPort(inbounds.map(row => ({ port: row.port }))));
   const [transport, setTransport] = useState<VLESSTransport | ''>('');
   const [security, setSecurity] = useState<VLESSSecurity | ''>('');
   const [decryption, setDecryption] = useState('');
@@ -19,8 +21,9 @@ function CreateForm({ onCancel, onSubmit }: { onCancel: () => void; onSubmit: (i
       onChange={(event) => setProtocol(event.target.value as typeof protocol)}>
       <option value="">请选择协议</option><option value="vless">VLESS</option><option value="hysteria2">Hysteria2</option>
     </select></label>
-    <label>标签<input aria-label="新入站标签" value={tag} onChange={(event) => setTag(event.target.value)} /></label>
-    <label>端口<input aria-label="新入站端口" inputMode="numeric" value={port} onChange={(event) => setPort(event.target.value)} /></label>
+    <label>标签<input aria-label="新入站标签" placeholder="例如 vless-in" value={tag} onChange={(event) => setTag(event.target.value)} /></label>
+    <label>端口<input aria-label="新入站端口" inputMode="numeric" placeholder="例如 8443" value={port} onChange={(event) => setPort(event.target.value)} /></label>
+    <p className="muted">端口参考本地草稿，节点实际监听需另行核对。</p>
     {port !== '' && !portValid ? <p role="alert" className="draft-edit-error">端口必须是 1 至 65535 的整数。</p> : null}
     {protocol === 'vless' ? <>
       <label>传输方式<select aria-label="新入站传输方式" value={transport}
@@ -53,9 +56,9 @@ export function InboundCreateEditor({ inboundsText, disabled, onSubmit }: {
   inboundsText: string; disabled: boolean; onSubmit: (text: string) => void;
 }) {
   const [opened, setOpened] = useState<string | null>(null);
-  const error = useMemo(() => {
-    try { readXHTTPInbounds(inboundsText); return null; }
-    catch (cause) { return cause instanceof Error ? cause.message : String(cause); }
+  const { inbounds, error } = useMemo(() => {
+    try { return { inbounds: readXHTTPInbounds(inboundsText), error: null }; }
+    catch (cause) { return { inbounds: [], error: cause instanceof Error ? cause.message : String(cause) }; }
   }, [inboundsText]);
   useEffect(() => { setOpened(null); }, [inboundsText, disabled]);
   return <section className="inbound-xhttp" aria-label="创建入站">
@@ -63,7 +66,7 @@ export function InboundCreateEditor({ inboundsText, disabled, onSubmit }: {
     <p className="muted">先在本地添加入站，通过基础、传输、安全和高级表单补全设置，再保存草稿。监听地址与默认出站在基础设置中填写。保存后，到客户端页将已有身份绑定到此节点和新入站，再返回编译并手动下发。</p>
     {error ? <p role="alert" className="draft-edit-error">无法添加入站： {error} 已保留原始 JSON。</p> : null}
     <button type="button" disabled={disabled || !!error} onClick={() => setOpened(inboundsText)}>添加入站</button>
-    {opened !== null && opened === inboundsText && !disabled && !error ? <CreateForm onCancel={() => setOpened(null)}
+    {opened !== null && opened === inboundsText && !disabled && !error ? <CreateForm inbounds={inbounds} onCancel={() => setOpened(null)}
       onSubmit={(input) => { onSubmit(appendInbound(inboundsText, input)); setOpened(null); }} /> : null}
   </section>;
 }
