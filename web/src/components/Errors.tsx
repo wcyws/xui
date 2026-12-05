@@ -31,20 +31,24 @@ export interface ErrorBlockProps {
   error: ApiError;
   /** Optional heading shown above the detail, e.g. "Failed to load nodes". */
   title?: string;
+  /** Next step shown in front of expandable error diagnostics. */
+  guidance?: string;
 }
 
-export function ErrorBlock({ error, title }: ErrorBlockProps) {
-  return (
-    <div className="error-block" role="alert">
-      <div className="error-block__title">{title ?? '请求失败'}</div>
+export function ErrorBlock({ error, title, guidance }: ErrorBlockProps) {
+  const diagnostics = (
+    <>
       <div className="error-block__detail">
         <span className="error-block__phase">{PHASE_LABEL[error.phase]}</span>
         <span className="error-block__sep">/</span>
         <span className="error-block__cause">{CAUSE_LABEL[error.cause]}</span>
       </div>
-      {/[a-z]/i.test(error.message) && !/[\u3400-\u9fff]/.test(error.message) ? (
+      {(guidance || !/[a-z]/i.test(error.message) || /[\u3400-\u9fff]/.test(error.message)) ? (
+        <div className="error-block__message">{error.message}</div>
+      ) : (
         <details className="error-block__underlying"><summary>查看原始错误</summary><pre>{error.message}</pre></details>
-      ) : <div className="error-block__message">{error.message}</div>}
+      )}
+      {guidance && error.code && <div className="error-block__ref">错误码：{error.code}</div>}
       {error.requestId && <div className="error-block__ref">请求标识：{error.requestId}</div>}
       {error.refId ? <div className="error-block__ref">关联标识： {error.refId}</div> : null}
       {error.underlying ? (
@@ -53,6 +57,21 @@ export function ErrorBlock({ error, title }: ErrorBlockProps) {
           <pre>{error.underlying}</pre>
         </details>
       ) : null}
+    </>
+  );
+
+  return (
+    <div className="error-block" role="alert">
+      <div className="error-block__title">{title ?? '请求失败'}</div>
+      {guidance ? (
+        <>
+          <div className="error-block__message">{guidance}</div>
+          <details className="error-block__underlying">
+            <summary>查看诊断信息</summary>
+            {diagnostics}
+          </details>
+        </>
+      ) : diagnostics}
     </div>
   );
 }

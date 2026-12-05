@@ -71,6 +71,58 @@ try {
     console.log('CF XHTTP REST: PASS (exact source/POST/lossless value, original common errors/no-store/signal)');
   } else {
   {
+    const path = '/api/v1/dashboard/summary';
+    const generatedAt = '2026-12-05T02:00:00.123456789Z';
+    const observedAt = '2026-12-05T01:59:45Z';
+    const source = { kind: 'persisted_node_snapshots', observed_at: observedAt };
+    const calls = [];
+    const response = (status, body) => {
+      globalThis.fetch = async (...args) => {
+        calls.push(args);
+        return new Response(body, { status });
+      };
+    };
+    const success = { ok: true, request_id: 'summary-200', data: { state: 'ready', generated_at: generatedAt, source } };
+    for (const state of ['ready', 'not_ready']) {
+      response(200, JSON.stringify({ ...success, data: { ...success.data, state } }));
+      assert.deepEqual(await restApiClient.getDashboardSummary(), {
+        ok: true, value: { state, generatedAt, source: { kind: source.kind, observedAt } },
+      });
+    }
+
+    const failure = { ok: false, request_id: 'summary-503', error: { code: 'UNAVAILABLE', message: 'persisted dashboard summary is unavailable' } };
+    response(503, JSON.stringify(failure));
+    assert.deepEqual(await restApiClient.getDashboardSummary(), {
+      ok: false, error: { phase: 'fetch', cause: 'backend_error', code: failure.error.code,
+        message: failure.error.message, requestId: failure.request_id },
+    });
+
+    const invalid = { ok: false, error: { phase: 'fetch', cause: 'invalid_response', message: 'Dashboard unavailable' } };
+    for (const [status, body] of [
+      [503, '{'],
+      [503, JSON.stringify({ ...failure, request_id: '' })],
+      [503, JSON.stringify({ ...failure, error: { ...failure.error, message: '' } })],
+      [503, JSON.stringify({ ...failure, error: { ...failure.error, code: 'INTERNAL' } })],
+      [503, JSON.stringify(success)],
+      [200, JSON.stringify({ ...success, data: { ...success.data, source: { ...source, observed_at: 'invalid' } } })],
+      [200, JSON.stringify(failure)],
+      [502, JSON.stringify(failure)],
+    ]) {
+      response(status, body);
+      assert.deepEqual(await restApiClient.getDashboardSummary(), invalid);
+    }
+
+    globalThis.fetch = async (...args) => {
+      calls.push(args);
+      throw new TypeError('fetch rejected');
+    };
+    assert.deepEqual(await restApiClient.getDashboardSummary(), {
+      ok: false, error: { phase: 'network', cause: 'unreachable', message: 'Dashboard unavailable' },
+    });
+    assert.deepEqual(calls, Array.from({ length: 12 }, () => [path, { method: 'GET' }]));
+    console.log('Dashboard summary REST: PASS (200 ready/not_ready, 503 UNAVAILABLE, invalid and rejected fetch)');
+  }
+  {
     const calls = [], nodeId = 'dd/exact %2F', timestamp = '2026-10-24T00:00:00Z';
     const input = { os_version: '13', target_disk: '/dev/vda', bootstrap: { node_release: 'v0.1.5', core: { type: 'xray', version: '26.9.9', api_address: '127.0.0.1:10085' } }, confirm: true };
     const task = { id: 'dd-task', node_id: nodeId, kind: 'node.dd', status: 'queued', phase: 'capture', progress: 0, payload: { node_id: nodeId, root_task_id: 'dd-task', installation_id: 'dd-installation', options: input }, created_at: timestamp, updated_at: timestamp };

@@ -50,6 +50,7 @@ export function DashboardPage() {
   const onRefresh = useCallback(() => refresh(v => v + 1), []);
   useEffect(() => { const timer = setInterval(onRefresh, 30000); return () => clearInterval(timer); }, [onRefresh]);
   const summary = useDashboardSummary(refreshKey);
+  const summaryUnavailable = summary.error?.cause === 'backend_error' && summary.error.code === 'UNAVAILABLE';
 
   return (
     <div className="page">
@@ -65,7 +66,11 @@ export function DashboardPage() {
       </nav>
       {summary.loading ? <Spinner label="正在读取总览…" /> : null}
       {summary.error ? (
-        <ErrorBlock error={summary.error} title="暂时无法取得就绪状态" />
+        <ErrorBlock
+          error={summary.error}
+          title={summaryUnavailable ? '暂时无法取得管理就绪汇总' : '暂时无法取得就绪状态'}
+          guidance={summaryUnavailable ? '可在下方查看各节点的管理状态与观测时间。' : undefined}
+        />
       ) : null}
       {summary.data ? (
         <section className="panel" aria-label="就绪状态摘要">

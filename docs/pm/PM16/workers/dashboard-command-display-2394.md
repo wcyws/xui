@@ -31,4 +31,14 @@ PM16-2394 直属 SUPERVISOR [#1403](https://github.com/wcyws/xui/issues/1403)。
 
 ## 实现与证明
 
-由 W16-2395 在交回提交中记录实际路径、复用、运行步骤和证据边界。
+`restApiClient.getDashboardSummary()` 在 HTTP 503 时用现有 `parseBackendError` 检查信封，只接受 `UNAVAILABLE` 为后台汇总不可用。`DashboardPage` 用原 `ErrorBlock` 给出查看各节点管理状态与观测时间的指引，展开后保留本次错误原文、错误码与请求标识。两个合法 200、fetch 拒绝与非法响应沿用原分支。节点健康卡沿其独立的 GET 读取。
+
+`CustomCommandPanel` 采用上文 1Panel 源码的名称、地址和动作优先层次，直接使用 `SystemPage` 传入的已选节点和原确认。完整节点 ID 放在确认内的浏览器折叠区。提交仍按原已确认的 `node.id` 与命令全文执行。受理区使用「命令任务已受理」和「查看原命令任务」，路径携带原任务 ID，选另一台机器时仍指向原任务。两份既有浏览器脚本同步了命令确认的可见内容或回访链接，路径仍核对最初受理的 ID。
+
+正式构建 `CGO_ENABLED=0 bash web/build-production.sh`、`node web/tests/restApiClient.contract.test.mjs` 和 `node web/tests/SystemPage.component.test.mjs` 均通过。REST 回归逐次核对原同源 GET、200 `ready/not_ready`、有效 503、错误状态与信封组合、坏 JSON 及 fetch 拒绝。组件回归保留原确认失效和 pending 断言，并核对切换节点时的原回访链接。两个既有浏览器脚本通过语法检查。旧 `system-operations` 全链尝试在清单等待具有管理资格的「节点运维」入口时超时。按 PM 指令停止第二次准备，旧场失败留本地，历史验收沿其固定版本引用。
+
+在本树 `.local/2395/run-final`，Chromium 从 1440px 与 390px 主导航实际进入两页。两宽的汇总请求均由同一自建 Controller 返回真实 503/`UNAVAILABLE`。节点卡另收 200，显示自建库中预置的 `not_ready` 和观测时间。第三条登记缺失观察，前两条的状态和时间由实际 provider 读取。展开诊断与各自原始响应吻合。两宽各选不同测试节点，展开准确节点 ID、取消产生零 POST，随后最终确认各发一次原命令且获 202。切换到另一台后，从原回访链接读回最初 ID 与原目标，实际回环 SSH 退出码均为 0。关闭 Controller 后按受理 ID 读取 SQLite，原 Task 和 stdout 与页面观察相符。
+
+复跑先按本地环境设置 Go、`XUI_2395_PLAYWRIGHT` 为 Playwright `index.mjs` 绝对路径、`XUI_2395_CHROMIUM` 为浏览器绝对路径。在成品所在工作树的 `.local/2395` 放入交回的 `run-commands.sh`、`proof.py`、`browser.mjs` 和独立输入 JSON，以 `input.json` 的两个名称、宽度、命令和预期 stdout 为格式。执行 `bash .local/2395/run-commands.sh 新运行目录名 .local/2395/独立输入.json`。入口复用 `web/tests/system-operations.local.py` 的回环 Controller、OpenSSH 和 Agent 准备逻辑，依赖本地 Linux、Python 3、Node/npm、Go、OpenSSH 及非交互 sudo。脚本、哈希、原始结果与证据索引见 Worker 本树 `.local/2395/delivery.md`。
+
+首次按实时采集等待时，精简 chroot 缺少 systemd，实际保存了独立节点观察但没有健康快照，见 `run-01.log`。最终场以仅写自建库的输入验证原汇总和节点卡读侧，实际命令、接受、回访及日志走原链。实时管理健康采集、历史现场及发布由原证据与各自负责方承接。首次真实集成检查点 `6964`，本轮进程已退出并读回监听释放。接续点为 PM 在自己的合入候选及独立输入上验收两宽，再集成唯一产品 PR。
