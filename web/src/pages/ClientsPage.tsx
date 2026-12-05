@@ -1,5 +1,6 @@
 import { AllClientsExportDialog } from '../features/export/AllClientsExportDialog';
 import { SubscriptionExportDialog } from '../features/export/SubscriptionExportDialog';
+import { ClientCreateForm } from '../features/clients/ClientCreateForm';
 import { ClientIdentityEditor } from '../features/clients/ClientIdentityEditor';
 import { ClientDeletePanel } from '../features/clients/ClientDeletePanel';
 import { ClientBindingPatchPanel } from '../features/clients/ClientBindingPatchPanel';
@@ -19,9 +20,8 @@ import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
 
 const identityFields: [keyof CreateClientInput, string][] = [
   ['id', '客户端 ID'], ['name', '显示名称'], ['email', '显示邮箱'],
-  ['vless_uuid', 'VLESS UUID'], ['hy2_auth', 'HY2 认证'], ['xray_user_stat_identity', 'Xray 统计标识'],
+  ['xray_user_stat_identity', 'Xray 统计标识'],
 ];
-const emptyIdentity: CreateClientInput = { id: '', name: '', email: '', vless_uuid: '', hy2_auth: '', xray_user_stat_identity: '' };
 
 function OperationError({ error }: { error: ApiError | null }) {
   return error ? <>
@@ -42,7 +42,8 @@ export function ClientsPage() {
   }, [invalidateZIP]);
   useEffect(() => { setZIPClients([]); invalidateZIP(); }, [api, invalidateZIP]);
   const identityDrafts = useRef(new Map<string, Required<ClientPatch>>());
-  const [input, setInput] = useState(emptyIdentity);
+  const [creating, setCreating] = useState(false);
+  const identityDetails = useRef<HTMLDetailsElement>(null);
   const [lookupId, setLookupId] = useState('');
   const [identity, setIdentity] = useState<GlobalClient | null>(null);
   const [nodeId, setNodeId] = useState('');
@@ -72,6 +73,7 @@ export function ClientsPage() {
     setListLoading(false);
   }
   useEffect(() => {
+    setCreating(false);
     setList(null);
     setDeleted(null);
     void reloadList();
@@ -89,10 +91,11 @@ export function ClientsPage() {
     setCreated(false);
     setDeleted(null);
   }
-  async function loadIdentity(create: boolean, pickedId?: string) {
+  async function loadIdentity(input?: CreateClientInput, pickedId?: string) {
     invalidateZIP();
     const currentLifetime = lifetime.current;
     const token = ++request.current;
+    if (!input) setCreating(false);
     setListSelection(pickedId !== undefined);
     const clientId = pickedId ?? lookupId;
     if (pickedId !== undefined) setLookupId(pickedId);
@@ -101,14 +104,15 @@ export function ClientsPage() {
     setError(null);
     setCreated(false);
     setDeleted(null);
-    setPending(create ? '正在创建身份' : '正在读取身份');
-    const result = create ? await api.createClient(input) : await api.getClient(clientId);
-    if (create && result.ok && currentLifetime === lifetime.current) void reloadList();
+    setPending(input ? '正在创建身份' : '正在读取身份');
+    const result = input ? await api.createClient(input) : await api.getClient(clientId);
+    if (input && result.ok && currentLifetime === lifetime.current) void reloadList();
     if (token !== request.current) return;
     if (result.ok) {
       setIdentity(result.value);
       setLookupId(result.value.id);
-      setCreated(create);
+      setCreated(!!input);
+      if (input) setCreating(false);
     } else setError(result.error);
     setPending(null);
   }
@@ -128,6 +132,7 @@ export function ClientsPage() {
         <label>按名称、ID 或邮箱查找
           <input type="search" aria-label="按名称、ID 或邮箱查找" value={keyword} onChange={event => setKeyword(event.target.value)} />
         </label>
+        <button type="button" className="button-primary" disabled={!!pending} onClick={() => { setError(null); setCreating(true); }}>创建用户</button>
         <button type="button" disabled={listLoading} onClick={reloadList}>刷新客户端列表</button>
       </div>
       {listLoading ? <Spinner label="正在读取已保存的客户端…" /> : null}
@@ -139,12 +144,15 @@ export function ClientsPage() {
         <tbody>{visibleClients.map((client) => <tr key={client.id}>
           <td className="mono">{client.id}</td><td>{client.name}</td><td>{client.email}</td>
           <td><button type="button" aria-label={`选择客户端 ${client.id}`} aria-pressed={identity?.id === client.id} onClick={() => {
-            void loadIdentity(false, client.id);
+            void loadIdentity(undefined, client.id);
             bindingHeading.current?.focus();
           }}>选择</button></td>
         </tr>)}</tbody>
       </table> : null}
     </section>
+    {creating && <ClientCreateForm pending={!!pending} feedback={identityFeedback}
+      onCancel={() => { setCreating(false); setError(null); }} onCreate={loadIdentity} />}
+    {created && identity && <p role="status">用户 {identity.name}（{identity.id}）已保存到中心，尚未下发到任何节点。</p>}
     <section id="client-binding" className="panel client-workspace" aria-label="节点绑定工作区">
       <div className="client-workspace-heading">
         <h2 ref={bindingHeading} tabIndex={-1}>节点绑定与订阅</h2>
@@ -178,6 +186,7 @@ export function ClientsPage() {
         </div>
         {nodeId ? <BindingEditor key={JSON.stringify([identity.id, nodeId])} client={identity} nodeId={nodeId} node={selectedNode} onAddToZIP={addToZIP} onInvalidate={invalidateZIP} /> : null}
         <nav className="node-next" aria-label="当前客户端设置">
+          <a href="#client-identity" onClick={() => { if (identityDetails.current) identityDetails.current.open = true; }}>编辑用户身份</a>
           <a href="#client-policy" onClick={() => { if (quotaDetails.current) quotaDetails.current.open = true; }}>设置客户端额度 B</a>
           <Link to={nodeId ? `/deployments?node_id=${encodeURIComponent(nodeId)}` : '/deployments'}>前往部署应用</Link>
         </nav>
@@ -193,25 +202,15 @@ export function ClientsPage() {
         <Link to="/deployments">前往部署应用</Link>
       </li>)}</ul>}
     </section> : null}
-    <details className="editor-group client-workspace" aria-label="身份工作区">
+    <details id="client-identity" ref={identityDetails} className="editor-group client-workspace" aria-label="身份工作区">
       <summary>身份管理</summary>
-      <p className="muted">请分别填写六项信息。客户端 ID、显示邮箱、协议凭据和统计标识使用各自的值。</p>
-      <form aria-label="创建身份" onSubmit={(event) => { event.preventDefault(); return loadIdentity(true); }}>
-        <fieldset disabled={!!pending} className="client-fields">
-          {identityFields.map(([key, label]) => <label key={key}>{label}
-            <input aria-label={label} type={key === 'hy2_auth' ? 'password' : 'text'} value={input[key]} required
-              onChange={(event) => setInput({ ...input, [key]: event.target.value })} />
-          </label>)}
-        </fieldset>
-        <button type="submit" disabled={!!pending || identityFields.some(([key]) => input[key] === '')}>创建身份</button>
-      </form>
-      <form aria-label="读取身份" className="client-lookup" onSubmit={(event) => { event.preventDefault(); return loadIdentity(false); }}>
+      <form aria-label="读取身份" className="client-lookup" onSubmit={(event) => { event.preventDefault(); return loadIdentity(); }}>
         <label>完整客户端 ID
           <input aria-label="完整客户端 ID" value={lookupId} required onChange={(event) => changeTarget(event.target.value)} />
         </label>
         <button type="submit" disabled={!!pending || lookupId === ''}>读取身份</button>
       </form>
-      {!listSelection && identityFeedback}
+      {!creating && !listSelection && identityFeedback}
       {identity ? <>
         <h3>已保存的身份</h3>
         <p role="status">{created ? '身份已保存到中心，尚未下发到任何节点。' : '已读取中心身份，尚未核对节点应用情况。'}</p>
