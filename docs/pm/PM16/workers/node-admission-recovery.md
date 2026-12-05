@@ -39,6 +39,8 @@ PM 与 Worker 各自的独立真实首次认证失败均在十二类引用中留
 
 主管指令 sup6779-6814-shared-tests 授权本 Worker 调整 web/tests/NodesPage.component.test.mjs 的克隆场景和 web/tests/CredentialDelete.component.test.mjs 的对应操作。按 #2378 实际组件先打开克隆弹窗，给出符合实际接口形状的已保存源，保留待处理动作互斥、目标/来源切换及失效时的原断言意图。没有新增产品签名。PM 在与 548567b0 完全一致的 web 树执行 node web/tests/NodeDelete.component.test.mjs，基线先报 client.getPasswordPolicy is not a function；允许在该测试的直接 fixture 补真实安全形状的 getPasswordPolicy。原输出在 PM 运行目录 node-delete-baseline.log。若有其他失败先核其原行为与实际接口。
 
+主管指令 sup1403-dec05-6830-scope 明确三份共享测试由 PM16 单写。可根据当前节点名、所属行、具名弹窗和路由调整直接操作定位，并为每个对象提供符合实际管理资格的 fixture。在 ab74fb13 起始场景中观察到两次安全凭据 GET，另有节点清单、管理状态、指定节点详情、该机额度及同机 onboarding/password-policy 各一次。按真实消费者核对应发请求；保留 pending、迟返、目标隔离、仅移除选中节点、结果未知时只读重查与不自动重发的断言。实际产品行为错误由产品代码修正。
+
 ## 本任实证与同任务接续
 
 W16-2377 的 capi 原 thread 01a24158-df85-7361-aab6-6aaf593b5d10，直属 PM16-2374，无下级。原创建 request/result 在 /work/xui/.local/pm16-2374/，实证独占子目录 w16/。原 detached 从 56ae8352 依次集成 cb2a8d93、ebc8d7dc、5d2de4c3，仅合同变化。产品首段暂存为本合同所在 detached commit，未验收。用户操作为从清单更正失败、移除并按原身份回访，以及识别已授权离线及已有组件；PM 仍持现场和产品集成权。
