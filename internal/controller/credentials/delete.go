@@ -21,6 +21,24 @@ type DeleteReport struct {
 	ID string `json:"id"`
 }
 
+// CredentialReference identifies the node that held a reference when SQLite
+// rejected deletion. Removed registrations retain their original reference.
+type CredentialReference struct {
+	NodeID  string
+	Alias   string
+	Host    string
+	SSHPort int
+	Removed bool
+}
+
+type DeleteReferencesError struct {
+	Nodes []CredentialReference
+	Cause error
+}
+
+func (e *DeleteReferencesError) Error() string { return e.Cause.Error() }
+func (e *DeleteReferencesError) Unwrap() error { return e.Cause }
+
 // CredentialDeleterRepository is the narrow persistence seam consumed by the
 // credential delete service.
 type CredentialDeleterRepository interface {

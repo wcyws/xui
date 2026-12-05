@@ -179,16 +179,14 @@ export function NodesPage() {
             refreshKey={refreshKey} quotaRevisions={quotaRevisions} loading={loading} error={error}
             management={management} managementLoading={!managementResult && !managementError} managementError={managementError}
             deletingNodes={deletingNodes} busyNodes={busyNodes}
+            cloneAction={<NodeClone key={source.generation} refreshKey={refreshKey} nodesReady={nodesReady} deletingNodes={deletingNodes}
+              onNodePendingChange={(id, pending) => pendingNode(id, pending, 'clone')} credentialRefreshKey={credentialRefreshKey}
+              deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')}
+              nodes={nodes} onCreated={() => setRefreshKey(old => old + 1)} />}
             onRefresh={() => setRefreshKey(old => old + 1)}
             onQuota={id => { if (nodesReady && !deletingNodes.includes(id)) setSelected(id); }}
             onDelete={node => { if (nodesReady && !deletingNodes.includes(node.id) && !busyNodes.includes(node.id)) setNodeDeletion({ client, generation, node }); }}
             onDetails={openDetail} /></div>
-          <div hidden={!!workspaceId}>
-            <NodeClone key={source.generation} refreshKey={refreshKey} nodesReady={nodesReady} deletingNodes={deletingNodes}
-              onNodePendingChange={(id, pending) => pendingNode(id, pending, 'clone')} credentialRefreshKey={credentialRefreshKey}
-              deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')}
-              nodes={nodes} onCreated={() => setRefreshKey(old => old + 1)} />
-          </div>
           {deleted?.client === client && deleted.generation === generation ? <p role="status">节点登记已移除。同地址重新接入可沿用原信任，选择新凭据后可在凭据管理中移除无引用的旧凭据。</p> : null}
           {uncheckedList?.client === client && uncheckedList.generation === generation && uncheckedList.refreshKey === refreshKey ? <p role="status">节点删除结果需核清；请显式刷新节点列表后再操作。</p> : null}
           {currentDeletion && nodes.some(n => n.id === currentDeletion.node.id) ? <div className="panel" id="node-delete" tabIndex={-1}>
