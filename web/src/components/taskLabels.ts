@@ -33,3 +33,16 @@ export const taskFieldLabels = {
 export function stateLabel(value: string) {
   return Object.hasOwn(taskStates, value) ? taskStates[value] : value;
 }
+
+const taskRecordKinds: Record<string, string> = {
+  'node.onboard': '接入节点',
+  'node.onboard.download-recovery': '继续下载并安装管理组件',
+  'node.onboard.password-policy': '继续关闭 SSH 密码登录',
+  'node.command.template': '运行预设命令模板',
+  'client.traffic.reset': '重置用户流量周期',
+};
+
+export function taskRecordKindLabel(kind: string) {
+  if (Object.hasOwn(taskRecordKinds, kind)) return taskRecordKinds[kind];
+  return Object.hasOwn(taskStates, kind) ? stateLabel(kind) : '未知任务类型';
+}

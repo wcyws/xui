@@ -73,9 +73,10 @@ export async function runTasksPageTests() {
       for (let i = 1; i <= 1024; i++) observer.onLog({ task_id: 'task-B', sequence: String(i), stream: 'system', source: 'task.runner', message: `line ${i}`, created_at: stamp });
       observer.onPage('1024');
     });
-    check(replacementWatchers[0].stopped && tree.root.findAllByType('li').length === 1024, 'page must be bounded even across reconnects');
+    const displayedLogCount = () => tree.root.findAllByProps({ className: 'task-logs' })[0]?.findAllByType('li').length ?? 0;
+    check(replacementWatchers[0].stopped && displayedLogCount() === 1024, 'page must be bounded even across reconnects');
     await click('下一页日志');
-    check(replacementWatchers[1].after === '1024' && tree.root.findAllByType('li').length === 0, 'explicit next page must release previous logs and retain cursor');
+    check(replacementWatchers[1].after === '1024' && displayedLogCount() === 0, 'explicit next page must release previous logs and retain cursor');
     await act(async () => { replacementWatchers[1].observer.onEnd('1024'); });
     check(text().includes('任务已结束，订阅已关闭。'), 'terminal end must be shown without another subscription');
     const count = replacementWatchers.length; await flush(); check(replacementWatchers.length === count, 'no automatic reconnect after terminal end');
