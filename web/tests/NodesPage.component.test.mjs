@@ -263,7 +263,7 @@ try {
   await click('编辑此节点');
   assert.equal(button('测试 SSH 连接').props.disabled, true);
   await change('编辑节点名称', 'saved alias'); await click('保存节点修改');
-  assert.match(markup(), /管理目标：.*saved alias/);
+  assert.equal(renderer.root.findByProps({ className: 'workspace-target' }).findByType('h1').children.join(''), 'saved alias');
   assert.match(markup(), /task\/exact/);
   assert.equal(control('内核 API 地址').props.value, '127.0.0.1:19086');
   await click('测试 SSH 连接');
@@ -330,7 +330,7 @@ try {
   await change('编辑节点名称', 'new edit');
   await act(async () => finishSave(response({ ID: first.id, Alias: 'late save', Host: 'old', SSHPort: 22, CredentialID: credential.id, CreatedAt: timestamp, UpdatedAt: timestamp })));
   assert.equal(control('编辑节点名称').props.value, 'new edit');
-  assert.doesNotMatch(markup(), /管理目标：.*late save/);
+  assert.notEqual(renderer.root.findByProps({ className: 'workspace-target' }).findByType('h1').children.join(''), 'late save');
   await click('取消节点编辑');
   // Public page API replacement: pending/failed B cannot consume A targets,
   // credentials or management prerequisites, including a late A list response.
@@ -413,7 +413,7 @@ try {
   await act(async () => bCredentialReads.shift()({ ok: true, value: [bCredential] }));
   await change('编辑节点名称', 'saved to B'); await click('保存节点修改');
   assert.deepEqual(bCalls.filter(([kind]) => kind === 'save'), [['save', bNode.id, { alias: 'saved to B' }]]);
-  assert.match(markup(), /管理目标：.*saved to B/);
+  assert.equal(renderer.root.findByProps({ className: 'workspace-target' }).findByType('h1').children.join(''), 'saved to B');
   assert.equal(control('内核 API 地址').props.value, '127.0.0.1:10085');
   assert.match(markup(), /task\/exact|原目标/);
 

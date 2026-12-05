@@ -197,6 +197,9 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
     if (!active.current || currentSource.current !== client) return;
     onCredentialsChanged?.();
   };
+  const original = node && access?.get(node.id)?.original;
+  const visibleReceipt = onboardingTask?.node_id === selected ? onboardingTask :
+    original?.phase === 'environment_check' && original.status === 'failed' ? original : null;
   const deleteBusy = !selectedCredential || deletingCredentials.includes(credential) || savingCredentials.includes(credential) || pendingCredentials.includes(credential) || !!editingCredential || busy || (node?.credentialId === credential && (managementBusy || installing));
   return <>
     <div hidden={formMode === 'onboard'}>{renderList({
@@ -218,7 +221,7 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
       onCreated();
       readCredentials();
     }} />}
-    {formMode !== 'onboard' && onboardingTask && connectionView && onboardingTask.node_id === selected && <ManagedReceipt key={onboardingTask.id} accepted={onboardingTask} />}
+    {formMode !== 'onboard' && visibleReceipt && connectionView && <ManagedReceipt key={visibleReceipt.id} accepted={visibleReceipt} />}
     <NodeFormModal open={formMode === 'add' || formMode === 'credentials'} title={formMode === 'credentials' ? '管理 SSH 凭据' : '添加节点'}
       submitting={formPending} onCancel={cancelForm} save={formMode !== 'credentials' ? (
         <button type="button" className="button-primary" disabled={busy || credentialBlocked || !alias || !host || !port}
@@ -231,9 +234,9 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
         {credentialError ? <><ErrorBlock error={credentialError} title="凭据列表重读失败" /><p>已保存结果以原保存回包为准；请显式重读凭据列表。</p></> : null}
         <button type="button" disabled={formPending} onClick={refreshCredentials}>重读凭据列表</button>
         <fieldset disabled={formPending || loadingCredentials}>
-          <legend>SSH 凭据</legend>
+          <legend>已保存的登录凭据</legend>
           {loadingCredentials ? <p role="status">正在读取凭据…</p> : null}
-          <label>SSH 凭据 <select aria-label="SSH 凭据" value={credential} onChange={(e) => { setEditingCredential(null); closeDelete(); setCredential(e.target.value); }}>
+          <label>选择凭据 <select aria-label="SSH 凭据" value={credential} onChange={(e) => { setEditingCredential(null); closeDelete(); setCredential(e.target.value); }}>
             <option value="">请选择凭据</option>
             {savedCredential?.id === credential && !credentials.some(c => c.id === credential) ? <option value={savedCredential.id}>{savedCredential.name} · {savedCredential.type} · {savedCredential.id}（已保存；待列表重读）</option> : null}
             {credentials.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.type} · {c.id}</option>)}
@@ -268,7 +271,7 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
       hidden={formMode === 'onboard' || !connectionView || !node}>
       <h2>连接管理</h2>
       {!formMode && message ? <p role="status">{message}</p> : null}
-      <details><summary>切换管理节点</summary><label>选择管理节点 <select aria-label="选择管理节点" disabled={!nodesReady || busy || installing} value={selected} onChange={(e) => selectNode(e.target.value)}>
+      <details><summary>连接诊断</summary>{node && <p>节点 ID：{node.id} · 凭据 ID：{node.credentialId}</p>}<label>选择管理节点 <select aria-label="选择管理节点" disabled={!nodesReady || busy || installing} value={selected} onChange={(e) => selectNode(e.target.value)}>
         <option value="">请选择节点</option>
         {nodes.map((n) => <option key={n.id} value={n.id} disabled={deletingNodes.includes(n.id)}>{n.alias} · {n.host}:{n.sshPort}</option>)}
       </select></label></details>
@@ -284,7 +287,7 @@ export function NodeOnboarding({ access, nodes, onCreated, onUpdated, nodesReady
       })()}
       {node ? <button disabled={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || busy || installing || managementBusy || pendingCredentials.includes(node.credentialId) || editing || !!editingCredential} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id) && !editingNodes.includes(node.id) && !managementNodes.includes(node.id)) setEditing(true); }}>编辑此节点</button> : null}
       {node && editing ? <NodeEdit key={node.id} refreshKey={refreshKey} blocked={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'edit')} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deletingCredentials} savingCredentials={savingCredentials} onSavePendingChange={onSavePendingChange} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`节点已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
-      {node && connectionView ? <PersistedNodeManagement displayedTask={onboardingTask?.id} key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} credentialVersion={credentials.find(c => c.id === node.credentialId)?.updated_at} refreshKey={refreshKey} authRevision={authRevision} editing={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'management')} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current && currentSource.current === client && sourceGeneration.current === sourceToken) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
+      {node && connectionView ? <PersistedNodeManagement displayedTask={visibleReceipt?.id} key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} credentialVersion={credentials.find(c => c.id === node.credentialId)?.updated_at} refreshKey={refreshKey} authRevision={authRevision} editing={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'management')} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current && currentSource.current === client && sourceGeneration.current === sourceToken) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
       {acceptedTask ? <div hidden={acceptedTask.node_id !== selected}><BootstrapTaskReceipt key={`${selected}/${receiptRevision}/${acceptedTask.id}`} accepted={acceptedTask} /></div> : null}
     </section>
   </>;
@@ -410,19 +413,16 @@ function PersistedNodeManagement({ displayedTask, node, credentialVersion, authR
     else setError(result.error);
   };
   return <section aria-label="已保存节点管理">
-    <h3>管理目标：{node.alias}</h3>
-    <p>{node.host}:{node.sshPort}</p><details><summary>诊断信息</summary>节点 ID：{node.id} · 凭据 ID：{node.credentialId}</details>
     {busy ? <p role="status">请求处理中…</p> : null}
     {error ? <><ErrorBlock error={error} title="管理动作失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
     <SavedPasswordPolicy displayedTask={displayedTask} key={node.id} node={node} blocked={busy || editing} refreshKey={refreshKey} targetRevision={JSON.stringify([trustRevision, credentialVersion, authRevision])} onTarget={setRecoveryTarget} verified={verifiedTarget} />
     <button disabled={busy || editing} onClick={() => testSSH()}>测试 SSH 连接</button>
-    <fieldset disabled={busy || editing || !credentialVersion}>
-      <legend>复核已保存节点的认证</legend>
+    <details><summary>复核已保存节点的认证</summary><fieldset aria-label="复核已保存节点的认证" disabled={busy || editing || !credentialVersion}>
       <label>本次登录密码（可选） <input type="password" autoComplete="new-password" value={password}
         onChange={e => { setPassword(e.target.value); setChecks([]); setVerifiedTarget(undefined); }} /></label>
       <button onClick={() => testSSH(true)}>复核 SSH 认证</button>
-    </fieldset>
+    </fieldset></details>
     {verifyError && <ErrorBlock error={verifyError} title="认证复核失败" />}
     {checks.length > 0 && <ul aria-label="认证复核结果">{checks.map(c => <li key={c.source}>
       {c.source === 'provided' ? '本次密码' : c.method === 'publickey' ? '已存私钥' : '已存密码'}：{editAuthStatus[c.status]}

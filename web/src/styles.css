@@ -1002,3 +1002,7 @@ pre { max-width: 100%; overflow: auto; }
 .table-operations__menu { display: grid; gap: .25rem; min-width: max-content; padding: .5rem .8rem; border: 1px solid var(--border); background: white; border-radius: 5px; }
 .table-operations__menu .danger { color: var(--bad); }
 @media (max-width: 600px) { .node-form-modal { width: 100%; max-width: 100%; } }
+
+.admission-receipt h2, .admission-receipt p { margin: 0; }
+.admission-receipt p { line-height: 1.6; overflow-wrap: anywhere; }
+.node-onboarding details > fieldset, .node-form-modal__body .node-onboarding > fieldset { border: 0; background: transparent; padding-inline: 0; }

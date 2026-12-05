@@ -107,8 +107,8 @@ export function ManagedReceipt({ accepted, onTerminal }: { accepted: TaskRecord;
   const trust = data.trust_conflict && typeof data.trust_conflict === 'object' ? data.trust_conflict as Record<string, unknown> : {};
   const prior = trust.trusted && typeof trust.trusted === 'object' ? trust.trusted as Record<string, unknown> : {};
   const observed = trust.observed && typeof trust.observed === 'object' ? trust.observed as Record<string, unknown> : {};
-  return <section className="node-onboarding panel" aria-label="本次接入结果">
-    <h2>{task.kind === 'node.onboard' ? '本次接入结果' : task.kind === 'node.onboard.download-recovery' ? '继续安装的结果' : '继续关闭密码登录的结果'}</h2>
+  const diagnostics = <>
+
     {task.kind === 'node.onboard' ? <p>显示此节点原接入任务的记录。再次提交同一目标只读取该任务。</p> :
       typeof data.source_task === 'string' && <p>{data.dd_installation ? 'DD 恢复任务' : '原接入任务'} <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(data.source_task)}`}>{data.source_task}</Link></p>}
     <p role="status">{phases[task.phase || 'queued'] ?? task.phase} · {stateLabel(task.status === 'success' ? 'succeeded' : task.status)}</p>
@@ -116,11 +116,15 @@ export function ManagedReceipt({ accepted, onTerminal }: { accepted: TaskRecord;
     <dl>{Object.entries({ initial_login: '首次认证', key: '管理密钥', management: '管理环境', password: 'SSH 密码登录', recovery: '恢复检查' }).map(([field, label]) =>
       <div key={field}><dt>{label}</dt><dd>{outcomes[String(data[field])] ?? '待核对'}</dd></div>)}</dl>
     {typeof prior.version === 'string' && <p>原 SSH 信任版本 {prior.version} · 原指纹 {String(prior.fingerprint)} · 本次观察 {String(observed.endpoint)} {String(observed.fingerprint)}</p>}
-    {componentDetected && <p>SSH 已通过，原服务已保留。若知道原中心，请在其节点清单按地址打开此节点；若需恢复原中心，可到<Link to="/system">系统维护 → 中心备份与恢复</Link>，用原中心备份及配对密钥恢复后回访。来源未知时，请先向原管理员核对该地址与安装记录。</p>}
-    {typeof data.detail === 'string' && <p>{data.detail}</p>}
     {task.kind === 'node.onboard.download-recovery' && assetsVerified && <p>节点已下载固定版本资产并完成摘要校验。</p>}
     {typeof nested.error_code === 'string' && <p>安装阶段 {String(nested.failure_phase)} · {nested.error_code}</p>}
     {error && <ErrorBlock error={error} title="接入进度读取失败，可打开原任务核对" />}
+  </>;
+  return <section className="node-onboarding panel admission-receipt" aria-label="本次接入结果">
+    <h2>{componentDetected ? '已通过 SSH，检测到已有组件' : task.kind === 'node.onboard' ? '本次接入结果' : task.kind === 'node.onboard.download-recovery' ? '继续安装的结果' : '继续关闭密码登录的结果'}</h2>
+    {typeof data.detail === 'string' && <p>{data.detail}</p>}
+    {componentDetected && <p>请在原中心的节点清单按地址回访。来源未知时，请先向原管理员核对该地址与安装记录。若需恢复原中心，请使用原中心备份及配对密钥，打开<Link to="/system">系统维护 → 中心备份与恢复</Link>。</p>}
+    {componentDetected ? <details><summary>查看任务与分步结果</summary>{diagnostics}</details> : diagnostics}
   </section>;
 }
 
